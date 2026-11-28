@@ -76615,7 +76615,7 @@
     }
   },
   "startedAt": "2026-11-28T18:35:36.056Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x97f0A5B60D9edC6D3c78f1275B3CE767384a08D3",
@@ -76762,15 +76762,15 @@
     "verifier": "0xC66C590D36db46e9A012540d535b13dC457af248",
     "signature": "0x1282610ba987b1ca9661286c860e999b375737c1e6ad2274684f83baab6f4d525a787d33b237aa13dfdaa4ed19679d775192a6f844af6a80c2515229b39866001b"
   },
-  "updatedAt": "2026-11-28T18:41:30.525Z",
+  "updatedAt": "2026-11-28T18:41:37.320Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46176589700",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1795891364,
     "digest": "ac77a7a20127a43f262f66cbdcf79c0103cfdfea1bcfbd185d126a6f78a5e873",
     "evidence": {
       "artifact_hash": "ea4959f02f650d8cc4472c5a0e8df870097bc8b939cba3bab1fabf96a35d12dc",
@@ -76853,8 +76853,22 @@
       "worker_commit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "300",
+      "evidence_refs": [
+        "pr-17-bfd4b7609b07-a0803561d772",
+        "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "pr-12-5e1db83b84ba-e1479e1a1833",
+        "pr-15-c4fdad553730-72709631a002",
+        "pr-16-dd110588616d-28ad2bec85d1"
+      ],
+      "novelty": 1,
+      "reason": "This is a nonformal research note, so it is a reviewed argument and not a kernel-verified theorem. It extends the credited formal lattice work (pr-10, pr-12, pr-15, pr-16) with four results. Most of them are standard lattice gauge theory in the contributor's notation, and the declared mode is integration.\n\n(1) The converse of pr-16 and the bijection V_flat/G ≅ Hom(Z^d,G)/G come from iterating axial gauge fixing along each axis. This is the standard torus flat-connection moduli picture. The converse completes a gap the repository itself left open, and the inductive argument is plausible, so it earns modest credit.\n\n(2) The Wilson Hessian nullity |Λ|·dim G + (d−1)·dim Z_G(h) follows from twisted cohomology and joint eigenspace splitting. It is a reasonable discrete analogue of known Lüscher-type torus analysis. The numerical Python check only covers SU(2) with d=2, L=3, and the least-eigenvalue claim depends on a normalization convention.\n\n(3) Positivity of the Haar–Gibbs transfer matrix, with a unique ground state and a center-flux sector decomposition, is classical Osterwalder–Seiler material. Using Stone–Weierstrass for strict positivity of the Peter–Weyl eigenvalues is a tidy, correct-looking route. It is integration, not discovery.\n\n(4) The strong-coupling gap −ln(6(d−1)tanh(nκ)) is a Dobrushin-type bound. The tanh(δ/4) total-variation lemma is a plausible sharpening of known oscillation bounds. The improved threshold over Douglas's lgt is a change of constants, not a new regime. The bound stays in the small-κ regime, so it gives no continuum limit and no uniform physical gap as a→0. The Dirichlet-form bound showing U(1) gap collapse at fixed L_s is expected behaviour. Several steps are only sketched, namely the bound on E[w_n] and the Dobrushin path-weighting argument.\n\nThe note is honest about its limits and does not claim to resolve the Clay mass gap. It contributes no formal verification, and the strong-coupling content is textbook-level, so it earns only modest integration credit under the 300-point note ceiling and no discovery credit for known external results.",
+      "reusability": 1,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0x1297d26ab320f7d85aa69fb9f9f3bd65c6790d973eb3d8185a2924148ccd16da"
 }
