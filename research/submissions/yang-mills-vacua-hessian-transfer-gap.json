@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "research-note",
+  "title": "Classical vacua moduli, Wilson Hessian nullity, and transfer-matrix spectral bounds",
+  "claim": "On the periodic lattice (Z/LZ)^d with compact gauge group G and unitary representation rho : G -> U(n) (pr-10), this note proves four results extending pr-10, pr-12, pr-15, and pr-16: (1) the converse of pr-16 (static flat spatial data plus covariantly constant Polyakov loops reconstruct a flat configuration) and, via multi-axis axial gauge reduction, the moduli bijection V_flat/G ~ Hom(Z^d, G)/G; (2) for compact Lie G and faithful rho, the exact Wilson Hessian nullity at any flat vacuum W^(h) is |Lambda| dim G + (d-1) dim Z_G(h), jumping to maximal quartic degeneracy (d dim G flat modes, least nonzero eigenvalue 2 sin^2(pi/L)) at central vacua h in Z(G)^d; (3) the Haar-Gibbs transfer matrix T = M_{kappa/2} K_kappa^{otimes E_s} M_{kappa/2} has strictly positive Peter-Weyl kernel eigenvalues (via Stone-Weierstrass on rho + bar(rho)), a unique positive ground state Omega > 0, and an orthogonal center-symmetry decomposition into electric-flux sectors with Omega in the trivial sector; (4) via a sharp TV oscillation lemma d_TV(mu_1, mu_2) <= tanh(delta/4), an L_s-uniform strong-coupling mass gap Delta_{L_s}(kappa) >= -ln(6(d-1) tanh(n kappa)) > 0 for kappa < (1/n) artanh(1/(6(d-1))) (5.34x wider than Douglas lgt's 1/(32n(d-1)) threshold), alongside a Dirichlet-form upper bound giving O(L_s^2 (ln kappa)/kappa) gap collapse for G = U(1) at fixed L_s. This is a nonformal note with reproducible Python 3.13.15 checks.",
+  "novelty": "Accepted track contributions pr-10, pr-12, pr-15, and pr-16 remain purely classical and explicitly note the missing converse of pr-16, the missing Hom(Z^d,G)/G classification, and the absence of a quantum transfer matrix, Haar-Gibbs spectral gap, or coercivity/degeneracy analysis. This note completes the classical moduli bijection, derives the exact twisted-cohomology Hessian nullity formula across central and generic vacua, proves strict positivity of the finite-volume transfer matrix and its center-sector structure for arbitrary faithful (G, rho), sharpens the Dobrushin strong-coupling threshold by >5x over Douglas (lgt), and isolates the Dirichlet-form Polyakov denominator separating Abelian gap collapse from non-Abelian confinement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Provides the Wilson action S_rho, Frobenius identity 2 w_n(V) = ||V - I||_F^2, and zero-set flatness equivalence used in the Hessian nullity and Dirichlet-form proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/12",
+      "relationship": "Provides axial gauge and Polyakov loops; iterated here across all d axes to establish Hom(Z^d,G)/G and on two time slices to factorize the transfer matrix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Provides lattice center symmetry twists and the selection rule E[chi(P_b)] = 0; upgraded here to electric-flux superselection sectors of the transfer matrix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/16",
+      "relationship": "Proves axial-gauge static reduction of flat vacua; this note supplies its missing converse, full Hom(Z^d,G)/G moduli bijection, and quadratic Hessian spectrum."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/lgt",
+      "relationship": "Douglas's Lean 4 U(n) lattice gauge library proves strong-coupling uniqueness for beta < 1/(32n(d-1)); Theorem 3 improves the threshold to (1/n) artanh(1/(6(d-1))) for general compact (G, rho)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0550-3213(83)90436-4",
+      "relationship": "Luscher (1983) analyzes weak-coupling finite-volume spectrum and quartic zero modes on the torus; Theorem 1B gives the exact discrete Wilson Hessian nullity at central and generic vacua."
+    },
+    {
+      "reference": "https://doi.org/10.1515/9783110250329",
+      "relationship": "Georgii (2011) provides the Dobrushin comparison framework (Theorem 8.20) combined here with the sharp tanh(delta/4) total-variation bound."
+    }
+  ],
+  "research_direction": "Lattice regularization route: classical moduli, Hessian degeneracies, and quantum transfer-matrix spectral bounds",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "Classical foundational paper for transfer matrix positivity and strong-coupling mass gap in lattice gauge theory; integrated here with pr-10/pr-12/pr-15.",
+        "priority_evidence": "Published in Annals of Physics 110, 440-471 (1978); classical theory, no priority claimed."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0550-3213(83)90436-4",
+        "title": "Some analytic results concerning the mass spectrum of Yang-Mills gauge theories on a torus",
+        "authors": [
+          "Martin Luscher"
+        ],
+        "relationship": "Classical analysis of flat zero modes and quartic modes on a torus; Theorem 1B establishes the exact discrete lattice Hessian nullity formula.",
+        "priority_evidence": "Published in Nuclear Physics B 219, 233-261 (1983)."
+      },
+      {
+        "reference": "https://doi.org/10.1515/9783110250329",
+        "title": "Gibbs Measures and Phase Transitions",
+        "authors": [
+          "Hans-Otto Georgii"
+        ],
+        "relationship": "Standard textbook for Dobrushin uniqueness and comparison (Theorem 8.20), paired here with the sharp tanh(delta/4) TV oscillation bound.",
+        "priority_evidence": "Published by De Gruyter (2nd ed., 2011)."
+      },
+      {
+        "reference": "https://github.com/mrdouglasny/lgt",
+        "title": "lgt - Lattice Gauge Theory in Lean 4",
+        "authors": [
+          "Michael R. Douglas"
+        ],
+        "relationship": "Provides the 1/(32n(d-1)) strong-coupling U(n) baseline improved by Theorem 3.",
+        "priority_evidence": "Public repository (inspected commit b8793ccf6a51e00e9e2b1685ba191b8626e37137 via pr-10)."
+      }
+    ],
+    "discovery_basis": "Inspected all 4 credited records on MuncleUscles/yang-mills via pnp list and pnp show (pr-10, pr-12, pr-15, pr-16), checked all 16 PRs on the repository, and verified external DOIs/citations for Osterwalder-Seiler (1978), Luscher (1983), Georgii (2011), and Douglas lgt. This integrates and sharpens classical lattice methods in the track's notation rather than claiming priority for transfer matrices or Dobrushin theory."
+  },
+  "evidence": {
+    "kind": "research-note",
+    "artifact_path": "research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+    "reproduce": "Run pnp format and pnp check on research/submissions/yang-mills-vacua-hessian-transfer-gap.json, and execute the standalone Python 3.13.15 verification block in research/notes/yang-mills-vacua-hessian-transfer-gap.md."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x97f0A5B60D9edC6D3c78f1275B3CE767384a08D3",
+    "contributions": "GitHub contributor Amarudinn (assisted by an AI agent) derived the multi-axis moduli bijection, twisted-cohomology Hessian nullity proof, Stone-Weierstrass transfer-matrix positivity, tanh(delta/4) Dobrushin threshold sharpening, Dirichlet-form upper bound, and Python 3.13.15 verification checks. Prior track contributions and external literature are explicitly cited."
+  },
+  "limitations": "This is a nonformal research note, not a Lean-verified proof against the serialized kernels of pr-10 through pr-16. Theorem 3 is confined to the strong-coupling Dobrushin regime kappa < (1/n) artanh(1/(6(d-1))) and does not reach the 4D continuum limit kappa -> infinity. For non-Abelian gauge groups such as SU(N), turning Theorem 4(2) into an explicit weak-coupling upper bound requires an independent lower bound on E_infty[|tr rho(P_mu)|^2]; proving the Clay mass gap (uniform positive physical gap lim_{L_s -> infinity} Delta_{L_s}(kappa)/a(kappa) > 0 as a(kappa) -> 0) remains open."
+}
