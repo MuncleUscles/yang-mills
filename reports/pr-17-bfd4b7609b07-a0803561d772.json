@@ -79647,7 +79647,7 @@
     "verifier": "0xC66C590D36db46e9A012540d535b13dC457af248",
     "signature": "0x1282610ba987b1ca9661286c860e999b375737c1e6ad2274684f83baab6f4d525a787d33b237aa13dfdaa4ed19679d775192a6f844af6a80c2515229b39866001b"
   },
-  "updatedAt": "2026-11-29T03:24:27.720Z",
+  "updatedAt": "2026-11-29T03:24:50.132Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46220113562",
   "record": {
     "adjudication_finished_round": 0,
@@ -79804,6 +79804,17 @@
       "at": "2026-11-28T22:53:06.244Z",
       "finalizedCheck": {
         "id": 141146027933,
+        "head": "bfd4b7609b078074204f191f3ac81d8c458a77e9",
+        "receiptHash": "0x7abc74dcda129830985b8c3c7a4308257243fcc2ac706348b5defe8ae42026d0"
+      },
+      "recordStatus": "credited"
+    },
+    {
+      "stage": "post-finalization",
+      "message": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nDetails: execution failed\nVersion: viem@2.45.1",
+      "at": "2026-11-29T03:24:50.132Z",
+      "finalizedCheck": {
+        "id": 141212905705,
         "head": "bfd4b7609b078074204f191f3ac81d8c458a77e9",
         "receiptHash": "0x7abc74dcda129830985b8c3c7a4308257243fcc2ac706348b5defe8ae42026d0"
       },
