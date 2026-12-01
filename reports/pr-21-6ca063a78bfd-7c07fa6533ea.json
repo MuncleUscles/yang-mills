@@ -140284,7 +140284,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T17:28:19.327Z",
+  "updatedAt": "2026-12-01T17:28:26.155Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46698775901",
   "record": {
     "adjudication_finished_round": 0,
@@ -140292,7 +140292,7 @@
     "award_budget": "300",
     "challenge_reviews": [],
     "challenges": [],
-    "credited_points": "240",
+    "credited_points": "280",
     "deadline": 1796145528,
     "digest": "0aa6479f519ff8f61e1206a63fb7d411e95c3571f6d0e39fef818ba0d727aede",
     "evidence": {
@@ -140358,8 +140358,8 @@
     "impact_reserve": "60",
     "initial_paid": "240",
     "merge_commit": "a4d448ecc93c9df6482de19d805fef7c28affb60",
-    "reserve_returned": "0",
-    "reserve_settled": false,
+    "reserve_returned": "40",
+    "reserve_settled": true,
     "round": 0,
     "status": "credited",
     "verdict": {
@@ -140479,9 +140479,17 @@
       "pr-21-6ca063a78bfd-7c07fa6533ea",
       "pr-10-51d3068eb273-4b9f0e7dcbd1"
     ],
-    "paid_points": "0",
+    "paid_points": "20",
     "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence supports meaningful reuse but not impact beyond routine infrastructure sufficient for a higher band. The several reused definitions and identity constitute one infrastructure dependency, not separate awards; no circular attribution or duplicate allocation is demonstrated. The remaining 40 points return to the downstream contributor, the upfront 240-point payout remains unchanged, and the fixed 300-point total is preserved without recursive propagation.",
-    "returned_points": "0",
+    "recipient_allocations": [
+      {
+        "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "points": "20",
+        "subject": "contributor",
+        "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F"
+      }
+    ],
+    "returned_points": "40",
     "round": 0,
     "route_commitments": [
       {
@@ -140499,6 +140507,6 @@
     "route_history": [],
     "routing_revision": 0,
     "source_digest": "0aa6479f519ff8f61e1206a63fb7d411e95c3571f6d0e39fef818ba0d727aede",
-    "status": "provisional"
+    "status": "settled"
   }
 }
