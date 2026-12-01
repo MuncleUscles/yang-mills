@@ -98678,7 +98678,7 @@
     }
   },
   "startedAt": "2026-12-01T18:44:08.691Z",
-  "status": "approved",
+  "status": "credited",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -98897,14 +98897,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T18:58:38.418Z",
+  "updatedAt": "2026-12-01T18:58:44.830Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46717625015",
   "record": {
     "adjudication_finished_round": 0,
     "adjudication_started_round": 0,
+    "award_budget": "300",
     "challenge_reviews": [],
     "challenges": [],
-    "credited_points": "0",
+    "credited_points": "240",
     "deadline": 1796151344,
     "digest": "409d16cc49f172b24b47abaaaca33a8d0395d854b90264c4ff5ec0e781490d9b",
     "evidence": {
@@ -98967,8 +98968,13 @@
       "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
       "worker_commit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e"
     },
+    "impact_reserve": "60",
+    "initial_paid": "240",
+    "merge_commit": "bad81319ba92d1af1b254a3eb2f0ca1549cac090",
+    "reserve_returned": "0",
+    "reserve_settled": false,
     "round": 0,
-    "status": "approved",
+    "status": "credited",
     "verdict": {
       "accept": true,
       "award": "300",
@@ -98991,5 +98997,9 @@
     "head": "3435827a635ca065eb934b2bcbadd894beda2dc1",
     "receiptHash": "0x930264c0b6ba29a586c5210738df77f1a99468b82ca73b4136ca3a2b387a76c5"
   },
-  "mergeCommit": "bad81319ba92d1af1b254a3eb2f0ca1549cac090"
+  "mergeCommit": "bad81319ba92d1af1b254a3eb2f0ca1549cac090",
+  "outcome": {
+    "status": "credited",
+    "mergeCommit": "bad81319ba92d1af1b254a3eb2f0ca1549cac090"
+  }
 }
