@@ -85542,7 +85542,7 @@
     }
   },
   "startedAt": "2026-12-01T11:25:12.666Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -85787,15 +85787,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T11:34:13.315Z",
+  "updatedAt": "2026-12-01T11:34:18.892Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46635640045",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796125101,
     "digest": "5f06a3ee99ef05eee88aed147e4f50f0dcd55609e19b93ba7df7a4d280f97a12",
     "evidence": {
       "artifact_hash": "7443409a031bff782286a94f1fe918a9c29ca177de55d3597e5c7b55caebfd9d",
@@ -85879,8 +85879,22 @@
       "worker_commit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "400",
+      "evidence_refs": [
+        "pr-18-6b352b619e50-cd74a757b84c",
+        "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "pr-12-5e1db83b84ba-e1479e1a1833",
+        "pr-16-dd110588616d-28ad2bec85d1",
+        "pr-17-bfd4b7609b07-a0803561d772"
+      ],
+      "novelty": 1,
+      "reason": "The submission provides a kernel-checked Lean proof of the converse of the pr-16 axial-gauge reduction: a reconstructed gauge field built from spatially flat data on the τ=0 slice together with a covariantly constant Polyakov field is itself flat. This fills a gap that pr-16's own limitations explicitly recorded and that the credited nonformal note pr-17 stated only as Theorem 1A(1). The proof reuses pr-10 (Site, LinkConfig, plaquette, IsFlat, plaquette_self, plaquette_swap), pr-12 (sliceBase, sliceBase_add_e, sliceBase_shift, sliceBase_coord, shift_coord', last_wrap), and pr-16 (forward reduction) in the surviving proof body, with verified proof-body use confirmed. The first conjunct is genuine new formal work (incremental formalization credit, not discovery credit: the converse is a standard reconstruction fact once the forward reduction and axial-gauge geometry are in hand). The second conjunct is a packaging of pr-10/pr-12/pr-16 consequences and earns no additional credit beyond honest attribution, which is correctly provided. No claim is made toward the full Yang–Mills mass-gap problem; moduli identification, Hessian nullity, transfer-matrix spectral bounds, and continuum limit are explicitly out of scope. The work is not trivial, duplicate, or vacuous, but the marginal mathematical contribution beyond the credited track is modest, so bands are set at novelty 1, significance 1, reusability 2.",
+      "reusability": 2,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0xbac4a64d8378f3bcf93ec329a636f9dedcfbaa3654d25a8de0e680f0ae4e3791"
 }
