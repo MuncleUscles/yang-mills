@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "The converse of pr-16: static slice data and a covariantly constant Polyakov field reconstruct a flat configuration",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-18-6b352b619e50-cd74a757b84c.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46635640045",
-      "updatedAt": "2026-12-01T11:34:13.315Z",
+      "updatedAt": "2026-12-01T11:34:18.892Z",
       "commentId": 7309526334,
       "needsResume": true
     },
