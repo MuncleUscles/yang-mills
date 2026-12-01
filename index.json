@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Corner flats are commuting tuples, and their gauge orbits are exactly simultaneous conjugacy classes (Thm 1A(2) corner moduli)",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-20-9ce33cbc6f13-95a63add1ff1.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46681618232",
-      "updatedAt": "2026-12-01T15:49:03.468Z",
+      "updatedAt": "2026-12-01T15:49:10.083Z",
       "commentId": 7316272038,
       "needsResume": true
     },
