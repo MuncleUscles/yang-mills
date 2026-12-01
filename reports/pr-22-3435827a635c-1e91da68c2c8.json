@@ -95647,7 +95647,7 @@
     }
   },
   "startedAt": "2026-12-01T18:44:08.691Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -95866,15 +95866,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T18:52:39.606Z",
+  "updatedAt": "2026-12-01T18:52:45.542Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46717625015",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796151344,
     "digest": "409d16cc49f172b24b47abaaaca33a8d0395d854b90264c4ff5ec0e781490d9b",
     "evidence": {
       "artifact_hash": "17208f74f845022f108f30639facfd5b383e6aa4f9c0341a48cc1d2684b91934",
@@ -95937,8 +95937,22 @@
       "worker_commit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "300",
+      "evidence_refs": [
+        "pr-22-3435827a635c-1e91da68c2c8",
+        "pr-12-5e1db83b84ba-e1479e1a1833",
+        "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "pr-17-bfd4b7609b07-a0803561d772",
+        "pr-20-9ce33cbc6f13-95a63add1ff1"
+      ],
+      "novelty": 1,
+      "reason": "This is a formally verified Lean result on the periodic lattice. It proves three things. (1) A gauge transformation fixing a configuration U is determined by its value at the origin, via a connectivity lemma ('reach') for non-wrapping steps. (2) For the corner configuration W^(h), the gauge stabilizer is exactly the constant gauge transformations whose value commutes with every h_mu, so Stab ≅ Z_G(h). (3) The axial gauge of pr-12 is unique up to tau-static transformations, which gives the complete residual freedom. The statement is non-vacuous. It is proved for arbitrary groups with explicit definitions, and the dependency on pr-12 is genuinely used in the proof body (axial_residual). The prior definitions of pr-10 are reused honestly. The corner configuration is credited to pr-17, and the submission openly says the Hessian and Lie-algebra dimension counts are not computed. The work does not concern the mass gap. It is lattice-level groundwork that makes the group-level part of pr-17's Theorem 1B pure-gauge/moduli split exact. The marginal mathematics is elementary: a one-site determination lemma, a connectivity induction, and a conjugation computation. This is modest, textbook-flavored incremental value, so all bands are low. The stabilizer computation and the exact residual-gauge characterization are not stated in prior credited results. The submission's own provenance describes it as formalization of folklore and of pr-17's informal claim, so it earns formalization credit rather than discovery credit for the pr-17 ideas. It does not conceal reuse and is not a fragmentation of a credited result. It makes no claim to resolve Yang–Mills or the mass gap. The pr-18 and pr-20 results (corner orbits, simultaneous conjugacy) are related but distinct, since stabilizers are not orbit equivalence, and the overlap is limited. The pr-16/pr-18 flat-configuration reductions are likewise not duplicated here. Accept with a low budget.",
+      "reusability": 1,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0x8724706f19be55cdc753f978d4d795fbae86ef785594fb14784033a94174e386"
 }
