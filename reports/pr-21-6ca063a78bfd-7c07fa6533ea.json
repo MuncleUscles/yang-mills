@@ -84608,7 +84608,7 @@
     }
   },
   "startedAt": "2026-12-01T17:07:15.518Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -84819,15 +84819,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T17:14:49.559Z",
+  "updatedAt": "2026-12-01T17:14:54.686Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46698775901",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796145528,
     "digest": "0aa6479f519ff8f61e1206a63fb7d411e95c3571f6d0e39fef818ba0d727aede",
     "evidence": {
       "artifact_hash": "b23758fd99e71258c59c83f8d367d62241d4655530c3d99dcb3ccec4fa745738",
@@ -84890,8 +84890,21 @@
       "worker_commit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "300",
+      "evidence_refs": [
+        "pr-21-6ca063a78bfd-7c07fa6533ea",
+        "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "pr-20-9ce33cbc6f13-95a63add1ff1",
+        "pr-17-bfd4b7609b07-a0803561d772"
+      ],
+      "novelty": 1,
+      "reason": "Verified formal lemma on top of pr-10. For the corner configuration W^{(h)} (link h_μ on the last μ-slice, 1 elsewhere), it proves two formulas. (1) For any f with f(1)=0, latticeAction f W^{(h)} = Σ_{μ<ν} L^{d-2} f([h_μ,h_ν]). (2) For any unitary representation ρ, the Wilson action is Σ_{μ<ν} L^{d-2}·½‖ρ([h_μ,h_ν])−1‖²_F. The proof is a plaquette computation (the plaquette is the commutator exactly at doubly-last sites, 1 elsewhere) plus a count of L^{d-2} such sites. It uses pr-10's Frobenius identity (a true proof-body dependency, correctly attributed). The statement is not vacuous: the definitions of corner and lastRes are honest and match the claim.\n\nThe marginal contribution is modest. The computation is elementary, as the submission itself admits. It extends pr-20's corner family from flat-iff-commuting to an exact action value on non-flat members. That gives a quantitative measure of distance from the flat moduli and a test family for Hessian computations. This is a small honest increment that is not a duplicate of pr-20 (which characterises flatness and gauge equivalence but not the action value). It covers only constant-holonomy configurations and does not address measures, transfer matrices, continuum limits or the mass gap, and the submission makes no claim to. Scores are therefore at the low end. The reserve for pr-10 applies as a real dependency.",
+      "reusability": 1,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0xe29a43bb75466943128201eaec6303d744b8291243027930fae6162fd75bcc26"
 }
