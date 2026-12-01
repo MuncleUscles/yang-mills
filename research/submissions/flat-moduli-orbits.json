@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Corner flats are commuting tuples, and their gauge orbits are exactly simultaneous conjugacy classes (Thm 1A(2) corner moduli)",
+  "claim": "On the periodic lattice (ℤ/Lℤ)^d, define the corner configuration W^{(h)} by W^{(h)}_{x,μ} = h_μ if x_μ = L−1 and 1 otherwise. Contribution.result proves: (1) W^{(h)} is flat iff the components of h pairwise commute; (2) W^{(h)} and W^{(h')} are gauge equivalent iff h' = c h c⁻¹ for a single c ∈ G (simultaneous conjugacy); the conjugating element is the gauge value at the origin, obtained by walking the μ-axis from the origin to its last site and wrapping around, and constant conjugation is implemented by the constant gauge; (3) for a faithful unitary representation ρ, the Wilson action of W^{(h)} vanishes iff h commutes, by the credited pr-10 characterisation of Wilson vacua; (4) pr-12 supplies an axial gauge of W^{(h)} whose last-slice τ-links are its Polyakov loops. Thus the corner family realises Hom(ℤ^d, G)/G inside V_flat/G injectively: commuting tuples modulo simultaneous conjugation embed into gauge classes of flat configurations, which is the injectivity half of Theorem 1A(2) of credited note pr-17.",
+  "novelty": "pr-10 characterises flat configurations as Wilson vacua and pr-12 realises axial gauge; credited pr-18 (our converse of pr-16) reconstructs flat fields from static data. None identifies the corner family W^{(h)}, proves that its flatness is commutativity, or proves that gauge equivalence of corners is exactly simultaneous conjugacy. This bundle proves both directions of the orbit statement (the converse direction, that any gauge between corners conjugates by its value at the origin, walks the μ-axis and wraps around; it is new here). It supersedes our earlier unsubmitted draft flat-moduli-commuting, which could not include the rigidity lemma within the proof-reference budget. Surjectivity (every flat configuration is gauge-equivalent to some corner) is not claimed.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action foundations)",
+      "relationship": "Imported dependency: Site, LinkConfig, plaquette, gaugeAct, IsFlat, IsUnitaryRep, wilsonAction, and the faithful-representation characterisation of Wilson vacua used in conjunct (3); also e, the unit lattice step."
+    },
+    {
+      "reference": "Accepted track contribution pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge and Polyakov loops)",
+      "relationship": "Imported dependency: linePath, polyakovLoop, sliceBase, val_add_e_of_lt, val_add_e_of_last, and axial-gauge existence, used for lattice walking and conjunct (4)."
+    },
+    {
+      "reference": "Accepted nonformal note pr-17-bfd4b7609b07-a0803561d772, Theorem 1A(2) (by @Amarudinn)",
+      "relationship": "Informal statement whose corner-moduli fragment is formalised. Not a formal dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-18-6b352b619e50-cd74a757b84c (converse of pr-16)",
+      "relationship": "Related credited result by the same author: one-direction reconstruction of flat fields from static data. Not imported here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9908164 (Keurentjes, flat connections on the 3-torus); Borel–Friedman–Morgan, https://arxiv.org/abs/math/9907007",
+      "relationship": "Continuum background: flat connections on tori are classified by commuting holonomies up to simultaneous conjugacy."
+    }
+  ],
+  "research_direction": "Lattice regularization route: formal structure of classical vacua (flat configurations) on the torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/research/research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+        "title": "Classical Vacua Moduli, Hessian Nullity, and Transfer-Matrix Spectral Bounds",
+        "authors": [
+          "Amarudinn (pr-17)"
+        ],
+        "relationship": "Theorem 1A(2) of this credited note is the informal target; this bundle formalises the corner-configuration fragment.",
+        "priority_evidence": "Credited on the Yang–Mills ledger as a nonformal note (pr-17)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the Yang–Mills ledger (pr-10, pr-12, pr-15, pr-16, pr-17, pr-18), all repository PRs (none open besides ours) and public Lean lattice-gauge work (mrdouglasny/lgt: measures and strong-coupling decay, not flat moduli) were read. No credited or open contribution identifies corner gauge orbits with simultaneous conjugacy classes. The statement is classical in the continuum; this bundle claims its lattice formalisation, not discovery."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/flat-moduli-orbits.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/flat-moduli-orbits.json --lean (pinned Lean 4.36.0 / Mathlib fc4f59e; dependencies pr-10 and pr-12 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "The second conjunct of Contribution.result is applied to W^{(h)} to obtain wilsonAction ρ (corner h) = 0 ↔ IsFlat (corner h) for faithful unitary ρ, composed with the commuting characterisation in conjunct (3).",
+      "importance": "Essential for the Wilson-vacuum conjunct; pr-10 also supplies LinkConfig, plaquette, gaugeAct and IsFlat."
+    },
+    {
+      "id": "pr-12-5e1db83b84ba-e1479e1a1833",
+      "use": "Contribution.result gives the axial gauge of W^{(h)} in conjunct (4); pr-12 also supplies linePath, polyakovLoop and the val_add_e lemmas used to walk along the μ-axis in the gauge-orbit proof.",
+      "importance": "Essential: axial-gauge existence and the lattice walking lemmas are pr-12's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Definitions are pr-10's and pr-12's (MuncleUscles); the informal target is note pr-17 (Amarudinn). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Proves the injectivity half of V_flat/G ≅ Hom(ℤ^d, G)/G on the corner family: corner configurations are flat exactly for commuting tuples, and their gauge classes are exactly simultaneous conjugacy classes. Does not prove that every flat configuration is gauge-equivalent to a corner (surjectivity), which needs a full maximal-tree gauge fixing; pr-18 handles only the one-direction static reconstruction. Does not treat the Hessian or transfer-matrix claims of pr-17, and says nothing about the continuum or the Clay problem."
+}
