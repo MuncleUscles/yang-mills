@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "pr-21-6ca063a78bfd-7c07fa6533ea",
+      "contract": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/yang-mills",
+      "pr": 21,
+      "head": "6ca063a78bfd703ebef2a159e42114ce8ed4e8af",
+      "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+      "policy": "56e3d0e86958d1f5f36976c8eecf234a3f8117557e7c5d6f6f0395d59be6234d",
+      "protocolCommit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "The Wilson action of a corner (constant-holonomy) configuration is L^(d−2) times the commutator energy of its holonomies",
+      "status": "verifying",
+      "points": "0",
+      "impact": null,
+      "dependencies": [],
+      "report": "reports/pr-21-6ca063a78bfd-7c07fa6533ea.json",
+      "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46698775901",
+      "updatedAt": "2026-12-01T17:10:39.074Z",
+      "commentId": 7318702032,
+      "needsResume": true
+    },
+    {
       "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
       "contract": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
       "chainId": 61999,
