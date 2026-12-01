@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "The Wilson action of a corner (constant-holonomy) configuration is L^(d−2) times the commutator energy of its holonomies",
+  "claim": "On the periodic lattice (ℤ/Lℤ)^d, let W^{(h)} be the corner configuration with link h_μ on the last μ-slice x_μ = L−1 and 1 elsewhere. Contribution.result proves: (1) for every f : G → ℝ with f(1) = 0, the pr-10 lattice action is latticeAction f W^{(h)} = Σ_{μ<ν} L^{d−2} f(h_μ h_ν h_μ⁻¹ h_ν⁻¹); (2) for every unitary representation ρ, the Wilson action is S_ρ(W^{(h)}) = Σ_{μ<ν} L^{d−2} · ½‖ρ(h_μ h_ν h_μ⁻¹ h_ν⁻¹) − 1‖²_F, using pr-10's identity 2(n − Re tr M) = ‖M − 1‖²_F. The key steps are that a corner plaquette at x in the (μ,ν) plane is the commutator [h_μ, h_ν] when x_μ = x_ν = L−1 and 1 otherwise, and that exactly L^{d−2} sites are last in two distinct directions.",
+  "novelty": "pr-10 defines the lattice and Wilson actions and characterises their zeros; credited note pr-17 (Theorem 1A/1B) describes flat moduli and the Hessian around them informally. No credited or open contribution computes the action of any non-flat configuration in closed form. This bundle gives the exact action of the whole corner family, flat or not, as L^{d−2} times a commutator energy, with an exact count of the doubly-last sites. It quantifies how far a corner tuple is from the flat moduli (zero exactly at commuting tuples for faithful ρ) and gives an explicit family on which a Hessian computation (pr-17 Thm 1B) can be tested.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action foundations)",
+      "relationship": "Imported dependency: Site, e, LinkConfig, plaquette, latticeAction, wilsonAction, wilsonWeight, frobDistSq, IsUnitaryRep and its homomorphism packaging; the identity 2·wilsonWeight = frobDistSq is used in conjunct (2)."
+    },
+    {
+      "reference": "Accepted nonformal note pr-17-bfd4b7609b07-a0803561d772, Theorems 1A–1B (by @Amarudinn)",
+      "relationship": "Informal context: flat moduli Hom(ℤ^d, G)/G and Hessian nullity. Not a formal dependency; this bundle does not formalise either theorem."
+    },
+    {
+      "reference": "Accepted track contribution pr-18-6b352b619e50-cd74a757b84c and our unsubmitted corner-moduli draft (same author)",
+      "relationship": "Related work by the same author on flat fields; not imported."
+    },
+    {
+      "reference": "'t Hooft, A property of electric and magnetic flux in non-Abelian gauge theories, Nucl. Phys. B153 (1979) 141; https://arxiv.org/abs/hep-th/9908164 (Keurentjes)",
+      "relationship": "Continuum and twisted-boundary background on constant-holonomy configurations on tori, whose action is a commutator energy."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/lgt (M. R. Douglas, Lean 4 lattice gauge theory)",
+      "relationship": "Public Lean Wilson-action library; no closed-form action of corner configurations there. Not imported."
+    }
+  ],
+  "research_direction": "Lattice regularization route: formal structure of classical vacua (flat configurations) on the torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/research/research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+        "title": "Classical Vacua Moduli, Hessian Nullity, and Transfer-Matrix Spectral Bounds",
+        "authors": [
+          "Amarudinn (pr-17)"
+        ],
+        "relationship": "Informal context for the corner family; the closed-form action is not stated there.",
+        "priority_evidence": "Credited on the Yang–Mills ledger as a nonformal note (pr-17)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the Yang–Mills ledger (pr-10, pr-12, pr-15, pr-16, pr-17, pr-18), all repository PRs and public Lean lattice-gauge work (mrdouglasny/lgt) were read. None computes the action of a non-flat configuration in closed form. The plaquette computation is elementary; the claimed increment is the exact, kernel-checked action formula of the corner family on top of pr-10."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/corner-action-commutator-energy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/corner-action-commutator-energy.json --lean (pinned Lean 4.36.0 / Mathlib fc4f59e; dependency pr-10 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "The third conjunct of Contribution.result (2·wilsonWeight n M = frobDistSq n M for unitary M) is applied to ρ([h_μ, h_ν]) in each plane to turn the Wilson action into the Frobenius commutator energy of conjunct (2).",
+      "importance": "Essential: pr-10 supplies every action definition and the Frobenius identity."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Definitions are pr-10's (MuncleUscles); context from note pr-17 (Amarudinn). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Covers only corner configurations W^{(h)}, not general link fields, and only actions of the pr-10 form (class or non-class f with f(1) = 0). Does not compute the Hessian of pr-17 Theorem 1B, does not treat measures, transfer matrices or the continuum limit, and says nothing about the Clay problem. The corner configuration is defined here with the condition x_μ = L−1 in ZMod L; our separate unsubmitted corner-moduli draft uses the equivalent condition val(x_μ) + 1 = L."
+}
