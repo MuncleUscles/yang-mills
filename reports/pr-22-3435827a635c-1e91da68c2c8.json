@@ -31,7 +31,17 @@
   },
   "commentId": 7321338962,
   "commentCreatedAt": "2026-12-01T18:41:05Z",
-  "transactions": {},
+  "transactions": {
+    "register": {
+      "intent": {
+        "address": "0x983d27779df7d495d4c881ab0925b42a7bbf76d7",
+        "sender": "0xc66c590d36db46e9a012540d535b13dc457af248",
+        "method": "register",
+        "argsSha256": "b9580ba39151a188623662ea7e9682eb94e07762698cad3444cf07d1d5722709",
+        "independent": false
+      }
+    }
+  },
   "startedAt": "2026-12-01T18:44:08.691Z",
   "status": "verifying",
   "walletIntake": {
@@ -252,6 +262,6 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T18:48:19.875Z",
+  "updatedAt": "2026-12-01T18:48:37.998Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46717625015"
 }
