@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Center twists permute flat corner configurations and separate their gauge orbits",
+  "claim": "On the periodic lattice (ℤ/Lℤ)^d, let W^{(h)} be the corner configuration (h_μ on the last slice x_μ = L−1, identity elsewhere) and let z be central. Contribution.result proves: (1) the pr-15 center twist of W^{(h)} on its last τ-slice is exactly the corner configuration of the tuple with h_τ replaced by h_τ z; (2) hence every plaquette action of W^{(h)} and of W^{(h with h_τ z)} agree (pr-15 twist invariance), so center twists act on the family of classical vacua (and preserve commutativity because z is central); (3) for any configuration U, site b and class function χ with χ(z P_b(U)) ≠ χ(P_b(U)) (P_b the pr-12 Polyakov loop), no gauge transformation carries U to its center twist: the twist produces a configuration of equal action in a different gauge orbit. Together this identifies the center-sector action on the corner moduli of Theorem 1A(2) of credited note pr-17: (h_1,…,h_d) ↦ (h_1,…,z h_τ,…,h_d), with χ(P) detecting distinct sectors.",
+  "novelty": "pr-15 proves twist invariance of actions and Polyakov covariance for arbitrary configurations, and the selection rule for twist-invariant expectations. It does not identify how the twist acts on the corner (moduli) configurations W^{(h)} of pr-17 Theorem 1A(2), and does not state that a twist leaves the gauge orbit when a class function separates P from zP. This bundle proves the corner identity (1) from scratch and derives (2) and (3) from pr-15.result, giving the center action on the classical-vacuum moduli Hom(ℤ^d,G)/G that pr-17 describes informally. It does not depend on our pending flat-moduli or converse submissions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-15-c4fdad553730-72709631a002 (center symmetry on the lattice, bundle 1c75848f…)",
+      "relationship": "Imported dependency: IsCentral, centerTwist and Contribution.result (twist invariance of latticeAction, Polyakov twist z·P and gauge covariance) are used in conjuncts (2) and (3)."
+    },
+    {
+      "reference": "Accepted track contributions pr-10-51d3068eb273-4b9f0e7dcbd1 and pr-12-5e1db83b84ba-e1479e1a1833",
+      "relationship": "Definitions only (LinkConfig, Site, gaugeAct, latticeAction, polyakovLoop), reached through pr-15. Their main theorems are not used, so they are not declared as direct dependencies."
+    },
+    {
+      "reference": "Accepted nonformal note pr-17-bfd4b7609b07-a0803561d772, Theorem 1A(2) (by @Amarudinn)",
+      "relationship": "Informal source of the corner moduli W^{(h)} and V_flat/G ≅ Hom(ℤ^d,G)/G. Not a formal dependency."
+    },
+    {
+      "reference": "G. 't Hooft, On the phase transition towards permanent quark confinement, Nucl. Phys. B 138 (1978); B. Svetitsky and L. G. Yaffe, Nucl. Phys. B 210 (1982)",
+      "relationship": "Classical source of center symmetry and the Polyakov-loop order parameter."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9908164 (Keurentjes, flat connections on the 3-torus)",
+      "relationship": "Background on moduli of commuting holonomies and their center action."
+    }
+  ],
+  "research_direction": "Lattice regularization route: formal structure of classical vacua (flat configurations) on the torus and their center sectors",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/research/research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+        "title": "Classical Vacua Moduli, Hessian Nullity, and Transfer-Matrix Spectral Bounds",
+        "authors": [
+          "Amarudinn (pr-17)"
+        ],
+        "relationship": "Source of the corner moduli family; the center-sector action on it is formalised here.",
+        "priority_evidence": "Credited on the Yang–Mills ledger as nonformal note pr-17."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the Yang–Mills ledger (pnp list: pr-10, pr-12, pr-15, pr-16, pr-17), all PRs of MuncleUscles/yang-mills (only our #18 is open) and public Lean lattice-gauge work (mrdouglasny/lgt, which treats measures and strong-coupling decay, not center action on flat moduli) were read. No credited or open contribution states the corner twist identity or orbit separation. The center action on flat moduli is standard physics folklore; this bundle claims its formalisation in the track's lattice language, not its discovery."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/center-twisted-corners.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/center-twisted-corners.json --lean (dependency pr-15 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-15-c4fdad553730-72709631a002",
+      "use": "Contribution.result conjunct (1) gives latticeAction f (centerTwist …) = latticeAction f U, applied to W^{(h)} after the corner identity; conjunct (2) gives polyakovLoop (centerTwist z τ (b τ) U) b τ = z·P and gauge covariance g_b P g_b⁻¹, combined in twist_not_gauge.",
+      "importance": "Essential: both the action equality and the orbit separation are pr-15 facts transported to the corner moduli."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Definitions and the twist theorem are pr-15's (MuncleUscles); the moduli family is from note pr-17 (Amarudinn). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Classical (zero-temperature) statement only: no measure, Hessian or transfer matrix. The orbit separation (3) needs a class function that separates P from zP (e.g. the fundamental trace for SU(N) with z ≠ 1 and P with nonzero trace); it is not shown that every nontrivial twist leaves the orbit. Does not prove that every flat configuration is gauge-equivalent to a corner (that is the pending converse of pr-16), so the result describes the center action on the corner family, not yet on all of V_flat/G. Does not touch the continuum or the Clay mass-gap problem."
+}
