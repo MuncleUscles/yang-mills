@@ -247888,7 +247888,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T16:02:28.117Z",
+  "updatedAt": "2026-12-01T16:02:35.223Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46681618232",
   "record": {
     "adjudication_finished_round": 0,
@@ -247896,7 +247896,7 @@
     "award_budget": "300",
     "challenge_reviews": [],
     "challenges": [],
-    "credited_points": "240",
+    "credited_points": "260",
     "deadline": 1796140385,
     "digest": "3eda84fc9274159324717449db54c29b79bb5e3cf02b5944153cef5bc82be05f",
     "evidence": {
@@ -247968,8 +247968,8 @@
     "impact_reserve": "60",
     "initial_paid": "240",
     "merge_commit": "03bd16b178dccac458f5830be1f8f974c4f88311",
-    "reserve_returned": "0",
-    "reserve_settled": false,
+    "reserve_returned": "20",
+    "reserve_settled": true,
     "round": 0,
     "status": "credited",
     "verdict": {
@@ -248175,9 +248175,23 @@
       "pr-10-51d3068eb273-4b9f0e7dcbd1",
       "pr-12-5e1db83b84ba-e1479e1a1833"
     ],
-    "paid_points": "0",
+    "paid_points": "40",
     "reason": "Award two bands total: 40 points from the existing 60-point reserve. The demonstrated reuse is useful known infrastructure, not impact beyond routine infrastructure. No additional award is justified by imports, the appended axial-gauge specialization, or indirect dependencies; the two allocations cover distinct direct uses without recursive propagation or duplicate credit. The remaining 20 points return to the downstream contributor, leaving its upfront 240-point payout and fixed 300-point total budget unchanged.",
-    "returned_points": "0",
+    "recipient_allocations": [
+      {
+        "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "points": "20",
+        "subject": "contributor",
+        "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F"
+      },
+      {
+        "id": "pr-12-5e1db83b84ba-e1479e1a1833",
+        "points": "20",
+        "subject": "contributor",
+        "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F"
+      }
+    ],
+    "returned_points": "20",
     "round": 0,
     "route_commitments": [
       {
@@ -248200,6 +248214,6 @@
     "route_history": [],
     "routing_revision": 0,
     "source_digest": "3eda84fc9274159324717449db54c29b79bb5e3cf02b5944153cef5bc82be05f",
-    "status": "provisional"
+    "status": "settled"
   }
 }
