@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Lattice gauge stabilizers: Stab(W^(h)) = Z_G(h), and the pr-12 axial gauge is unique up to τ-static transformations",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-22-3435827a635c-1e91da68c2c8.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46717625015",
-      "updatedAt": "2026-12-01T18:56:51.287Z",
+      "updatedAt": "2026-12-01T18:56:57.014Z",
       "commentId": 7321338962,
       "needsResume": true
     },
