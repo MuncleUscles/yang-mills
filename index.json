@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+      "contract": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/yang-mills",
+      "pr": 20,
+      "head": "9ce33cbc6f13345d5aaaf1312a0994760f79494f",
+      "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+      "policy": "56e3d0e86958d1f5f36976c8eecf234a3f8117557e7c5d6f6f0395d59be6234d",
+      "protocolCommit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Corner flats are commuting tuples, and their gauge orbits are exactly simultaneous conjugacy classes (Thm 1A(2) corner moduli)",
+      "status": "verifying",
+      "points": "0",
+      "impact": null,
+      "dependencies": [],
+      "report": "reports/pr-20-9ce33cbc6f13-95a63add1ff1.json",
+      "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46681618232",
+      "updatedAt": "2026-12-01T15:45:24.244Z",
+      "commentId": 7316272038,
+      "needsResume": true
+    },
+    {
       "id": "pr-18-6b352b619e50-cd74a757b84c",
       "contract": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
       "chainId": 61999,
