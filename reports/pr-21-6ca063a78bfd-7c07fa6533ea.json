@@ -138686,6 +138686,15 @@
           "outcome": "accepted"
         }
       }
+    },
+    "settle-impact-r0": {
+      "intent": {
+        "address": "0x983d27779df7d495d4c881ab0925b42a7bbf76d7",
+        "sender": "0x9d31b54f4619f40aae15849a0e6ad6581bbf6715",
+        "method": "settle_impact",
+        "argsSha256": "54136522f87e2fc94aeef7dd3045aca648e7c0689e8d7dbb0c05d9741453b022",
+        "independent": false
+      }
     }
   },
   "startedAt": "2026-12-01T17:07:15.518Z",
@@ -138900,7 +138909,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T17:23:53.828Z",
+  "updatedAt": "2026-12-01T17:27:21.202Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46698775901",
   "record": {
     "adjudication_finished_round": 0,
