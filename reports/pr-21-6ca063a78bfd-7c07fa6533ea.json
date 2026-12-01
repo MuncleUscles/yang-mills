@@ -84616,7 +84616,8 @@
         "method": "finalize",
         "argsSha256": "54136522f87e2fc94aeef7dd3045aca648e7c0689e8d7dbb0c05d9741453b022",
         "independent": false
-      }
+      },
+      "hash": "0xafb2260da838e8bd722481f5e126abc7a7224276f8955abe696a449fdf66e936"
     }
   },
   "startedAt": "2026-12-01T17:07:15.518Z",
@@ -84831,7 +84832,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T17:19:02.905Z",
+  "updatedAt": "2026-12-01T17:19:09.423Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46698775901",
   "record": {
     "adjudication_finished_round": 0,
