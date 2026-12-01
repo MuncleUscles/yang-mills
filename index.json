@@ -20,14 +20,36 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-20-9ce33cbc6f13-95a63add1ff1",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+            "points": "20",
+            "reason": "The downstream proof applies the faithful-unitary Wilson-vacuum equivalence to the corner configuration and composes it with corner flatness iff commutativity. This supplies the actual bridge from the new corner characterization to Wilson-action minimizers, rather than merely importing definitions. It is useful but replaceable classical infrastructure, warranting modest impact credit, not discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-12-5e1db83b84ba-e1479e1a1833",
+            "points": "20",
+            "reason": "The coordinate-step lemma val_add_e_of_lt is used in line_val_zero, which feeds line_const and the gauge-orbit rigidity argument identifying the conjugating element with the gauge value at the origin. This is concrete reuse within the substantive orbit proof, but the elementary lattice arithmetic is readily replaceable. The final axial-gauge conjunct merely specializes the earlier theorem to corners already in axial form and does not justify additional credit."
+          }
+        ],
+        "reason": "Award two bands total: 40 points from the existing 60-point reserve. The demonstrated reuse is useful known infrastructure, not impact beyond routine infrastructure. No additional award is justified by imports, the appended axial-gauge specialization, or indirect dependencies; the two allocations cover distinct direct uses without recursive propagation or duplicate credit. The remaining 20 points return to the downstream contributor, leaving its upfront 240-point payout and fixed 300-point total budget unchanged."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1",
         "pr-12-5e1db83b84ba-e1479e1a1833"
       ],
       "report": "reports/pr-20-9ce33cbc6f13-95a63add1ff1.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46681618232",
-      "updatedAt": "2026-12-01T15:58:34.101Z",
+      "updatedAt": "2026-12-01T15:58:42.183Z",
       "commentId": 7316272038,
       "needsResume": true
     },
