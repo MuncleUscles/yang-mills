@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-21-6ca063a78bfd-7c07fa6533ea",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+            "points": "20",
+            "reason": "Substantive infrastructure reuse is demonstrated: the downstream proof uses the earlier lattice and Wilson action definitions and applies its proved unitary Frobenius identity to the represented holonomy commutator in each plane, converting the computed Wilson weights into squared Frobenius commutator energy. This is more than an import or citation. However, the reused identity and setup are classical and readily replaceable; the downstream's main plaquette computation and count of doubly-last sites are established separately. One band recognizes useful known infrastructure, not discovery."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence supports meaningful reuse but not impact beyond routine infrastructure sufficient for a higher band. The several reused definitions and identity constitute one infrastructure dependency, not separate awards; no circular attribution or duplicate allocation is demonstrated. The remaining 40 points return to the downstream contributor, the upfront 240-point payout remains unchanged, and the fixed 300-point total is preserved without recursive propagation."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1"
       ],
       "report": "reports/pr-21-6ca063a78bfd-7c07fa6533ea.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46698775901",
-      "updatedAt": "2026-12-01T17:23:40.997Z",
+      "updatedAt": "2026-12-01T17:23:47.931Z",
       "commentId": 7318702032,
       "needsResume": true
     },
