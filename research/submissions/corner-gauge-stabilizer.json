@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Lattice gauge stabilizers: Stab(W^(h)) = Z_G(h), and the pr-12 axial gauge is unique up to τ-static transformations",
+  "claim": "On the periodic lattice (ℤ/Lℤ)^d (L ≥ 1, any group G, gauge action U_{x,μ} ↦ g_x U_{x,μ} g_{x+e_μ}^{-1} as in credited pr-10), GaugeStab.result proves three statements. (1) for every link configuration U, a gauge transformation fixing U is determined by its value at the origin, so the gauge stabilizer of U embeds into G by evaluation at one site; (2) for the corner configuration W^(h) of credited note pr-17 (h_μ on the links leaving the last slice x_μ = L−1, identity elsewhere) and any h : Fin d → G, a gauge transformation g fixes W^(h) if and only if g is constant with value c commuting with every h_μ. Thus Stab(W^(h)) ≅ Z_G(h) = ⋂_μ Z_G(h_μ), the group-level form of the pure-gauge/moduli split in pr-17 Theorem 1B (|Λ| dim G − dim Z_G(h) pure-gauge directions). (3) For every configuration U and direction τ, an axial gauge fixing g0 exists (credited pr-12: τ-links trivial off the last slice), and a gauge transformation g puts U into axial gauge if and only if g·g0⁻¹ is constant along every non-wrapping τ-step, i.e. the residual gauge group of the axial gauge is exactly the τ-static transformations. (1) and (2) rest on a connectivity lemma: any predicate true at 0 and preserved by every step x ↦ x + e_ν with x_ν + 1 < L holds at every site.",
+  "novelty": "Credited pr-10, pr-12, pr-15, pr-16 and our credited pr-18 treat gauge invariance, existence of the axial gauge, center twists and flatness, but none computes a gauge stabilizer or the residual freedom of a gauge fixing. Note pr-17 Theorem 1B asserts that W^(h) has |Λ| dim G − dim Z_G(h) pure-gauge Hessian modes, which presupposes that the stabilizer of W^(h) is Z_G(h); this bundle proves that group-level fact exactly, for arbitrary groups, together with the general injectivity of evaluation at a site. Conjunct (3) upgrades pr-12's existence statement (imported and used) to a complete description of all axial gauge fixings of a configuration. It complements, and does not depend on, our queued corner-orbit submission (gauge equivalence of corners ⇔ simultaneous conjugacy).",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge and Polyakov loops), by MuncleUscles",
+      "relationship": "Imported dependency: Contribution.result supplies the axial gauge fixing g0 in conjunct (3), whose uniqueness-up-to-static-transformations is proved here."
+    },
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action and gauge invariance), by MuncleUscles",
+      "relationship": "Definitions only (Site, e, LinkConfig, GaugeTransform, gaugeAct), reached through pr-12. pr-10's main theorem is not used, so it is not declared as a direct dependency."
+    },
+    {
+      "reference": "Accepted nonformal note pr-17-bfd4b7609b07-a0803561d772, Theorems 1A(2) and 1B (by @Amarudinn)",
+      "relationship": "Informal source of the corner configurations W^(h) and of the pure-gauge mode count |Λ| dim G − dim Z_G(h). Not a formal dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-18-6b352b619e50-cd74a757b84c (converse of pr-16), by @acastellana",
+      "relationship": "Context: with pr-16 it characterises flat configurations; not used in this proof."
+    },
+    {
+      "reference": "Classical lattice gauge theory: the residual (global) gauge symmetry after complete gauge fixing on a connected lattice; e.g. J. Smit, Introduction to Quantum Fields on a Lattice (CUP, 2002)",
+      "relationship": "Classical statement that a gauge transformation fixing a configuration is determined at one site; formalised here on the periodic lattice."
+    }
+  ],
+  "research_direction": "Lattice regularization route: formal structure of classical vacua (flat configurations) on the torus, their gauge orbits and stabilizers",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/research/research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+        "title": "Classical Vacua Moduli, Hessian Nullity, and Transfer-Matrix Spectral Bounds",
+        "authors": [
+          "Amarudinn (pr-17)"
+        ],
+        "relationship": "Defines W^(h) and states the pure-gauge/moduli split of Theorem 1B that this bundle makes exact at the group level.",
+        "priority_evidence": "Credited note on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the Yang–Mills ledger (pr-10, pr-12, pr-15, pr-16, pr-17, pr-18) and all PRs on MuncleUscles/yang-mills were read; none states or proves a gauge-stabilizer result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/corner-gauge-stabilizer.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/corner-gauge-stabilizer.json --lean (dependency pr-12, and through it pr-10, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-12-5e1db83b84ba-e1479e1a1833",
+      "use": "Contribution.result (existence of the axial gauge fixing) is applied in GaugeStab.axial_residual, conjunct (3) of GaugeStab.result.",
+      "importance": "Essential for conjunct (3): existence of the axial gauge is pr-12's; this bundle adds its exact residual freedom."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions are pr-10's and the axial gauge existence is pr-12's (both MuncleUscles; pr-12 is a declared formal dependency); W^(h) and the Theorem 1B mode count are from note pr-17 (@Amarudinn). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Group-level statement only: it does not compute the Wilson Hessian, its kernel dimension, or Lie-algebra dimensions, and it does not prove that every flat configuration is gauge-equivalent to a corner configuration. No continuum or mass-gap claim."
+}
