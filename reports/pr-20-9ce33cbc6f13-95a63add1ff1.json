@@ -97312,7 +97312,7 @@
     }
   },
   "startedAt": "2026-12-01T15:42:12.850Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -97532,15 +97532,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T15:49:03.468Z",
+  "updatedAt": "2026-12-01T15:49:10.083Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46681618232",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796140385,
     "digest": "3eda84fc9274159324717449db54c29b79bb5e3cf02b5944153cef5bc82be05f",
     "evidence": {
       "artifact_hash": "a09f4713185f3125863c232845aecf7ea0a2f35fe0881931df337e54c2f7ac57",
@@ -97609,8 +97609,22 @@
       "worker_commit": "e72ff4a2b51e8cfa809865555116dfc3855e1e2e"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "300",
+      "evidence_refs": [
+        "pr-20-9ce33cbc6f13-95a63add1ff1",
+        "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "pr-12-5e1db83b84ba-e1479e1a1833",
+        "pr-17-bfd4b7609b07-a0803561d772",
+        "pr-18-6b352b619e50-cd74a757b84c"
+      ],
+      "novelty": 1,
+      "reason": "Accept for modest, incremental formalization credit. The verified result establishes that the explicit corner configurations are flat exactly for commuting tuples and that their gauge equivalence is exactly simultaneous conjugacy. In particular, the orbit-rigidity argument supplies independently useful formal content beyond the previously formalized one-direction reconstruction. This is classical holonomy mathematics already encompassed by the credited research note's informal moduli classification, not a new mathematical discovery; the submission acknowledges that source. The Wilson-vacuum equivalence is an application of pr-10, and the final axial-gauge conjunct merely specializes pr-12, so neither merits separate novelty credit. The substantive formal work is the corner-flatness characterization and orbit classification. It gives the injectivity component of the flat-moduli correspondence, not surjectivity, a continuum quantum theory, or a mass gap. These limitations warrant the lowest positive bands.",
+      "reusability": 1,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0x31b71d718c5f590e28cf074da12127ff189d133a6f8a9ae5dcab8d82c86799bd"
 }
