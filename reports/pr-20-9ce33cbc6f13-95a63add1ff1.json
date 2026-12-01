@@ -247885,10 +247885,7 @@
     "verifier": "0xC66C590D36db46e9A012540d535b13dC457af248",
     "signature": "0x66171081e68eefa3fcbbce747da4ccd26c5c3134d29a77e8ad15482f1281ec712d909fbf89cc12963c533c2c0d7f8749fffd35c5044f60c0368a45c378c1d45f1c"
   },
-  "blockedConsensus": false,
-  "error": "fetch failed",
-  "temporaryFailure": true,
-  "updatedAt": "2026-12-01T16:02:35.223Z",
+  "updatedAt": "2026-12-01T16:02:42.088Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46681618232",
   "record": {
     "adjudication_finished_round": 0,
@@ -248215,5 +248212,23 @@
     "routing_revision": 0,
     "source_digest": "3eda84fc9274159324717449db54c29b79bb5e3cf02b5944153cef5bc82be05f",
     "status": "settled"
-  }
+  },
+  "points": {
+    "impact_points": "0",
+    "initial_points": "582",
+    "mode": "contribution points on this Intelligent Contract",
+    "note_points": "0",
+    "points": "582",
+    "problem": "yang-mills",
+    "returned_points": "22",
+    "total_award_budgets": "2700",
+    "total_awarded": "2640",
+    "total_impact_points": "184",
+    "total_initial_points": "2456",
+    "total_note_points": "300",
+    "total_reserved_points": "60",
+    "total_returned_points": "236",
+    "transferable": false
+  },
+  "completedAt": "2026-12-01T16:02:42.088Z"
 }
