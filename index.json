@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-38-b7dcb9035aeb-83db8243a231",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-34-5b76233423e1-10953cfe2914",
+            "points": "40",
+            "reason": "The downstream proof explicitly applies the first conjunct of NearFlat.result.2 to obtain a staircase gauge with per-link error at most D·sqrt(2S). This quantitative estimate supplies the action dependence in the all-base-point Polyakov conjugacy and trace bounds; replacing it requires a substantive gauge-fixing argument, not routine infrastructure. The proof also reuses its conjugation-invariant length and approximate-equality machinery. These uses support one substantive award, not separate awards for each helper or corollary."
+          }
+        ],
+        "reason": "Award two bands, totaling 40 points from the existing 60-point reserve. The earlier gauge-fixing theorem supplies a substantial mathematical input distinct from the downstream conjugacy, covariance and trace arguments. The planned sequence and incremental downstream extension warrant scrutiny, but the explicit quantitative input establishes meaningful reuse rather than citation-only use or circular attribution. Classical gauge-fixing ideas receive no discovery credit, and the evidence does not demonstrate unusually strong impact warranting band3. The remaining 20 reserve points return to the downstream contributor; the upfront payout remains unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-34-5b76233423e1-10953cfe2914"
       ],
       "report": "reports/pr-38-b7dcb9035aeb-83db8243a231.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46990782591",
-      "updatedAt": "2026-12-02T23:22:41.542Z",
+      "updatedAt": "2026-12-02T23:22:46.555Z",
       "commentId": 7361476127,
       "needsResume": true
     },
