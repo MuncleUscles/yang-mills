@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Near-flat lattice gauge fields: explicit gauge fixing to the Polyakov-loop corner, with a quadratic Wilson-action gap (Łojasiewicz) for abelian groups",
+  "claim": "NearFlat.result proves, on the periodic lattice (ℤ/Lℤ)^d (any d, L ≥ 1), with h_μ = P_μ(U,0) the Polyakov loops of U at the origin (pr-12), W^(h) the corner configuration of pr-20 and D = (L²+L)·d: (1) for every group G and every conjugation-invariant length ℓ on G (ℓ(1)=0, ℓ(a⁻¹)=ℓ(a), ℓ(ab) ≤ ℓ(a)+ℓ(b), ℓ(aba⁻¹)=ℓ(b)): if every plaquette of U has ℓ ≤ ε, then some gauge transform g (the explicit staircase gauge: parallel transport from the origin along directions 0,1,…,d−1) satisfies ℓ((gU)_{x,μ}⁻¹ W^(h)_{x,μ}) ≤ D·ε on every link, and ℓ((h_ν h_μ)⁻¹ h_μ h_ν) ≤ L²·ε for all μ, ν; (2) for every unitary representation ρ : G → U(n), with ‖·‖_F the Frobenius norm and S_W pr-10's Wilson action: some gauge transform g has ‖ρ(W^(h)_{x,μ}) − ρ((gU)_{x,μ})‖_F ≤ D·√(2 S_W(U)) on every link, ‖ρ(h_μ h_ν) − ρ(h_ν h_μ)‖_F ≤ L²·√(2 S_W(U)), and if G is abelian there is a flat configuration V with ‖ρ(V_{x,μ}) − ρ((gU)_{x,μ})‖_F ≤ D·√(2 S_W(U)) on every link, i.e. S_W(U) ≥ dist_gauge(U, flat)² / (2D²). So small Wilson action forces U, up to gauge, close to the normal form of the classical vacua (pr-20) with nearly commuting holonomies, with explicit constants; for abelian groups the action has a quadratic (Łojasiewicz exponent 1/2) lower bound by the gauge-invariant distance to the vacuum set. Proof: the staircase gauge is analysed with defect counting — a relation R k a b := ℓ(a⁻¹b) ≤ kε compatible with the group law — giving slide (m defects), rectangle (m·n), Polyakov transport (L² per step) and shift-identity bounds; the plaquette bound ‖ρ(U_p) − 1‖_F² = 2·w(ρ(U_p)) ≤ 2 S_W comes from unitary invariance of the trace norm, valid for any lattice action whose weight dominates ℓ²/2. The ε = 0 case recovers exact gauge equivalence of flat configurations to corners.",
+  "novelty": "The ledger so far is exact: pr-10 shows S_W = 0 iff flat (faithful ρ), pr-20 classifies corner flats and their orbits, pr-21 computes the corner action. Nothing on the ledger says anything about configurations of small but nonzero action. This bundle gives the first quantitative stability statement: small action ⇒ (up to an explicit gauge) close to the Polyakov-loop normal form, with explicit volume-dependent constants, for any group and any conjugation-invariant length, and a quadratic Łojasiewicz gap for abelian groups. Smallness-of-plaquettes gauge fixing is classical in spirit (Lüscher's admissibility condition, Bałaban's small-field gauge fixing, Uhlenbeck gauge in the continuum); no discovery priority is claimed for that idea — the contribution is the explicit, constant-tracking, group-agnostic lattice theorem on this track's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-20-9ce33cbc6f13-95a63add1ff1 (corner flats and their gauge orbits), by @acastellana",
+      "relationship": "Imported dependency: corner W^(h) is the target normal form; Contribution.result.1 (corner flat iff commuting) gives the abelian flat approximation in (2); corner_last, corner_off and L_smul_e are pr-20's."
+    },
+    {
+      "reference": "Accepted track contribution pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge and Polyakov loops), by MuncleUscles",
+      "relationship": "linePath and polyakovLoop, reached through pr-20; the staircase gauge iterates linePath."
+    },
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action), by MuncleUscles",
+      "relationship": "Site, e, LinkConfig, gaugeAct, plaquette (plaquette_self/plaquette_swap), latticeAction, wilsonAction, wilsonWeight, IsUnitaryRep, IsFlat, reached through pr-20."
+    },
+    {
+      "reference": "Accepted contribution pr-21 (Wilson action of a corner configuration), by @acastellana",
+      "relationship": "Context: exact action of the normal form; not used here (planned follow-up combines it with this bundle)."
+    },
+    {
+      "reference": "Accepted track contribution pr-25-95958a885d98-d2e0805a6dab (every flat configuration is gauge equivalent to a corner; flat moduli = commuting tuples mod conjugation), by @acastellana",
+      "relationship": "Shares the staircase construction; its existence half is the ε = 0 case of (1) here, and (1) is the quantitative (small-action) extension of it. Not imported."
+    },
+    {
+      "reference": "M. Lüscher, Topology of lattice gauge fields, Commun. Math. Phys. 85 (1982) 39–48; T. Bałaban, small-field renormalization papers (CMP 1980s); K. Uhlenbeck, Connections with L^p bounds on curvature, CMP 83 (1982)",
+      "relationship": "Classical small-field / admissibility gauge fixing in lattice and continuum gauge theory; no priority claimed."
+    }
+  ],
+  "research_direction": "Lattice regularization route: quantitative structure of the Wilson action near the classical vacua (stability of the flat moduli, coercivity)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/20",
+        "title": "Corner flats are commuting tuples; their gauge orbits are simultaneous conjugacy classes (Thm 1A(2) injectivity)",
+        "authors": [
+          "acastellana (pr-20)"
+        ],
+        "relationship": "Supplies the corner normal form approximated here.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/research/research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+        "title": "Classical Vacua Moduli, Hessian Nullity, and Transfer-Matrix Spectral Bounds",
+        "authors": [
+          "Amarudinn (pr-17)"
+        ],
+        "relationship": "Discusses the vacuum moduli and the Wilson Hessian near them; this bundle gives a nonperturbative quantitative replacement for the local picture.",
+        "priority_evidence": "Credited note on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the Yang–Mills ledger (pr-10, 12, 15, 16, 17, 18, 20, 21, 22) and all PRs on MuncleUscles/yang-mills (#1–#23) were read; none states any bound for configurations of small nonzero action."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/near-flat-gauge-fixing.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/near-flat-gauge-fixing.json --lean (dependency pr-20, and through it pr-12 and pr-10, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+      "use": "Contribution.result.1 (a corner is flat iff its holonomies commute) gives the flat configuration V in the abelian part of (2); corner, corner_last and corner_off (the shift identities of the normal form) close the staircase estimate in (1); L_smul_e gives lattice periodicity.",
+      "importance": "Essential: the target normal form W^(h) and its flatness criterion are pr-20's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions are pr-10's and pr-12's (MuncleUscles); corner configurations are pr-20's. Small-field gauge fixing is classical (Lüscher, Bałaban, Uhlenbeck). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Constants are explicit but not optimal: D = (L²+L)·d grows with the lattice size, and the distance is a per-link sup bound. For nonabelian G the bound is to the corner W^(h), which is flat only if the h_μ commute (they commute up to L²·√(2S_W)); a quadratic gap to the flat set itself is false for nonabelian groups (almost-commuting pairs give action ~a⁴ at distance ~a), not formalized here. No upper bound on S_W, no measure, continuum limit or mass gap."
+}
