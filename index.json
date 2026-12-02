@@ -20,7 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-37-bfe7f263cbfb-4dcb95d815e9",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-34-5b76233423e1-10953cfe2914",
+            "points": "80",
+            "reason": "Substantive reuse beyond routine infrastructure: c3 uses the earlier staircase-gauge estimate to prove Polyakov-loop rigidity in the same gauge; w_comm uses its quantitative holonomy-commutator bound to control the corner's action; c4 uses its flat approximant. Replacing these inputs requires reconstructing the quantitative gauge-fixing argument, not merely standard algebra. Credit is for these new uses, not the repeated lower-gap statements or the announced follow-up plan. The evidence does not support band3."
+          },
+          {
+            "band": 1,
+            "id": "pr-21-6ca063a78bfd-7c07fa6533ea",
+            "points": "40",
+            "reason": "Concrete useful reuse: corner_act applies the exact corner-action formula after corner_eq identifies the two corner definitions, then combines it with the holonomy-commutator estimate to bound the normal form's action. This supplies a distinct action-evaluation step rather than duplicating the gauge-fixing award. The plaquette computation and site count are elementary and replaceable, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Three bands allocate 120 points from the existing 120-point reserve; the 480-point upfront payout and 600-point total remain unchanged. The Wilson-action foundations are genuinely used for gauge invariance, nonnegativity and vanishing on flat fields, but are replaceable classical infrastructure and receive no additional allocation under the global ceiling. The selected awards recognize distinct mathematical inputs, not citations, imports, identities or repeated theorem statements. The supplied proof supports forward reuse without circular attribution; planned staging alone does not establish artificial splitting. No recursive credit is assigned."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1",
         "pr-21-6ca063a78bfd-7c07fa6533ea",
@@ -28,7 +50,7 @@
       ],
       "report": "reports/pr-37-bfe7f263cbfb-4dcb95d815e9.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46981785925",
-      "updatedAt": "2026-12-02T22:31:26.906Z",
+      "updatedAt": "2026-12-02T22:31:34.411Z",
       "commentId": 7360270112,
       "needsResume": true
     },
