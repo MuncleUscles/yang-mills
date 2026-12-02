@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Polyakov-loop rigidity at every base point: the Wilson action controls Polyakov traces and conjugacy classes; Lipschitz traces, center-sector separation",
+  "claim": "PolyRigid.result proves, on the periodic lattice (ℤ/Lℤ)^d (any d, L ≥ 1), for every group G, with P_τ(U,b) pr-12's Polyakov loop and linePath its line holonomy, h_τ = P_τ(U,0) (hol U), and, for every unitary representation ρ : G → U(n), S = pr-10's Wilson action, ‖·‖_F the Frobenius norm (fn), D = (L²+L)d (cD L d) and ε(U) = L·D·√(2S(U)): (1) Line conjugacy, any U: P_τ(U, b + m·e_τ) = c⁻¹·P_τ(U,b)·c with c = linePath U b τ m. (2) Gauge covariance: P_τ(gU,b) = g_b·P_τ(U,b)·g_b⁻¹ (pr-15's statement, reproved here because pr-15 cannot be imported together with pr-34). (3) Rigidity of U's own Polyakov loops at every base point: for all τ and b there is k ∈ G with ‖ρ(P_τ(U,b)) − ρ(k·h_τ·k⁻¹)‖_F ≤ ε(U), and the gauge-invariant trace bound |tr ρ(P_τ(U,b)) − tr ρ(h_τ)| ≤ √n·ε(U). (4) All Polyakov traces agree: |tr ρ(P_τ(U,b)) − tr ρ(P_τ(U,b'))| ≤ 2√n·ε(U) for all b, b'. (5) Lipschitz in gauge distance: if every link of U' is within δ of gU (‖ρ(U'_{x,i}) − ρ((gU)_{x,i})‖_F ≤ δ), then |tr ρ(P_τ(U',b)) − tr ρ(P_τ(U,b))| ≤ √n·L·δ. (6) Center-sector separation: if z acts by a scalar, ρ(z·a) = ω·ρ(a) for all a (e.g. z central and ρ irreducible), and P_τ(U',b) = z·P_τ(U,b) (exactly what pr-15's center twist through b does, at equal action), then under the hypothesis of (5) |ω − 1|·|tr ρ(P_τ(U,b))| ≤ √n·L·δ. With (3) (one line of arithmetic, not a separate Lean clause): every gauge transform of U is at link distance ≥ |ω − 1|·(|tr ρ(h_τ)| − √n·ε(U))/(√n·L) from its center-twisted copy, so for small action and |tr ρ(h_τ)| away from 0 the center sectors are quantitatively separated; this is a quantitative, configuration-level counterpart of pr-15's selection rule. Proof: (1) concatenation of line holonomies plus periodicity b + L·e_τ = b; (2) telescoping; (3) pr-34's staircase gauge g puts every link of gU within D·√(2S(U)) of the corner W^(h); telescoping link errors around the loop (the line-path estimate of #37, in pr-34's conjugation-invariant length ℓ(a) = ‖ρ(a) − 1‖_F) gives ‖ρ(P_τ(W^(h),b)) − ρ(P_τ(gU,b))‖_F ≤ ε(U) at every b; by (1) and pr-20's polyakov_corner, P_τ(W^(h),b) is conjugate to h_τ; undo g by (2) and use conjugation invariance of ℓ; traces are class functions and |tr M| ≤ √n‖M‖_F is Cauchy–Schwarz against 1 in the Frobenius inner product; (5) the same telescoping; (6) tr(ω·M) = ω·tr M.",
+  "novelty": "Credited #37 proved Polyakov-loop rigidity only for the gauge-fixed field gU and only at base points with b_τ = 0, and its limitations list exactly what was missing: other base points, U's own loops, and a trace bound. This record supplies all three, in gauge-invariant form: every Polyakov loop of U, at every base point, is O(L·D·√S)-close to a conjugate of h_τ, and every Polyakov trace (the order parameter of the confinement transition) is within √n·L·D·√(2S) of tr ρ(h_τ), so in a small-action field the Polyakov trace is nearly constant over the lattice. It adds a Lipschitz bound for Polyakov traces in gauge distance and a center-sector separation inequality, a configuration-level quantitative counterpart to pr-15's exact selection rule. Exact line conjugacy (1) and covariance (2) are elementary; (2) is pr-15's and is reproved only for the import constraint. Center symmetry and Polyakov loops as order parameters are classical (Polyakov 1978, Susskind 1979, Svetitsky–Yaffe 1982); no priority is claimed for those ideas, only for these explicit lattice inequalities on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-34-5b76233423e1-10953cfe2914 (near-flat gauge fixing to the Polyakov-loop corner), by @acastellana",
+      "relationship": "Imported dependency: NearFlat.result.2 supplies the staircase gauge with every link of gU within D·√(2S) of W^(h); its CNorm / approximate-equality algebra (m_cn, rep_diff, apx_gen) and Frobenius layer (fn, fnorm_spec) carry every estimate."
+    },
+    {
+      "reference": "Accepted track contribution pr-37-bfe7f263cbfb-4dcb95d815e9 (two-sided Wilson-action gap, gauge-fixed Polyakov rigidity on b_τ = 0), by @acastellana",
+      "relationship": "Context and direct predecessor: this record removes its stated rigidity limitations. Its short line-path lemma (line_cmp) is copied. It is not imported because its dependency height is 5 and the protocol's depth limit is 4."
+    },
+    {
+      "reference": "Accepted track contribution pr-15-c4fdad553730-72709631a002 (center symmetry, Polyakov-loop covariance, selection rule), by MuncleUscles",
+      "relationship": "Its covariance statement is reproved as (2), following its telescoping proof. Its center twist (P_τ(U^z,b) = z·P_τ(U,b), S(U^z) = S(U)) supplies the hypothesis of (6). It is cited, not imported: importing it with pr-34 changes pr-15.fixed_zero."
+    },
+    {
+      "reference": "Accepted track contributions pr-20-9ce33cbc6f13-95a63add1ff1 (corner flats), by @acastellana; pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge, Polyakov loops) and pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action), by MuncleUscles",
+      "relationship": "corner and polyakov_corner (pr-20), linePath, polyakovLoop and sliceBase_add_val (pr-12), and the lattice, gauge-action and Wilson-action definitions (pr-10), reached through pr-34. Not declared."
+    },
+    {
+      "reference": "A. M. Polyakov, Phys. Lett. B 72 (1978); L. Susskind, Phys. Rev. D 20 (1979); B. Svetitsky and L. G. Yaffe, Nucl. Phys. B 210 (1982)",
+      "relationship": "Classical: the Polyakov loop as the order parameter of center symmetry. No priority is claimed for the concepts."
+    }
+  ],
+  "research_direction": "Lattice regularization route: quantitative structure of the Wilson action near the classical vacua (Polyakov loops, center symmetry)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/37",
+        "title": "Two-sided Wilson-action gap: action ≍ squared distance to the Polyakov-loop corner + commutator energy; exact exponent 2 for abelian groups; Polyakov-loop rigidity",
+        "authors": [
+          "acastellana (pr-37)"
+        ],
+        "relationship": "Its gauge-fixed rigidity on the slice b_τ = 0 is extended here to every base point, to U's own loops and to traces (re-derived from pr-34, since pr-37 exceeds the import depth limit).",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-02 the Yang–Mills ledger through pr-37 and the open PRs on MuncleUscles/yang-mills (#26, #30, #33) were read. pr-37's limitations name the missing pieces (other base points, U's own loops, trace bound); pr-15 is exact (selection rule for twist-invariant expectations) with no small-action estimate; #30 is a 1D Z/2 ring and #33 concerns SU(2) pairs. Planned as piece 4 of the near-flat line."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polyakov-loop-rigidity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/polyakov-loop-rigidity.json --lean (dependency pr-34 and, through it, pr-20, pr-12 and pr-10, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-34-5b76233423e1-10953cfe2914",
+      "use": "NearFlat.result.2 (first conjunct): the staircase gauge g with ‖ρ(W^(h)_{x,i}) − ρ((gU)_{x,i})‖_F ≤ D·√(2S) on every link, the input of (3)–(4); m_cn, rep_diff and apx_gen (conjugation-invariant length ℓ, ℓ(a⁻¹b) = ‖ρ(b) − ρ(a)‖_F, approximate-equality algebra) for the loop telescoping in (3)–(6); fnorm_spec for the trace bound.",
+      "importance": "Essential: every √S estimate starts from it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions are pr-10's and pr-12's (MuncleUscles); the covariance proof (2) follows pr-15's telescoping argument (MuncleUscles); the gauge fixing is pr-34's and the line-path lemma pr-37's (@acastellana); corners are pr-20's. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Constants are explicit but not optimal and grow with the volume (ε = L·(L²+L)d·√(2S)); the trace bounds carry a √n. The conjugating element k in (3) is explicit in the proof but existential in the statement. (6) takes P_τ(U',b) = z·P_τ(U,b) as a hypothesis: pr-15's center twist, which provides it at equal action, is cited, not imported (import conflict with pr-34), and the separation corollary combining (3) and (6) is stated, not a Lean clause. Configuration-level only: no measure, expectation values, deconfinement transition, continuum limit or mass gap."
+}
