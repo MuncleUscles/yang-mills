@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Near-flat lattice gauge fields: explicit gauge fixing to the Polyakov-loop corner, with a quadratic Wilson-action gap (Łojasiewicz) for abelian groups",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-34-5b76233423e1-10953cfe2914.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46934329603",
-      "updatedAt": "2026-12-02T18:00:23.923Z",
+      "updatedAt": "2026-12-02T18:00:30.307Z",
       "commentId": 7353472416,
       "needsResume": true
     },
