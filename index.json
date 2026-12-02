@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Every flat lattice configuration is gauge equivalent to a corner: flat moduli = commuting tuples mod conjugation",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "320",
+      "awardBudget": "400",
+      "initialPaid": "320",
+      "impactReserve": "80",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-20-9ce33cbc6f13-95a63add1ff1"
       ],
       "report": "reports/pr-25-95958a885d98-d2e0805a6dab.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46779154187",
-      "updatedAt": "2026-12-02T00:46:14.909Z",
+      "updatedAt": "2026-12-02T00:46:21.193Z",
       "commentId": 7330584689,
       "needsResume": true
     },
