@@ -170497,10 +170497,10 @@
     "verifier": "0xC66C590D36db46e9A012540d535b13dC457af248",
     "signature": "0x1667279cd976199d45d358a8c7373e0f68a62b407336411c7174689ea54f076c1c7df42d415e4f23bf3d09263ece77113fc7a9a7712e26a66931ef42e05350481b"
   },
-  "blockedConsensus": false,
-  "error": "fetch failed",
-  "temporaryFailure": true,
-  "updatedAt": "2026-12-02T00:52:43.333Z",
+  "blockedConsensus": true,
+  "error": "Finalized execution failed: 0x9d5e21f11a8f4ee480809d62879e3953a254dbe065a7dc029415fc008f3411b6",
+  "temporaryFailure": false,
+  "updatedAt": "2026-12-02T00:52:49.179Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46779154187",
   "record": {
     "adjudication_finished_round": 0,
@@ -170731,5 +170731,18 @@
     "routing_revision": 0,
     "source_digest": "b20054950afc257ee6611cb0e46fd533f6ad83da73e9a36104bd948002e0744d",
     "status": "provisional"
-  }
+  },
+  "operationalErrors": [
+    {
+      "stage": "post-finalization",
+      "message": "Finalized execution failed: 0x9d5e21f11a8f4ee480809d62879e3953a254dbe065a7dc029415fc008f3411b6",
+      "at": "2026-12-02T00:52:49.179Z",
+      "finalizedCheck": {
+        "id": 143120630312,
+        "head": "95958a885d98c0b26e6593a3781948d3e903b89c",
+        "receiptHash": "0x22d7a5a0da07de73c9d76c3fa1fe3363d4343044b18bbe3e02471669149bea4a"
+      },
+      "recordStatus": "credited"
+    }
+  ]
 }
