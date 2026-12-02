@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-34-5b76233423e1-10953cfe2914",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+            "points": "33",
+            "reason": "The verified earlier artifact supplies the corner configuration used as the downstream approximation target. Its corner_last and corner_off lemmas close the near_corner estimate, its lattice periodicity lemma supports the transport argument, and its flatness-from-commuting-holonomies implication is applied in m_abel to produce the flat approximant. These are concrete mathematical uses, but the reused construction and flatness implication are known, readily replaceable infrastructure. The earlier gauge-orbit classification is not substantively used. One band recognizes useful infrastructure reuse without assigning discovery credit or credit for the downstream contribution's new quantitative estimates."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the downstream result's existing 100-point reserve. Return the remaining 67 points to the downstream contributor; the existing 400-point upfront payout remains unchanged and the fixed total remains 500. The evidence establishes meaningful reuse beyond citation or import, but does not justify a higher band: the downstream proof develops its own defect-counting estimates, while the earlier artifact provides an elementary normal form and flatness criterion. The supplied proofs show no circular dependence or artificial splitting that would defeat this modest infrastructure award. Multiple applications of the same infrastructure receive a single allocation, with no recursive propagation. Identity and account arrangements play no role."
+      },
       "dependencies": [
         "pr-20-9ce33cbc6f13-95a63add1ff1"
       ],
       "report": "reports/pr-34-5b76233423e1-10953cfe2914.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46934329603",
-      "updatedAt": "2026-12-02T18:03:52.365Z",
+      "updatedAt": "2026-12-02T18:03:58.650Z",
       "commentId": 7353472416,
       "needsResume": true
     },
