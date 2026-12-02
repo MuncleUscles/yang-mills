@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Polyakov-loop rigidity at every base point: the Wilson action controls Polyakov traces and conjugacy classes; Lipschitz traces, center-sector separation",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-34-5b76233423e1-10953cfe2914"
       ],
       "report": "reports/pr-38-b7dcb9035aeb-83db8243a231.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46990782591",
-      "updatedAt": "2026-12-02T23:20:32.939Z",
+      "updatedAt": "2026-12-02T23:20:37.773Z",
       "commentId": 7361476127,
       "needsResume": true
     },
