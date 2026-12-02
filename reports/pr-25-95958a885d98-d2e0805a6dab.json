@@ -134055,7 +134055,7 @@
     }
   },
   "startedAt": "2026-12-02T00:31:15.100Z",
-  "status": "provisional",
+  "status": "approved",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -134272,7 +134272,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-02T00:44:31.928Z",
+  "updatedAt": "2026-12-02T00:44:38.444Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46779154187",
   "record": {
     "adjudication_finished_round": 0,
@@ -134352,7 +134352,7 @@
       "worker_commit": "2938aca0cf92392c8413df5c51ec445c7b692e9a"
     },
     "round": 0,
-    "status": "provisional",
+    "status": "approved",
     "verdict": {
       "accept": true,
       "award": "400",
