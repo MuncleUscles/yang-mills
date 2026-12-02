@@ -20,13 +20,16 @@
       "impactReserve": "0",
       "reserveReturned": "0",
       "reserveSettled": true,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-17-bfd4b7609b07-a0803561d772",
+        "status": "not-requested"
+      },
       "dependencies": [],
       "report": "reports/pr-17-bfd4b7609b07-a0803561d772.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46872935939",
-      "updatedAt": "2026-12-02T11:38:25.496Z",
+      "updatedAt": "2026-12-02T11:38:30.471Z",
       "commentId": 7243892729,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-25-95958a885d98-d2e0805a6dab",
