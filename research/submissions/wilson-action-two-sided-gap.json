@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Two-sided Wilson-action gap: action ≍ squared distance to the Polyakov-loop corner + its commutator energy; exact exponent 2 for abelian G; Polyakov rigidity",
+  "claim": "ActionGap.result proves, on the periodic lattice (ℤ/Lℤ)^d (any d, L ≥ 1), for every group G and unitary representation ρ : G → U(n), with ‖·‖_F the Frobenius norm (fn), S = pr-10's Wilson action, h_μ = P_μ(U,0) the Polyakov loops at the origin (hol U), W^(h) the pr-20 corner, D = (L²+L)d (cD L d) and N = L^d·d²: (1) Action comparison: for all configurations U, W, every gauge transform g and δ ≥ 0 with ‖ρ(W_{x,μ}) − ρ((gU)_{x,μ})‖_F ≤ δ on every link, S(U) ≤ 2·S(W) + N·(4δ)². (2) Quadratic upper bound to the flat set, any G: if W = V is flat, S(U) ≤ N·(4δ)². (3) Normal form, any G: some gauge g puts every link of gU within D·√(2S(U)) of W^(h) (pr-34) and, with the same g, for every direction τ and base point b with b_τ = 0, the Polyakov loop of the gauge-fixed field satisfies ‖ρ(h_τ) − ρ(P_τ(gU,b))‖_F ≤ L·D·√(2S(U)) (Polyakov-loop rigidity; since P_τ(gU,b) = g_b·P_τ(U,b)·g_b⁻¹ by pr-15's covariance, all parallel Polyakov loops of U are conjugate to h_τ up to O(√S)); and the corner's own action is controlled, S(W^(h)) ≤ d²·L^(d−2)·L⁴·S(U). With (1) at W = W^(h): writing δ* for the least max-link distance from a gauge transform of U to W^(h), max(δ*²/(2D²), S(W^(h))/(d²L^(d+2))) ≤ S(U) ≤ 2·S(W^(h)) + 16N·δ*², and by pr-21 S(W^(h)) = L^(d−2)·Σ_{μ<ν} ½‖ρ(h_μh_ν) − ρ(h_νh_μ)‖_F². So, up to explicit volume factors, the Wilson action is the squared gauge distance to the Polyakov normal form plus the commutator energy of the Polyakov loops, for every group. (4) Abelian G: some g and flat V have every link of gU within D·√(2S) of V, and S(U) ≤ N·(4D√(2S(U)))²; with (2), dist_gauge(U, flat)²/(2D²) ≤ S(U) ≤ 16N·dist_gauge(U, flat)², so the abelian Łojasiewicz exponent is exactly 2 (for nonabelian G it is not, by credited pr-31). Proof: in the conjugation-invariant length ℓ(a) = ‖ρ(a) − 1‖_F, plaquettes move by ≤ 4δ (pr-34's approximate-equality algebra); 2·wilsonWeight = ℓ² and (a+b)² ≤ 2a² + 2b²; gauge invariance, S ≥ 0 and S(flat) = 0 are pr-10's result; the corner action is pr-21's result (its corner identified with pr-20's), with ℓ(aba⁻¹b⁻¹) = ‖ρ(ab) − ρ(ba)‖_F bounded by pr-34's commutator conjunct; rigidity telescopes line paths (≤ Lδ) and uses pr-20's corner Polyakov loops (polyakov_corner).",
+  "novelty": "The credited YM line so far gives one-sided or exact facts: pr-34 bounds the distance to the Polyakov-loop corner by √S (lower gap), pr-31 shows a quadratic gap to the flat set fails for SU(2), pr-21 computes the corner action exactly, pr-25/pr-20 classify flats. Nothing on the ledger bounds the Wilson action from above by a distance, controls the action of the normal form by the action of the field, or quantifies Polyakov loops away from the vacua. This bundle closes the loop: a two-sided, group-agnostic equivalence S ≍ dist²(U, W^(h)) + commutator energy of h with explicit constants, the exact abelian exponent 2 (two-sided Łojasiewicz), and quantitative Polyakov-loop rigidity (the small-action version of 'flat ⇒ parallel Polyakov loops are conjugate'). Together with pr-31 it explains where the nonabelian quartic behaviour lives: entirely in the commutator energy term. The Lipschitz-type estimates themselves are elementary and small-field analysis is classical (Lüscher, Bałaban); no priority is claimed for those ideas, only for the explicit lattice theorem on this track's definitions, built on the credited pieces.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-34-5b76233423e1-10953cfe2914 (near-flat gauge fixing to the Polyakov-loop corner), by @acastellana",
+      "relationship": "Imported dependency: NearFlat.result supplies the staircase gauge and the √S bounds (link distance to W^(h), Polyakov commutators, abelian flat V); its CNorm/approximate-equality algebra (apx_gen, rep_diff, rep_sq) is reused for the plaquette and line-path estimates."
+    },
+    {
+      "reference": "Accepted track contribution pr-21-6ca063a78bfd-7c07fa6533ea (Wilson action of a corner configuration), by @acastellana",
+      "relationship": "Imported dependency: Contribution.result.1 (exact corner action) gives S(W^(h)) as L^(d−2) times the commutator energy."
+    },
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action), by MuncleUscles",
+      "relationship": "Imported dependency: Contribution.result (gauge invariance, nonnegativity, vanishing on plaquettes in ker ρ) and the lattice definitions."
+    },
+    {
+      "reference": "Accepted track contribution pr-15-c4fdad553730-72709631a002 (center symmetry, Polyakov-loop covariance), by MuncleUscles",
+      "relationship": "Its covariance P(gU,b) = g_b P(U,b) g_b⁻¹ turns the gauge-fixed rigidity bound into a statement about conjugacy classes of U's own Polyakov loops (stated in the claim, not imported)."
+    },
+    {
+      "reference": "Accepted track contribution pr-31-493b63670afa-507610f2015e (nonabelian quartic gap), by @acastellana",
+      "relationship": "Context: shows no quadratic gap to the flat set for SU(2); (3) here locates that degeneration in the commutator term. Not imported."
+    },
+    {
+      "reference": "Accepted track contributions pr-20-9ce33cbc6f13-95a63add1ff1 (corner flats) and pr-25-95958a885d98-d2e0805a6dab (every flat is gauge equivalent to a corner), by @acastellana; pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge, Polyakov loops), by MuncleUscles",
+      "relationship": "corner, polyakov_corner (pr-20) and linePath/polyakovLoop (pr-12) are reached through the imported dependencies; pr-25 is cited for the flat moduli. Not declared."
+    },
+    {
+      "reference": "M. Lüscher, Topology of lattice gauge fields, Commun. Math. Phys. 85 (1982); T. Bałaban, small-field renormalization-group papers (1980s)",
+      "relationship": "Classical small-field / admissibility analysis of the Wilson action; the inequalities here are elementary lattice versions with explicit constants, no priority claimed for the ideas."
+    }
+  ],
+  "research_direction": "Lattice regularization route: quantitative structure of the Wilson action near the classical vacua (stability of the flat moduli, coercivity)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/34",
+        "title": "Near-flat lattice gauge fields: explicit gauge fixing to the Polyakov-loop corner, with a quadratic Wilson-action gap (Łojasiewicz) for abelian groups",
+        "authors": [
+          "acastellana (pr-34)"
+        ],
+        "relationship": "Lower-gap half; this bundle adds the matching upper bounds, the normal-form action bound and rigidity.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/31",
+        "title": "Nonabelian Wilson-action gap to the flat set is quartic",
+        "authors": [
+          "acastellana (pr-31)"
+        ],
+        "relationship": "Nonabelian sharpness; explains why the equivalence must use the corner plus commutator energy.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-02 the Yang–Mills ledger through pr-34 (pr-10, 12, 15, 16, 17, 18, 20, 21, 22, 25, 31, 34) and the open PRs on MuncleUscles/yang-mills (#26, #30, #33) were read. None gives an upper bound on the Wilson action in terms of a link distance, a bound on the normal form's action, or a quantitative Polyakov-loop statement; open #33 (SU(2) minimax distance to commuting pairs) concerns pairs of group elements, not lattice actions. Planned as piece 2 of the near-flat line after pr-34 was credited."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wilson-action-two-sided-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wilson-action-two-sided-gap.json --lean (dependencies pr-34, pr-21, pr-10, and through them pr-20 and pr-12, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "Contribution.result.2: gauge invariance S(gU) = S(U) (parts 1, 2, 4), S ≥ 0 (square roots), and S(V) = 0 for flat V via plaquettes in ker ρ (parts 2, 4).",
+      "importance": "Essential: transfers the estimates to the gauge orbit and kills the flat term."
+    },
+    {
+      "id": "pr-21-6ca063a78bfd-7c07fa6533ea",
+      "use": "Contribution.result.1 with f = wilsonWeight ∘ ρ evaluates S(W^(h)) as Σ_{μ<ν} L^(d−2)·wilsonWeight(ρ[h_μ,h_ν]); bounded termwise to get S(W^(h)) ≤ d²L^(d−2)L⁴S(U).",
+      "importance": "Essential for the normal-form action bound in (3)."
+    },
+    {
+      "id": "pr-34-5b76233423e1-10953cfe2914",
+      "use": "NearFlat.result.2: the staircase gauge with link distance ≤ D√(2S) to W^(h) (parts 3, rigidity), the Polyakov commutator bound ‖ρ(h_μh_ν) − ρ(h_νh_μ)‖_F ≤ L²√(2S) (corner-action bound), and the abelian flat V (part 4); plus its CNorm algebra lemmas.",
+      "importance": "Essential: every √S estimate starts from it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions are pr-10's and pr-12's (MuncleUscles); corners are pr-20's; the corner action is pr-21's and the near-flat gauge fixing pr-34's (@acastellana). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Constants are explicit but not optimal and grow with the volume (N = L^d d², D = (L²+L)d); distances are per-link sup bounds; the equivalence in (3) is stated through an existential gauge (pr-34's) and a universal upper bound rather than an infimum. Rigidity is stated for base points on the slice b_τ = 0 (every τ-line meets it; other base points differ by conjugation along the line, not formalized) and for the gauge-fixed field gU (the conjugacy form for U uses pr-15's covariance, not imported), not as a trace bound. For nonabelian G the equivalence is to the corner plus commutator energy, not to the flat set (pr-31). No measure, continuum limit or mass gap."
+}
