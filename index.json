@@ -20,7 +20,35 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-31-493b63670afa-507610f2015e",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-15-c4fdad553730-72709631a002",
+            "points": "33",
+            "reason": "The downstream proof extracts Polyakov-loop gauge covariance and uses it in the conjugation step transferring the link-distance estimate to the original configuration's holonomies. This is concrete, useful reuse, but the covariance identity is standard and replaceable by telescoping. No credit is assigned to the unused center-symmetry results or to discovery."
+          },
+          {
+            "band": 1,
+            "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+            "points": "33",
+            "reason": "The downstream proof uses the corner configuration and its off-slice, last-slice and coordinate lemmas to compute its Polyakov loops, and uses its periodicity lemma in the flat-holonomy argument. These support the actual corner application. The reused flatness criterion is partly redundant with the downstream holonomy argument, and the orbit-classification results are unused; the award is therefore limited to replaceable known infrastructure."
+          },
+          {
+            "band": 1,
+            "id": "pr-21-6ca063a78bfd-7c07fa6533ea",
+            "points": "33",
+            "reason": "After proving the two corner definitions equivalent, the downstream proof specializes the exact corner-action formula to dimension two and the squared-distance weight, obtaining the action as the squared commutator norm. This supplies the energy side of the corner obstruction and saves an explicit plaquette-sum calculation. The calculation is elementary and replaceable, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Three distinct, concretely demonstrated infrastructure uses justify one band each, not higher bands. The duplicated corner definitions and overlapping flatness statements receive no separate credit; the action computation supplies a distinct mathematical step rather than merely another presentation of flatness. The evidence does not establish artificial splitting or circular attribution. Neither identity arrangements nor claimed independence affect this assessment. The three bands transfer 99 points from the existing 100-point reserve; the remaining 1 point returns to the downstream contributor. The 400-point upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-15-c4fdad553730-72709631a002",
         "pr-20-9ce33cbc6f13-95a63add1ff1",
@@ -28,7 +56,7 @@
       ],
       "report": "reports/pr-31-493b63670afa-507610f2015e.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46918328745",
-      "updatedAt": "2026-12-02T16:10:22.879Z",
+      "updatedAt": "2026-12-02T16:10:28.675Z",
       "commentId": 7350843515,
       "needsResume": true
     },
