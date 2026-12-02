@@ -132689,7 +132689,7 @@
     }
   },
   "startedAt": "2026-12-02T00:31:15.100Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x86349d111DE1A8911B04a499f8512455601341bf",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -132906,15 +132906,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-02T00:39:34.801Z",
+  "updatedAt": "2026-12-02T00:39:41.127Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46779154187",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796172212,
     "digest": "b20054950afc257ee6611cb0e46fd533f6ad83da73e9a36104bd948002e0744d",
     "evidence": {
       "artifact_hash": "3e8ccf4a18257c4f5485c79ee79cf727a0943bf202b2c9a7752d56d027176b6f",
@@ -132986,8 +132986,22 @@
       "worker_commit": "2938aca0cf92392c8413df5c51ec445c7b692e9a"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "400",
+      "evidence_refs": [
+        "pr-25-95958a885d98-d2e0805a6dab",
+        "pr-20-9ce33cbc6f13-95a63add1ff1",
+        "pr-17-bfd4b7609b07-a0803561d772",
+        "pr-12-5e1db83b84ba-e1479e1a1833",
+        "pr-10-51d3068eb273-4b9f0e7dcbd1"
+      ],
+      "novelty": 1,
+      "reason": "The verified theorem supplies independently useful marginal formal work: an explicit staircase gauge sending every flat periodic-lattice configuration to the previously defined corner configuration. The rectangle and transport arguments establish the missing all-direction surjectivity, beyond the credited corner-orbit classification and one-direction reductions. Together with the existing corner results, the submitted statements establish the mathematical ingredients of the claimed orbit-set bijection, although no quotient-space equivalence or topology is formally constructed. This is a formalization of classical holonomy classification already described in the credited research note, not a new mathematical discovery. Credit is limited to the new machine-checked surjectivity argument and its integration; imported corner flatness, orbit classification, and lattice definitions are not rewarded again. Their substantive reuse is openly attributed, and the verifier confirms proof-body use of the corner dependency. The result provides reusable infrastructure for classical lattice vacua, but establishes no quantum theory, continuum limit, near-flat estimates, or positive mass gap.",
+      "reusability": 2,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0x7cd605975e97d2764fbe730746f1f9d1d39a4e3102fa83d57c9ea51d92f04689"
 }
