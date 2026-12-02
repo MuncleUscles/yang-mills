@@ -170255,7 +170255,31 @@
         "argsSha256": "3b851f9a47dae732ef09cb2a67b52997bb54f457a4c5e634570cd2eac3226c7d",
         "independent": false
       },
-      "hash": "0x9d5e21f11a8f4ee480809d62879e3953a254dbe065a7dc029415fc008f3411b6"
+      "hash": "0x9d5e21f11a8f4ee480809d62879e3953a254dbe065a7dc029415fc008f3411b6",
+      "failedReceipt": {
+        "hash": "0x9d5e21f11a8f4ee480809d62879e3953a254dbe065a7dc029415fc008f3411b6",
+        "from_address": "0x9D31B54f4619f40AAE15849A0E6Ad6581bBf6715",
+        "to_address": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
+        "statusName": "FINALIZED",
+        "leader_only": false,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "lifecycle": {
+          "state": "finalized",
+          "outcome": "accepted"
+        },
+        "txExecutionResult": 2,
+        "txExecutionResultName": "FINISHED_WITH_ERROR",
+        "method": "settle_impact",
+        "argsSha256": "3b851f9a47dae732ef09cb2a67b52997bb54f457a4c5e634570cd2eac3226c7d",
+        "consensus_data": {
+          "leader_receipt": [
+            {
+              "execution_result": "ERROR"
+            }
+          ]
+        }
+      }
     }
   },
   "startedAt": "2026-12-02T00:31:15.100Z",
@@ -170476,7 +170500,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-02T00:52:08.145Z",
+  "updatedAt": "2026-12-02T00:52:43.333Z",
   "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46779154187",
   "record": {
     "adjudication_finished_round": 0,
