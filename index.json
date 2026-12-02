@@ -13,13 +13,17 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Nonabelian Wilson-action gap to the flat set is quartic: sharp Polyakov-commutator bound near flat fields, and SU(2) corners with S = ‖[a,b]‖²",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-15-c4fdad553730-72709631a002",
+        "pr-20-9ce33cbc6f13-95a63add1ff1",
+        "pr-21-6ca063a78bfd-7c07fa6533ea"
+      ],
       "report": "reports/pr-31-493b63670afa-507610f2015e.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46918328745",
-      "updatedAt": "2026-12-02T15:55:21.460Z",
+      "updatedAt": "2026-12-02T15:55:26.363Z",
       "commentId": 7350843515,
       "needsResume": true
     },
