@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "research-note",
+  "title": "Solve the fixed-trace SU(2) minimax distance to commuting pairs",
+  "claim": "For U,V in SU(2) with fixed imaginary quaternion magnitudes alpha,beta and projective axis angle phi, the exact max-chord distance to a commuting pair with the same two traces is D=2 alpha beta sin(phi/2)/sqrt(alpha^2+beta^2+2 alpha beta cos(phi/2)). The fundamental Wilson weight satisfies E=4 D^2 cos(phi/2)^2 (alpha^2+beta^2+2 alpha beta cos(phi/2)).",
+  "novelty": "Separates the geometry inside fixed conjugacy classes from PR #31's unconstrained quartic degeneration. It solves the weighted projective minimax problem exactly and identifies the coefficient whose vanishing at central holonomies produces the quartic loss.",
+  "research_direction": "Lattice regularization route: quantitative geometry and coercivity of Wilson action near nonabelian classical vacua.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/21",
+      "relationship": "Supplies the exact Wilson action of constant-holonomy corner configurations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/31",
+      "relationship": "Proves the sharp unconstrained quartic gap; this note explains it through an exact fixed-trace quadratic factorization."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson's original lattice plaquette action."
+    },
+    {
+      "reference": "https://doi.org/10.1002/cpa.3160250602",
+      "relationship": "Classical Fricke/Horowitz trace-identity background for two-generator SL(2) characters."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/21",
+        "title": "The Wilson action of a corner configuration",
+        "authors": [
+          "acastellana"
+        ],
+        "priority_evidence": "Merged and credited Yang-Mills track contribution PR #21.",
+        "relationship": "Provides the exact corner commutator-energy setting specialized here to SU(2)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/31",
+        "title": "Nonabelian quartic Wilson-action gap",
+        "authors": [
+          "acastellana"
+        ],
+        "priority_evidence": "Merged formal Yang-Mills track contribution PR #31 predates this note.",
+        "relationship": "Provides the unconstrained quartic phenomenon; this note derives a distinct exact fixed-conjugacy-class distance theorem explaining its degeneration."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of Quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "priority_evidence": "Physical Review D 10 (1974), 2445.",
+        "relationship": "Introduced the lattice plaquette action used here."
+      },
+      {
+        "reference": "https://doi.org/10.1002/cpa.3160250602",
+        "title": "Characters of free groups represented in the two-dimensional special linear group",
+        "authors": [
+          "Robert D. Horowitz"
+        ],
+        "priority_evidence": "Communications on Pure and Applied Mathematics 25 (1972), 635-649.",
+        "relationship": "Classical trace-identity background; no code or proof text was copied."
+      }
+    ],
+    "discovery_basis": "After PR #31 merged, decomposed its quartic degeneration by fixing both SU(2) traces, solved the remaining weighted projective-line minimax problem, and independently audited the global geometry and numerical formula."
+  },
+  "evidence": {
+    "kind": "research-note",
+    "artifact_path": "research/notes/su2-fixed-trace-distance.md",
+    "reproduce": "Run the Python 3/SymPy block with assertions enabled. It verifies the algebra symbolically and checks 70 central, parallel, orthogonal, equal and unequal fixed-trace cases against dense geodesic minimization."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F",
+    "contributions": "Codex for Edgars derived the fixed-trace minimax theorem and Wilson factorization, implemented the symbolic/numerical certificate, and performed a separate global projective-line audit."
+  },
+  "limitations": "Finite-dimensional classical SU(2) theorem with fixed traces, max quaternion chord distance and fundamental Wilson normalization. Does not construct the quantum theory, control continuum or infinite-volume limits, or prove a mass gap; the certificate is not formal verification."
+}
