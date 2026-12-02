@@ -20,13 +20,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-25-95958a885d98-d2e0805a6dab",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+            "points": "26",
+            "reason": "The downstream proof substantively uses the earlier corner-flatness equivalence to derive commutativity of the transported Polyakov loops and to realize commuting tuples as flat configurations. It also applies the corner-orbit classification in both directions to classify arbitrary flat configurations after staircase gauge reduction. These are actual theorem applications, not merely imports or citations. The earlier corner normal form is a coherent reusable component, while the downstream rectangle and staircase arguments supply distinct additional work; the evidence does not establish artificial splitting or circular attribution. Nevertheless, this is replaceable infrastructure for classical holonomy classification, warranting modest infrastructure impact rather than discovery credit. Repeated applications and downstream reproofs of corner-loop facts receive no separate awards."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The demonstrated reuse supports useful classical infrastructure, but not a higher impact band. The remaining 54 points return to the downstream contributor; the existing 320-point upfront payout remains unchanged. No extra points or recursive allocations are issued."
+      },
       "dependencies": [
         "pr-20-9ce33cbc6f13-95a63add1ff1"
       ],
       "report": "reports/pr-25-95958a885d98-d2e0805a6dab.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46779154187",
-      "updatedAt": "2026-12-02T00:47:41.156Z",
+      "updatedAt": "2026-12-02T00:47:48.039Z",
       "commentId": 7330584689,
       "needsResume": true
     },
