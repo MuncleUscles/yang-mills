@@ -19,13 +19,13 @@
       "initialPaid": "480",
       "impactReserve": "120",
       "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-37-bfe7f263cbfb-4dcb95d815e9",
-        "status": "provisional",
+        "status": "settled",
         "budget": 120,
         "band_points": 40,
-        "paid_points": "0",
+        "paid_points": "120",
         "returned_points": "0",
         "allocations": [
           {
@@ -50,7 +50,7 @@
       ],
       "report": "reports/pr-37-bfe7f263cbfb-4dcb95d815e9.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/46981785925",
-      "updatedAt": "2026-12-02T22:35:15.970Z",
+      "updatedAt": "2026-12-02T22:35:21.966Z",
       "commentId": 7360270112,
       "needsResume": true
     },
