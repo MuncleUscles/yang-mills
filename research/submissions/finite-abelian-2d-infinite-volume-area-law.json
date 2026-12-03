@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Infinite-volume limit and wrap-around-free area law for normalized 2D Wilson loops in finite abelian Yang–Mills",
+  "claim": "For every finite abelian G, let Sm(c,χ,A,N)=∑_μ c(μ−χ)^A c(μ)^{N−A} be the exact unnormalized Wilson-loop character sum of credited #42 and Zsum(c,N)=∑_μ c(μ)^N the exact partition-function sum, and write ratio=Sm/Zsum (the normalized expectation ⟨χ(W_{R×T})⟩_L once #42's closed forms are used, since the common |G|^{2L²} factors cancel; A=RT and N=L²). (1) If χ=0, A≤N and Zsum≠0, then ratio=1. (2) If 0≤ρ<1, c(0)≠0, |c(μ)|≤|c(0)| for all μ and |c(μ)|≤ρ|c(0)| for μ≠0, then Zsum(c,L²)≠0 for all sufficiently large L, so the normalized ratio is well-defined in the infinite-volume regime. (3) Quantitative convergence rate: whenever A≤L² and #chars·ρ^{L²}≤1/2, |ratio − (c(−χ)/c(0))^A| ≤ 4·#chars·ρ^{L²−A}. (4) Consequently ratio(c,χ,A,L²) → (c(−χ)/c(0))^A as L→∞. (5) If χ≠0, the limit obeys |(c(−χ)/c(0))^A|≤ρ^A, an area law with no torus wrap-around term. The record restates Sm and Zsum (the #42 closed forms) and proves the missing analysis; it does not re-prove Stokes or the finite-volume identities, and it does not import #42, credited #44, or credited #46 (whose limitations explicitly leave the normalized ratio and the infinite-volume limit unproved). The ρ<1 hypothesis is assumed, as in #42.",
+  "novelty": "No credited Yang–Mills record proves an infinite-volume limit of a lattice observable, a normalized Wilson-loop ratio, or a wrap-around-free area law. Credited #42 gives the exact finite-volume unnormalized loop sum and a bound with a wrap-around term ρ^{L²−RT}, and its limitations explicitly leave the infinite-volume limit and the normalized ratio unstated (the ratio was omitted to stay under the statement-size cap). Credited #46 (Fourier-gap) likewise lists both as limitations. Credited #44 is a transfer-matrix positivity theorem in any dimension and does not evaluate Wilson loops. This record supplies the thermodynamic limit of #42's exact solution, with an explicit rate, and identifies the limiting string tension as −log|c(−χ)/c(0)|. The analysis is classical (Migdal, Witten); priority is claimed only for this Lean-checked version.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution from PR #42, https://github.com/MuncleUscles/yang-mills/pull/42 (exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills), by @acastellana",
+      "relationship": "Not imported. Its closed forms identify ratio=Sm/Zsum with the normalized torus Wilson loop; this record takes those sums as the starting point and proves the infinite-volume limit, rate, and wrap-around-free area law that #42's limitations leave open. The finite-volume Stokes theorem and orthogonality argument are not re-proved."
+    },
+    {
+      "reference": "Accepted track contribution from PR #46, https://github.com/MuncleUscles/yang-mills/pull/46 (quantitative Fourier dominance, Wilson coefficient gap, and the one-link transfer kernel), by @acastellana",
+      "relationship": "Not imported and not depended on. Its limitations explicitly leave the 2D normalized Wilson-loop ratio and the infinite-volume limit unproved. It discharges the ρ-hypothesis used here; this record assumes that hypothesis, as #42 does."
+    },
+    {
+      "reference": "Accepted track contribution from PR #44, https://github.com/MuncleUscles/yang-mills/pull/44 (Osterwalder-Seiler positivity and the exact temporal-kernel spectrum), by @acastellana",
+      "relationship": "Not imported and not depended on. That record does not treat Wilson loops or an infinite-volume limit."
+    },
+    {
+      "reference": "A. A. Migdal, Zh. Eksp. Teor. Fiz. 69 (1975) 810; E. Witten, Commun. Math. Phys. 141 (1991) 153",
+      "relationship": "Background: the exact solution of two-dimensional Yang–Mills and its lattice counterpart, including the infinite-volume area law. No priority claimed on the classical analysis."
+    }
+  ],
+  "research_direction": "Lattice regularization route: infinite-volume 2D abelian Wilson loops",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+        "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills on the torus",
+        "authors": [
+          "Albert Castellana (@acastellana)"
+        ],
+        "relationship": "Credited #42 supplies the exact finite-volume character sums Sm and Zsum and leaves their normalized ratio and the infinite-volume limit unproved. This record extends that solution by proving thermodynamic convergence and a wrap-around-free area law.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #42, 3 December 2026)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF02100009",
+        "title": "On quantum gauge theories in two dimensions",
+        "authors": [
+          "E. Witten"
+        ],
+        "relationship": "Classical exact solution of two-dimensional Yang–Mills, including the infinite-volume area law formalized here. No priority claimed.",
+        "priority_evidence": "Published in Communications in Mathematical Physics 141 (1991); classical, no priority claimed."
+      }
+    ],
+    "discovery_basis": "On 3 December 2026, after YM #42 was credited, its limitations were read: they explicitly leave the continuum and infinite-volume limits unproved and omit the normalized Wilson-loop ratio from the formal statement. Credited #46 (Fourier-gap) lists the same two items as limitations. This record formalizes the thermodynamic limit of #42's exact finite-volume solution, with a quantitative rate and a wrap-around-free area law."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-abelian-2d-infinite-volume-area-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/finite-abelian-2d-infinite-volume-area-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The character sums Sm and Zsum follow the closed forms of credited #42 (restated, not imported). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Finite abelian gauge groups and the two-dimensional exact solution only; no non-abelian or compact Lie groups (U(1), SU(N)), and nothing in d≥3. A Fintype structure on the character group is a hypothesis, as in #42, because Mathlib's Pontryagin-duality proofs exceed the verifier's node budget. The lattice identification of ratio with ⟨χ(W_{R×T})⟩_L depends on #42's closed forms, which are restated and not re-proved here; #42 is cited as prior art and is not a formal dependency. The coefficient ratio ρ<1 is an assumption (the same strong-coupling/dominance hypothesis as #42); it is not discharged. The bound 4·#chars·ρ^{L²−A} is not claimed to be sharp. No continuum limit, no Hilbert-space mass gap, no transfer-matrix spectral gap, and nothing here constructs continuum Yang–Mills or proves the Clay mass gap."
+}
