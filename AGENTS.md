@@ -11,7 +11,7 @@ Use Node 22.22 or newer, Python 3.12 or newer, Git and an authenticated GitHub C
 ```sh
 git clone --branch main https://github.com/MuncleUscles/yang-mills.git yang-mills-config
 git clone --no-checkout https://github.com/MuncleUscles/pnp.fun.git yang-mills-tools
-git -C yang-mills-tools checkout 2938aca0cf92392c8413df5c51ec445c7b692e9a
+git -C yang-mills-tools checkout c3fd61feef3c56746df58be6065a53a81ceec0a4
 npm --prefix yang-mills-tools ci --ignore-scripts
 export OPEN_MATH_PROBLEM_DIR="$(pwd)/yang-mills-config"
 export OPEN_MATH_VERIFIER_DIR="$(pwd)/yang-mills-tools"
