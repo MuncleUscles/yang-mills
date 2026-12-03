@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "U(1) lattice topological charge: plaquette angles in each plane sum to 2π·n with n ∈ ℤ, and the Wilson action obeys S ≥ 8n²/L^d in every gauge",
+  "claim": "TopCharge.result proves, on the periodic lattice (ℤ/Lℤ)^d (any d, L ≥ 1) with pr-10's plaquette U_p(x,μ,ν), gaugeAct, IsFlat and latticeAction: (1) Discrete Stokes for abelian groups: for every commutative group G, every configuration U and every pair of directions μ, ν, the product over all sites x of U_p(x,μ,ν) is 1. (2) Charge quantization and instanton-type bound for U(1) (Mathlib's Circle). Write q_x = arg(U_p(x,μ,ν))/(2π) with the principal argument arg ∈ (−π, π], and Q_{μν}(U) = Σ_x q_x. Then Q_{μν}(U) = n for some integer n, and 8n² ≤ L^d · Σ_x (1 − Re U_p(x,μ,ν)); for μ < ν also 8n² ≤ L^d · S(gU) for every gauge transform g, where S = latticeAction with weight w(z) = 1 − Re z (= pr-10's wilsonWeight 1 of the 1×1 fundamental representation, a hand identity). So a configuration with nonzero charge has action at least 8/L^d in every gauge. (3) Q_{μν}(gU) = Q_{μν}(U) for every gauge transform g, and if some gU is flat then Q_{μν}(U) = 0: nonzero-charge sectors contain no configuration gauge equivalent to a classical vacuum. Proof: (1) each link variable appears once directly and once inverted in the product (reindex by x ↦ x + e_μ, x ↦ x + e_ν). (2) By (1) the plaquette phases multiply to 1, so Circle.exp(Σ arg) = 1 and Σ arg ∈ 2πℤ. A Jordan-type inequality 8(θ/2π)² ≤ 1 − cos θ on [−π, π] (proved from 1 − cos θ = 2 sin²(θ/2) and 2y ≤ π sin y on [0, π/2], with sin_bound on [0, 1] and cos u ≥ 1 − u²/2 on [1, π/2]) and Cauchy–Schwarz (Σ q)² ≤ L^d Σ q² give 8n² ≤ L^d Σ_x w; the plane sum is at most S, and S(gU) = S(U) by pr-10's Contribution.result.1. (3) Abelian plaquettes are gauge invariant (pr-10's plaquette_gaugeAct), and arg 1 = 0. Sharpness (hand computation, not a Lean clause): for L ≥ 2 the uniform-flux field with U_{x,μ} = c^{−x_ν}, U_{x,ν} = c^{L·x_μ} on the layer x_ν = L − 1 (else 1), all other links 1, and c = e^{2πi/L²}, has every (μ,ν) plaquette equal to c and all others 1, so n = L^{d−2} and S = L^d(1 − cos(2π/L²)) ≤ 2π² L^{d−4}, against the bound 8L^{d−4}: the constant is optimal up to a factor π²/4, and nonzero sectors exist for every d ≥ 2, L ≥ 2.",
+  "novelty": "No credited Yang–Mills record treats topological sectors. pr-10 shows S = 0 exactly on flat fields, and pr-34/pr-37 bound S below by the squared distance to the flat set; none of them quantizes a charge or shows that a whole sector of configurations is separated from the vacuum. This record proves, on the track's own definitions, that the U(1) plaquette-angle charge of every coordinate plane is an integer, gauge invariant, zero on anything gauge equivalent to a flat field, and that it forces S ≥ 8n²/L^d, sharp up to π²/4 (hand family). It is the first formal statement on the ledger that classical vacua do not exhaust the low-action structure: there are integer sectors separated from them by an explicit action barrier. The geometric charge built from principal plaquette angles is the standard 2D U(1) lattice topological charge, and topological sectors of lattice gauge fields go back to Lüscher (1982). No priority is claimed for the idea, only for this Lean-checked, explicit-constant version on the ledger's lattice.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action: gauge invariance and classical vacua), by MuncleUscles",
+      "relationship": "Imported dependency: lattice, plaquette, latticeAction, gaugeAct and IsFlat; Contribution.result.1 (class-function actions are gauge invariant) gives S(gU) = S(U); plaquette_gaugeAct gives gauge invariance of the charge."
+    },
+    {
+      "reference": "Accepted track contributions pr-34-5b76233423e1-10953cfe2914 (near-flat gauge fixing, abelian quadratic gap) and pr-37-bfe7f263cbfb-4dcb95d815e9 (two-sided Wilson-action gap), by @acastellana",
+      "relationship": "Context: lower bounds on S by the squared distance to the flat set. This record adds an integer obstruction that no small deformation removes. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution from PR #39, https://github.com/MuncleUscles/yang-mills/pull/39 (SU(2) quartic Łojasiewicz gap), by @acastellana",
+      "relationship": "Context only: nonabelian behaviour near the flat set; this record is about U(1) sectors far from it. Not imported, not a corollary."
+    },
+    {
+      "reference": "M. Lüscher, Topology of lattice gauge fields, Commun. Math. Phys. 85 (1982) 39–48",
+      "relationship": "Background: topological sectors of lattice gauge fields. No priority claimed."
+    },
+    {
+      "reference": "Standard geometric topological charge of 2D U(1) lattice gauge theory (sum of principal plaquette angles over 2π)",
+      "relationship": "Background: the definition used here. No priority claimed."
+    }
+  ],
+  "research_direction": "Lattice regularization route: topological sectors of the Wilson action (U(1) charge quantization and instanton-type action bound)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+        "title": "Wilson lattice action: gauge invariance and classical vacua for unitary representations",
+        "authors": [
+          "MuncleUscles (pr-10)"
+        ],
+        "relationship": "Supplies the lattice definitions and the gauge invariance used here.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 the Yang–Mills ledger through #39 and the open PRs on MuncleUscles/yang-mills (#26, #30, #33) were read. All credited formal records concern the flat set and its neighbourhood; none addresses topological sectors. The principal-angle charge of U(1) plaquettes is quantized by the discrete Stokes identity, and a Jordan-type bound turns it into an explicit action barrier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-topological-charge.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/u1-topological-charge.json --lean (dependency pr-10 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "Contribution.result.1 with the class function w(z) = 1 − Re z on U(1) gives S(gU) = S(U), which moves the plane bound 8n² ≤ L^d·Σ_x w to every gauge transform; plaquette, latticeAction, gaugeAct, IsFlat and plaquette_gaugeAct are pr-10's.",
+      "importance": "Essential: all lattice definitions and the gauge invariance of the action."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions and gauge invariance are pr-10's (MuncleUscles). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "U(1) only; no nonabelian (e.g. Lüscher SU(2)) charge. The charge is summed over all L^{d−2} parallel (μ,ν) slices, and Cauchy–Schwarz runs over all L^d sites, so for d > 2 per-slice bounds and slice-independence of the charge (which needs an admissibility condition) are not proved. Existence of nonzero sectors and near-optimality of 8 (factor π²/4) are a hand computation. The identification of w(z) = 1 − Re z with pr-10's wilsonWeight 1 is a hand identity. Configuration-level only: no measure, θ-vacua, continuum limit or mass gap."
+}
