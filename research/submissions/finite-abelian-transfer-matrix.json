@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Transfer-matrix positivity for finite abelian lattice Yang–Mills in any dimension: exact spectrum of the temporal kernel",
+  "claim": "Contribution.result is a transfer-matrix positivity theorem for finite abelian lattice Yang–Mills in every dimension. The setting is a spatial torus (ℤ/Lℤ)^n, n, L ≥ 1, with any finite abelian gauge group G. A time-slice configuration U assigns a group element to each spatial link. Two adjacent slices U, V are coupled by temporal links W_x ∈ G, one per site. The temporal plaquette at (x,μ) is W_x V_{x,μ} W_{x+e_μ}^{-1} U_{x,μ}^{-1} (pr-10's orientation, restated). The temporal transfer kernel is K(U,V) = Σ_W ∏_{x,μ} r(P_{x,μ}). The weight is given by its character expansion r(g) = Σ_ψ c(ψ) ψ(g) with real coefficients c; a Fintype structure on the character group is a hypothesis, as in #42. (1) Closed form / exact spectrum. K(U,V) equals Σ_χ [coef(c,χ) ψ_χ(V) ψ_χ(U)^{-1}] summed over divergence-free character fields χ on the spatial links (and 0 on the rest). A field is divergence-free when Σ_μ (χ_{x,μ} − χ_{x−e_μ,μ}) = 0 at every site; ψ_χ(U) = ∏_{x,μ} χ_{x,μ}(U_{x,μ}); and coef(c,χ) = (∏_{x,μ} c(χ_{x,μ})) · |G|^{#sites}. These are the eigenvalues of the temporal kernel, at every coupling. (2) Quadratic form. For any observable F of a time slice, Q(F) = Σ_{U,V} conjugate(F(U)) K(U,V) F(V) equals Σ_χ coef(c,χ) · ‖Σ_V F(V) ψ_χ(V)‖², again over divergence-free χ only. (3) Reflection positivity. If c(ψ) ≥ 0 for every character, then 0 ≤ Re Q(F). The temporal kernel is positive semidefinite. This is Osterwalder–Seiler transfer-matrix positivity for finite abelian groups, in any spatial dimension (including 3+1). Proof: expand every plaquette weight in characters, reindex the sum over temporal links, and apply character orthogonality; only divergence-free assignments survive, and the quadratic form becomes a sum of weighted squared Fourier coefficients. This is not a corollary of #42: that record is an exact Wilson loop on the 2-torus, and its limitations (and pr-10's) leave reflection positivity and the transfer matrix unproved. The argument here is the character expansion of temporal plaquettes in any dimension, not a 2D Stokes theorem.",
+  "novelty": "No credited Lean record on this track defines a transfer kernel, proves reflection positivity, or computes a transfer-matrix spectrum. pr-10's limitations explicitly leave Haar/Gibbs measure, reflection positivity, the transfer matrix, correlation decay and the mass gap unproved. #42 evaluates Wilson loops on the 2-torus only and likewise lists no transfer matrix. The existing ledger note “Classical vacua moduli, Wilson Hessian nullity, and transfer-matrix spectral bounds” is nonformal and uses a different, gauge-fixed heat-kernel / Peter–Weyl construction with a strong-coupling Dobrushin bound; it is not a machine-checked proof. This record gives the first Lean-checked Osterwalder–Seiler positivity theorem and the exact spectrum of the temporal kernel, for every finite abelian G and every spatial dimension, at every coupling (not only in a strong-coupling window). The mathematics is classical (Osterwalder–Seiler 1978; character expansion of abelian lattice gauge theory). Priority is claimed only for this Lean-checked version on the ledger's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action: gauge invariance and classical vacua), by MuncleUscles",
+      "relationship": "Not imported: the lattice conventions (sites, unit shifts, plaquettes) are pr-10's, restated (a declared dependency makes the verifier's proof-reference scan exceed its 200,000-step budget). pr-10's limitations name reflection positivity and the transfer matrix as missing; this record discharges those items for finite abelian G."
+    },
+    {
+      "reference": "Accepted track contribution from PR #42, https://github.com/MuncleUscles/yang-mills/pull/42 (exact Wilson loops and a finite-volume area-law bound for finite abelian 2D Yang–Mills), by @acastellana",
+      "relationship": "Context and style only, not imported: #42 supplies the character-expansion form of the weight and the Fintype-on-characters hypothesis used to stay inside the node budget. It is 2D-only and does not define a transfer kernel or prove positivity. This record is not a corollary of #42's loop formula."
+    },
+    {
+      "reference": "Accepted track research note yang-mills-vacua-hessian-transfer-gap (classical vacua moduli, Wilson Hessian nullity, and transfer-matrix spectral bounds)",
+      "relationship": "Context only, not imported: a nonformal note on a different transfer-matrix construction (Haar–Gibbs heat kernel, Dobrushin strong-coupling gap). The present record is a Lean-checked exact spectrum of the temporal plaquette kernel at all couplings."
+    },
+    {
+      "reference": "K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Commun. Math. Phys. 59 (1978) 177; E. Seiler, Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics, Lecture Notes in Physics 159, Springer 1982",
+      "relationship": "Background: reflection positivity and the transfer matrix in lattice gauge theory. No priority claimed."
+    }
+  ],
+  "research_direction": "Lattice regularization route: Osterwalder–Seiler transfer-matrix positivity in any dimension",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01614156",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "K. Osterwalder",
+          "E. Seiler"
+        ],
+        "relationship": "Classical source of reflection positivity and the transfer matrix for lattice gauge theory; background for the finite-abelian temporal kernel formalized here.",
+        "priority_evidence": "Published in Communications in Mathematical Physics 59 (1978); classical, no priority claimed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+        "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills on the torus",
+        "authors": [
+          "@acastellana"
+        ],
+        "relationship": "Prior art for the character-expansion presentation of the weight; not a parent theorem.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #42)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 the Yang–Mills ledger through PR #42 was read. pr-10 and #42 leave reflection positivity and the transfer matrix unproved; the only transfer-matrix discussion on the ledger is a nonformal research note. For finite abelian G the temporal kernel has an exact character-expansion spectrum, which can be formalized without importing those records (declared dependencies would exceed the verifier's proof-reference budget)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-abelian-transfer-matrix.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/finite-abelian-transfer-matrix.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice conventions follow pr-10 (MuncleUscles). The character-expansion presentation of the plaquette weight follows #42. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Finite abelian gauge groups only; no non-abelian or compact Lie groups (U(1), SU(N)). The Fintype structure on the character group is a hypothesis, because Mathlib's Pontryagin-duality proofs exceed the verifier's node budget. The kernel K is the temporal-plaquette kernel only: spatial plaquette weights are not included in K (they can be absorbed into the test function F for the positivity clause). Finite-volume spatial torus only; no continuum limit, no infinite-volume limit, and no spectral-gap inequality is a separate clause (the exact eigenvalues in (1)–(2) make such a bound immediate when the nontrivial coefficients are strictly smaller than the trivial one, but it is not stated, to stay under the 32,768-byte statement limit). The lattice is restated, not imported from pr-10. Nothing here constructs the continuum Yang–Mills theory or proves the Clay mass gap."
+}
