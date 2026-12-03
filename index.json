@@ -49,9 +49,9 @@
       ],
       "report": "reports/pr-41-fd0de4ae5015-5be985175796.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47057774537",
-      "updatedAt": "2026-12-03T07:52:10.275Z",
+      "updatedAt": "2026-12-03T07:52:16.957Z",
       "commentId": 7370974285,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-40-0b7f128d1873-2b6087b96910",
