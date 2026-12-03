@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "SU(2) Wilson action ≥ c·dist⁴ to the flat set (exact Łojasiewicz exponent 4 with pr-31); almost-commuting unit quaternions are 2√η-close to commuting ones",
+  "claim": "SU2Gap.result proves, with SU(2) the unit quaternions (sphere (0:ℍ) 1), link distance ds(x,y) = ‖x − y‖ in ℍ, and on the periodic lattice (ℤ/Lℤ)^d (any d, L ≥ 1) the action S(U) = pr-10's latticeAction with plaquette weight ‖U_p − 1‖² (= 2 − tr U_p, pr-31's weight; = pr-10's wilsonWeight 2 − Re tr ρ(U_p) for the fundamental ρ, a hand identity), D = (L²+L)d (pr-34's cD L d): (1) Almost-commuting tuples are near commuting tuples: for any d, η ≥ 0 and h : Fin d → SU(2) with ‖h_μh_ν − h_νh_μ‖ ≤ η for all μ, ν, there is h' : Fin d → SU(2) with h'_μh'_ν = h'_νh'_μ for all μ, ν and ‖h_μ − h'_μ‖ ≤ 2√η for all μ. (2) Every configuration is near the flat set, quantitatively: for every U there are a gauge transform g and a flat V (pr-10's IsFlat) with ‖(gU)_{x,i} − V_{x,i}‖ ≤ D·√(2S(U)) + 2L·(2S(U))^{1/4} on every link. (3) Quartic Łojasiewicz inequality: if 2S(U) ≤ 1, the same holds with bound (D + 2L)·(2S(U))^{1/4}; equivalently S(U) ≥ dist(U)⁴ / (2(D+2L)⁴), where dist(U) = inf over g and flat V of the sup link distance between gU and V. Consequence (with pr-31, same weight and distance; arithmetic, not a Lean clause): pr-31's corner family W_s has S(W_s) = 4s⁴ and √2·s/((2+√6)L) ≤ dist(W_s) ≤ √2·s, so no bound S ≥ c·dist^p with p < 4 holds, and (3) shows p = 4 does hold. Hence for SU(2) the Łojasiewicz exponent of the Wilson action at the flat set is exactly 4 (volume-dependent constants), against exponent 2 for abelian groups (pr-34, pr-37). Proof: (1) for unit quaternions with p = im a, pq + qp is real for pure p, q, so b projects onto the commutant ℝ + ℝp of a as X = re b + y·p and ‖ab − ba‖ = 2‖p‖·‖b − X‖; if some ‖im h_m‖ > √η project all h_μ onto the commutant of h_m (error ≤ √η/2), else take X = re h_μ (error ≤ √η); normalizing at most doubles the error; if η ≥ 1 take h' = 1. (2) pr-34's NearFlat.result.1 with length ℓ(a) = ‖a − 1‖ and ε = √(2S) gives g with gU within D·ε of the corner W^(h), h = hol U, and ‖[h_μ, h_ν]‖ ≤ L²ε; (1) gives commuting h' with ‖h_μ − h'_μ‖ ≤ 2L·ε^{1/2}; W^(h') is flat (pr-20's Contribution.result.1) and differs from W^(h) only on last-layer links, by ‖h_μ − h'_μ‖ (corner_last, corner_off'). (3) √t ≤ t^{1/4} for t ≤ 1.",
+  "novelty": "Credited pr-31 showed that for SU(2) the quadratic gap S ≥ c·dist² fails (S ~ dist⁴ on a corner family), and its limitations and pr-37's leave the matching lower bound open: no credited record bounds the distance to the flat set by any power of the action for a nonabelian group. This record proves it, S ≥ dist⁴/(2(D+2L)⁴) for every SU(2) configuration of action ≤ 1/2, so together with pr-31 the exponent is exactly 4, the nonabelian counterpart of the abelian exponent 2 of pr-34/pr-37. The new ingredient is the almost-commuting lemma (1) for d-tuples of unit quaternions with rate 2√η, which turns pr-34's holonomy commutator bound into a nearby flat configuration. Open PR #33 (unmerged informal note) computes the exact distance from an SU(2) pair with fixed conjugacy classes to the commuting locus; this record is instead a formal lattice-level bound for all d and all configurations, consistent with #33's account that the quartic loss comes from classes near the center. Almost-commuting matrices near commuting ones is a classical theme (Lin, Voiculescu, Friis–Rørdam); no priority is claimed for the elementary quaternion argument, only for this explicit Lean-checked inequality on the track's definitions and its consequence for the Wilson action.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-31-493b63670afa-507610f2015e (nonabelian quartic gap: sharp Polyakov-commutator bound, SU(2) corners with S = ‖[a,b]‖²), by @acastellana",
+      "relationship": "Direct predecessor: its corner family shows S ~ dist⁴, i.e. no quadratic gap for SU(2); this record proves the matching quartic lower bound with the same plaquette weight ‖q − 1‖² and the same gauge-invariant link distance, fixing the exponent at 4. Cited, not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-34-5b76233423e1-10953cfe2914 (near-flat gauge fixing to the Polyakov-loop corner), by @acastellana",
+      "relationship": "Imported dependency: NearFlat.result.1 gives the staircase gauge and the holonomy commutator bound L²·ε; its CNorm interface, plaq_gen and cD are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-20-9ce33cbc6f13-95a63add1ff1 (corner flats are commuting tuples), by @acastellana",
+      "relationship": "Imported dependency: Contribution.result.1 (the corner W^(h') is flat iff the h'_μ commute) and corner_last / corner_off' (corner links are h_μ or 1)."
+    },
+    {
+      "reference": "Accepted track contributions pr-37-bfe7f263cbfb-4dcb95d815e9 (two-sided Wilson-action gap, abelian exponent 2) and pr-38-b7dcb9035aeb-83db8243a231 (Polyakov-loop rigidity), by @acastellana",
+      "relationship": "Context: abelian exponent 2. Not imported (depth limit)."
+    },
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action, gauge invariance, classical vacua) and pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge), by MuncleUscles",
+      "relationship": "Lattice, plaquette, latticeAction, gaugeAct and IsFlat definitions, reached through pr-34 and pr-20. Not declared."
+    },
+    {
+      "reference": "Open PR #33 on MuncleUscles/yang-mills, 'Solve the fixed-trace SU(2) minimax distance to commuting pairs' (informal note, MuncleUscles)",
+      "relationship": "Related, unmerged: pair-level distance at fixed conjugacy classes; different (informal) statement."
+    },
+    {
+      "reference": "H. Lin (1997); D. Voiculescu, Acta Sci. Math. 45 (1983); P. Friis and M. Rørdam, J. Reine Angew. Math. 479 (1996); M. Lüscher, Commun. Math. Phys. 85 (1982)",
+      "relationship": "Background: almost-commuting matrices; lattice fields near the vacuum. No priority claimed."
+    }
+  ],
+  "research_direction": "Lattice regularization route: quantitative structure of the Wilson action near the classical vacua (nonabelian Łojasiewicz gap)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/31",
+        "title": "Nonabelian Wilson-action gap to the flat set is quartic: sharp Polyakov-commutator bound, and SU(2) corners with S = ‖[a,b]‖²",
+        "authors": [
+          "acastellana (pr-31)"
+        ],
+        "relationship": "Shows the quadratic gap fails for SU(2); this record supplies the matching quartic lower bound.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 the Yang–Mills ledger through #38 and the open PRs on MuncleUscles/yang-mills (#26, #30, #33) were read. pr-31 leaves open whether any power of the action controls the distance to the flat set for SU(2); pr-34 bounds the holonomy commutators by L²√(2S); a quantitative almost-commuting lemma for unit quaternions closes the gap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/su2-quartic-lojasiewicz.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/su2-quartic-lojasiewicz.json --lean (dependencies pr-34 and pr-20 and, through them, pr-12 and pr-10, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-34-5b76233423e1-10953cfe2914",
+      "use": "NearFlat.result.1 with ℓ(a) = ‖a − 1‖, ε = √(2S) (plaq_gen): gauge g with gU within cD L d·ε of W^(h), and ℓ([h_μ, h_ν]) ≤ L²ε for h = hol U; input of (2)–(3).",
+      "importance": "Essential: gauge-fixed distance to a corner and the commutator bound fed to (1)."
+    },
+    {
+      "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+      "use": "Contribution.result.1: W^(h') is flat for the commuting h' of (1); corner_last / corner_off' give ‖W^(h) − W^(h')‖ ≤ ‖h_μ − h'_μ‖ per link.",
+      "importance": "Essential: turns the commuting tuple into a flat configuration."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions are pr-10's and pr-12's (MuncleUscles); the gauge fixing is pr-34's, corners are pr-20's and the sharpness family is pr-31's (@acastellana). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "SU(2) only, as the unit quaternions; SU(N), N ≥ 3, is open ((1) uses quaternion structure). The identification of the weight ‖U_p − 1‖² with pr-10's fundamental wilsonAction is a hand identity. Distances are per-link sup bounds after a gauge transform; constants are explicit but not optimal and grow with the volume (D = (L²+L)d, 2L). Exactness of exponent 4 also uses pr-31's hand-computed family. Configuration-level only: no measure, expectation values, continuum limit or mass gap."
+}
