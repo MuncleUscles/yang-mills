@@ -20,13 +20,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-40-0b7f128d1873-2b6087b96910",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+            "points": "26",
+            "reason": "Provides foundational lattice infrastructure, link definitions, plaquette holonomies, and gauge-invariance machinery that are directly utilized in the downstream topological charge formalization."
+          }
+        ],
+        "reason": "Allocations recognize essential formal infrastructure reuse under the fixed band limit without granting discovery credit."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1"
       ],
       "report": "reports/pr-40-0b7f128d1873-2b6087b96910.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47034182630",
-      "updatedAt": "2026-12-03T04:36:54.524Z",
+      "updatedAt": "2026-12-03T04:37:00.597Z",
       "commentId": 7367481835,
       "needsResume": true
     },
