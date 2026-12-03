@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Minimal support of divergence-free character fields and a girth-improved spectral gap for the finite-abelian Yang–Mills transfer matrix",
+  "claim": "For every finite abelian gauge group G and every spatial torus (ℤ/Lℤ)^n with L ≥ 1 and n ≥ 1, restating (not importing) the transfer-matrix character-field weight, divergence and kernel coefficient of credited #44: a nonzero divergence-free character field χ has weight at least L when n = 1, and at least min(L, 3) when n ≥ 2 (there is no weight-1 div-free field for L ≥ 2, and no weight-2 div-free field for L ≥ 3). Writing girth(n, L) = L if n = 1 and min(L, 3) otherwise, if n ≥ 1 and the plaquette Fourier coefficients satisfy |c(ψ)| ≤ |c(0)| for all ψ and |c(ψ)| ≤ ρ |c(0)| for ψ ≠ 0 with 0 ≤ ρ ≤ 1, then girth ≤ wt(χ) and |coef(c, χ)| ≤ ρ^{girth} |coef(c, 0)| for every nonzero div-free χ. If moreover ρ < 1 and c(0) ≠ 0, the trivial mode is a strictly dominant eigenvalue of the transfer matrix.",
+  "novelty": "Credited #44 computes the exact spectrum and positivity of the finite-abelian transfer matrix but leaves the spectral-gap inequality unstated (its limitations cite the statement-size cap). Credited YM #46 (finite-abelian-wilson-fourier-gap) is a quantitative Fourier bound for the one-link convolution kernel, not a gap for the spatial transfer matrix, and its limitations leave that gap open. Credited YM #47 (finite-abelian-2d-infinite-volume-area-law) treats 2D Wilson loops and likewise leaves the transfer-matrix gap unproved. This record supplies the missing combinatorial girth: a walk/constancy argument on the 1D cycle giving wt ≥ L, and a leaf/degree plus ends-set argument ruling out weight 1 for L ≥ 2 and weight 2 for L ≥ 3, hence a ρ^{girth} bound and strict dominance of the trivial eigenvalue when ρ < 1. No credited YM record states a transfer-matrix spectral gap.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution from PR #44, https://github.com/MuncleUscles/yang-mills/pull/44 (finite-abelian transfer matrix: exact spectrum and positivity), by @acastellana",
+      "relationship": "Not imported. Its kernel coefficient, weight and divergence-free condition are restated here so that this record stays at height 1; the exact diagonalization is not re-proved. #44's limitations leave the spectral-gap inequality unstated; this record proves a girth-improved gap from the support of div-free character fields."
+    },
+    {
+      "reference": "Accepted track contribution from PR #42, https://github.com/MuncleUscles/yang-mills/pull/42 (exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills), by @acastellana",
+      "relationship": "Not imported. Cited only as the 2D Wilson-loop closed form that uses a similar ρ-dominance hypothesis. This record is about the transfer-matrix kernel in any dimension n ≥ 1, not Wilson loops."
+    },
+    {
+      "reference": "Accepted track contribution from PR #46, https://github.com/MuncleUscles/yang-mills/pull/46 (quantitative Fourier dominance, Wilson coefficient gap, and the one-link transfer kernel), by @acastellana",
+      "relationship": "Not imported and not depended on. It analyses the one-link convolution kernel and leaves the spatial transfer-matrix spectral gap unproved. The ρ-hypothesis used here is assumed, as in #42 and #44, and is not discharged by importing #46."
+    },
+    {
+      "reference": "Accepted track contribution from PR #47, https://github.com/MuncleUscles/yang-mills/pull/47 (infinite-volume limit and wrap-around-free area law for normalized 2D Wilson loops in finite abelian Yang–Mills), by @acastellana",
+      "relationship": "Not imported and not depended on. It treats the 2D Wilson-loop thermodynamic limit and explicitly leaves the transfer-matrix gap open."
+    }
+  ],
+  "research_direction": "Lattice regularization route: girth-improved transfer-matrix spectral gap",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+        "title": "The transfer matrix of finite abelian lattice Yang–Mills: exact spectrum and positivity",
+        "authors": [
+          "Albert Castellana (@acastellana)"
+        ],
+        "relationship": "Credited #44 supplies the exact transfer-matrix kernel and leaves the spectral-gap inequality unstated. This record extends that solution by a girth lower bound on div-free character fields and the resulting ρ^{girth} gap.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #44, 3 December 2026)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+        "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills on the torus",
+        "authors": [
+          "Albert Castellana (@acastellana)"
+        ],
+        "relationship": "Credited #42 is the 2D Wilson-loop closed form that uses the same ρ-dominance hypothesis. No Wilson-loop identity is re-proved here.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #42, 3 December 2026)."
+      }
+    ],
+    "discovery_basis": "On 3 December 2026, after YM #44 was credited, its limitations were read: they explicitly leave the transfer-matrix spectral-gap inequality unstated because of the statement-size cap. Credited #46 and #47 leave the same gap open. This record formalizes a girth lower bound on nonzero divergence-free character fields (wt ≥ L in 1D, wt ≥ min(L, 3) for n ≥ 2) and the resulting strict dominance of the trivial eigenvalue when ρ < 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-abelian-transfer-matrix-spectral-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/finite-abelian-transfer-matrix-spectral-gap.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The transfer-matrix coefficient, weight and divergence follow the restated forms of credited #44 (not imported). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Finite abelian gauge groups only; no compact Lie groups (U(1), SU(N)) and no non-abelian finite groups. The girth is L in one dimension and min(L, 3) in dimension n ≥ 2: absence of 3-cycles for L ≥ 4 is not formalized, so the bound is not yet the sharper min(L, 4). When L = 1 the incoming and outgoing links coincide, every character field is divergence-free, and the 1D weight lower bound is 1. The coefficient ratio ρ < 1 is an assumption (the same strong-coupling/dominance hypothesis as #42 and #44); it is not discharged here. The kernel coefficient, weight and divergence are restated from #44 rather than imported, because a formal dependency on #44 would blow the verifier's proof-reference budget; #44 is cited as prior art only. The gap is a coefficient-wise bound on the transfer kernel, not an operator-norm or Hilbert-space spectral-radius statement, and it is not converted into a mass-gap or infinite-volume clustering estimate."
+}
