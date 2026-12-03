@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Quantitative Fourier dominance for positive plaquette weights, a Wilson coefficient gap, and the one-link transfer kernel for finite abelian Yang–Mills",
+  "claim": "For every finite abelian gauge group G: (1) if a plaquette weight is already in character-expansion form r = ∑_ψ c(ψ) ψ (the hypothesis of credited #42 and of credited #44), the coefficients are the Fourier coefficients: ∑_g r(g) χ_μ(g)⁻¹ = c(μ)·|G|; (2) quantitative Fourier dominance: if r : G → ℝ satisfies r(g) ≥ m ≥ 0 and μ ≠ 0, then |∑_g r(g) χ_μ(g)|² ≤ (∑ r)² − m²|G|², so if m > 0 the trivial mode strictly dominates and a ratio ρ < 1 exists; (3) the Wilson weight r(g) = exp(β Re ψ(g)) obeys r(g) ≥ exp(−|β|) at every real coupling β, so (2) gives an explicit coefficient gap for the physical Wilson action; (4) the one-link convolution kernel (Kφ)(u) = ∑_v r(u v⁻¹) φ(v) (the Osterwalder–Seiler bond kernel, not the spatial transfer matrix) has the characters as eigenfunctions with those same eigenvalues. This discharges the coefficient-dominance hypothesis of #42 and of #44 for every strictly positive weight, including Wilson. The record does not import #42 or #44, and does not re-prove the spatial kernel's divergence-free spectrum or positivity.",
+  "novelty": "No credited Yang–Mills record proves a quantitative Fourier gap for positive plaquette weights, instantiates one for the Wilson action, or identifies the spectrum of the one-link transfer kernel. Credited #42 assumes a coefficient ratio ρ and proves an unnormalized 2D area-law bound; credited #44 assumes the same expansion and proves spatial-kernel positivity, leaving a spectral-gap inequality unstated. This record supplies the missing analytic input — an explicit m²|G|² gap and the Wilson lower bound exp(−|β|) — so those ρ-hypotheses hold for every strictly positive weight. The identity (∑ r)² − |∑ r χ|² = ∑_{g,h} r(g)r(h)(1 − Re(χ̄(g)χ(h))) is classical finite-group harmonic analysis; priority is claimed only for this Lean-checked application to lattice Yang–Mills.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution from PR #42, https://github.com/MuncleUscles/yang-mills/pull/42 (exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills), by @acastellana",
+      "relationship": "Not imported. Its area-law bound assumes a coefficient ratio |c(μ)| ≤ ρ|c(0)|; this record proves that every strictly positive weight, including the Wilson action, satisfies a quantitative form of that hypothesis. #42's limitations also leave the normalized ratio and a mass gap unproved."
+    },
+    {
+      "reference": "Accepted track contribution from PR #44, https://github.com/MuncleUscles/yang-mills/pull/44 (transfer-matrix positivity for finite abelian lattice Yang–Mills in any dimension: exact spectrum of the temporal kernel), by @acastellana",
+      "relationship": "Not imported and not depended on. #44's limitations leave a spectral-gap inequality unstated for size reasons. This record treats the one-link bond kernel, not the spatial kernel, and supplies the coefficient gap those limitations call immediate."
+    },
+    {
+      "reference": "K. Osterwalder and E. Seiler, Ann. Physics 110 (1978) 440; J.-M. Drouffe and J.-B. Zuber, Phys. Rep. 102 (1983) 1",
+      "relationship": "Background: transfer-matrix positivity and character expansions in lattice gauge theory. No priority claimed on the classical analysis."
+    }
+  ],
+  "research_direction": "Lattice regularization route: Wilson coefficient gap and the one-link transfer kernel",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+        "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills on the torus",
+        "authors": [
+          "Albert Castellana (@acastellana)"
+        ],
+        "relationship": "Credited #42 introduces the character-expansion form of the plaquette weight and assumes a coefficient ratio ρ. This record extends that setting by identifying the coefficients as Fourier coefficients and proving a quantitative dominance bound, including for the Wilson weight.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #42, 3 December 2026)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+        "title": "Transfer-matrix positivity for finite abelian lattice Yang–Mills in any dimension: exact spectrum of the temporal kernel",
+        "authors": [
+          "Albert Castellana (@acastellana)"
+        ],
+        "relationship": "Credited #44 assumes a character expansion and proves spatial-kernel positivity and the exact divergence-free spectrum, leaving a spectral-gap inequality unstated. This record does not import #44; it treats the one-link bond kernel and supplies the coefficient gap.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #44, 3 December 2026)."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "K. Osterwalder",
+          "E. Seiler"
+        ],
+        "relationship": "Classical source for transfer-matrix positivity of lattice gauge theory. The one-link kernel formalized here is the bond factor in that construction; the spatial kernel is not treated.",
+        "priority_evidence": "Published in Annals of Physics 110 (1978); classical, no priority claimed."
+      }
+    ],
+    "discovery_basis": "On 3 December 2026, after YM #42 and YM #44 were credited, their limitations were read: both assume a character expansion and a coefficient ratio ρ, and neither proves that the Wilson weight satisfies ρ < 1. The present record formalizes the finite-group Fourier identity and the Wilson lower bound that close that gap, together with the spectrum of the one-link kernel."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-abelian-wilson-fourier-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/finite-abelian-wilson-fourier-gap.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Character conventions follow the style of credited #42 (restated, not imported). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Finite abelian gauge groups only; no non-abelian or compact Lie groups (U(1), SU(N)). A Fintype structure on the character group is a hypothesis of the inversion clause, because Mathlib's Pontryagin-duality proofs exceed the verifier's node budget; the dominance, Wilson and one-link kernel clauses do not need it. The kernel K is the single-bond convolution, not the spatial transfer matrix of credited #44 (whose positivity and divergence-free spectrum are not re-proved). The quantitative bound is in general not sharp except in degenerate cases such as β = 0. No continuum or infinite-volume limit, no 2D normalized Wilson-loop ratio (left open by #42), and nothing here constructs continuum Yang–Mills or proves the Clay mass gap."
+}
