@@ -1,5 +1,8 @@
 name: Yang–Mills Lean readiness
 on:
+  pull_request:
+    branches: [main]
+    paths: ['.open-math/**', '.github/workflows/verify-readiness.yml', '.github/workflows/research.yml', '.github/check-verifier.py']
   push:
     branches: [main]
     paths: ['.open-math/**', '.github/workflows/verify-readiness.yml', '.github/check-verifier.py']
@@ -21,9 +24,12 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: 2938aca0cf92392c8413df5c51ec445c7b692e9a
+          ref: c3fd61feef3c56746df58be6065a53a81ceec0a4
           path: protocol
           persist-credentials: false
+      - name: Check shared proof references and distinct substitutions
+        working-directory: protocol
+        run: python3 -B tests/test_full_lean.py FullLeanDataTests.test_shared_proof_nodes_and_distinct_substitutions
       - name: Build pinned Lean and Mathlib
         working-directory: protocol
         run: bash github/build-full-lean.sh
