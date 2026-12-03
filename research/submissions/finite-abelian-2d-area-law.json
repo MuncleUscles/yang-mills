@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang–Mills on the torus",
+  "claim": "For every finite abelian G and L ≥ 1, on the periodic 2-torus (ℤ/Lℤ)² with links U_{x,μ} ∈ G and plaquettes P_x = U_{x,0} U_{x+e₀,1} U_{x+e₁,0}⁻¹ U_{x,1}⁻¹ (pr-10's conventions, restated in 2D), and a weight given by its character expansion r(g) = ∑_ψ c(ψ) ψ(g) with arbitrary complex c: (1) for a character χ and an R×T rectangle with R,T ≤ L, the unnormalized Haar sum of χ(W_{R×T}) under ∏_x r(P_x) equals |G|^{2L²} ∑_μ c(μ−χ)^{RT} c(μ)^{L²−RT}; (2) the partition function equals |G|^{2L²} ∑_μ c(μ)^{L²}; (3) area-law bound: if χ ≠ 0, |c(μ)| ≤ |c(0)| for all μ and |c(μ)| ≤ ρ|c(0)| for μ ≠ 0 (ρ ≥ 0), then |∑_U ∏_x r(P_x) χ(W)| ≤ |G|^{2L²} · #chars · |c(0)|^{L²} (ρ^{RT} + ρ^{L²−RT}), exponential decay in the area up to the torus wrap-around term. Proof: an internal lattice Stokes theorem (holonomy = product of the RT plaquettes), character expansion of every plaquette, and character orthogonality on each link, so only constant assignments shifted by χ on the rectangle survive; the bound estimates the closed form term by term. 2D only: in d ≥ 3 an area law at all couplings is false.",
+  "novelty": "No credited Yang–Mills record evaluates a Wilson loop in closed form or proves an area-law estimate; #41's limitations leave area law open. This record gives the exact finite-volume Wilson loop for every finite abelian G on the 2-torus at every coupling, plus a rigorous area-law bound at strong coupling. The exact 2D solution is classical (Migdal, Witten); priority is claimed only for this Lean-checked version.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action: gauge invariance and classical vacua), by MuncleUscles",
+      "relationship": "Not imported: the 2D lattice conventions are pr-10's, restated (a declared dependency makes the verifier's proof-reference scan exceed its 200,000-step budget)."
+    },
+    {
+      "reference": "A. A. Migdal, Zh. Eksp. Teor. Fiz. 69 (1975) 810; E. Witten, Commun. Math. Phys. 141 (1991) 153",
+      "relationship": "Background: the exact solution of two-dimensional Yang–Mills and its lattice counterpart. No priority claimed."
+    },
+    {
+      "reference": "Accepted track contribution from PR #41, https://github.com/MuncleUscles/yang-mills/pull/41 (finite-group Gibbs states and Elitzur), by @acastellana",
+      "relationship": "Context only, not imported: its limitations leave area law unproved."
+    }
+  ],
+  "research_direction": "Lattice regularization route: exact 2D abelian Wilson loops on the finite torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF02100009",
+        "title": "On quantum gauge theories in two dimensions",
+        "authors": [
+          "E. Witten"
+        ],
+        "relationship": "Classical exact solution of 2D Yang–Mills; background for the lattice formula formalized here.",
+        "priority_evidence": "Published in Communications in Mathematical Physics 141 (1991); classical, no priority claimed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+        "title": "Wilson lattice action: gauge invariance and classical vacua",
+        "authors": [
+          "MuncleUscles (pr-10)"
+        ],
+        "relationship": "Source of the lattice conventions (sites, links, plaquettes), restated locally in 2D.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 the ledger through PR #41 and the open PRs were read; no credited record gives an exact Wilson loop or an area-law estimate. In 2D with finite abelian G the Haar link sums are exact by character orthogonality, which this record formalizes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-abelian-2d-area-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/finite-abelian-2d-area-law.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The lattice conventions follow pr-10 (MuncleUscles). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Finite abelian G, two dimensions, rectangles with R,T ≤ L on the torus. The weight is in character-expansion form and a Fintype structure on the character group is a hypothesis: Mathlib's duality proof alone exceeds the verifier's 2,000,000-node export bound. Stokes and the normalized ratio are not separate clauses (32,768-byte statement limit); the ratio is immediate from clauses 1 and 2. The bound is for the unnormalized loop sum. The lattice is restated, not imported from pr-10. No continuum or infinite-volume limit, no mass gap, no non-abelian groups or d ≥ 3."
+}
