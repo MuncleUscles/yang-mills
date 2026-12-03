@@ -20,14 +20,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-39-58573f90bab1-de85f48905f6",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-34-5b76233423e1-10953cfe2914",
+            "points": "80",
+            "reason": "Substantive reuse of the near-flat gauge fixing and holonomy commutator bound required for the SU(2) Łojasiewicz proof."
+          },
+          {
+            "band": 1,
+            "id": "pr-20-9ce33cbc6f13-95a63add1ff1",
+            "points": "40",
+            "reason": "Useful infrastructure providing the corner configuration definitions and flatness criteria."
+          }
+        ],
+        "reason": "The downstream proof relies directly on the gauge-fixing framework of pr-34 and the corner configuration infrastructure of pr-20 to establish the quartic Łojasiewicz inequality for SU(2)."
+      },
       "dependencies": [
         "pr-34-5b76233423e1-10953cfe2914",
         "pr-20-9ce33cbc6f13-95a63add1ff1"
       ],
       "report": "reports/pr-39-58573f90bab1-de85f48905f6.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47013108401",
-      "updatedAt": "2026-12-03T02:00:23.997Z",
+      "updatedAt": "2026-12-03T02:00:31.625Z",
       "commentId": 7364552747,
       "needsResume": true
     },
