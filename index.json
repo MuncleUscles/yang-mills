@@ -20,14 +20,36 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-41-fd0de4ae5015-5be985175796",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+            "points": "33",
+            "reason": "The downstream proofs of Gibbs gauge invariance and Elitzur's theorem explicitly apply this artifact's class-function action gauge-invariance result to preserve the Boltzmann weight. Its representation and Wilson-weight lemmas also establish the downstream Wilson class-function clause. This is meaningful reuse of established, replaceable infrastructure, not discovery impact; unused vacuum and Frobenius results receive no credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-15-c4fdad553730-72709631a002",
+            "points": "33",
+            "reason": "The downstream proof uses this artifact's action twist-invariance theorem to establish Gibbs center invariance, then applies its abstract Polyakov selection rule to the constructed Gibbs functional. Its telescoping and endpoint-separation lemmas also support open-line Elitzur vanishing. These are concrete mathematical inputs, but remain replaceable classical infrastructure rather than demonstrated impact warranting a higher band."
+          }
+        ],
+        "reason": "Award two bands total for distinct direct mathematical uses, without separately rewarding imports, citations, or overlapping transitive foundations. The evidence supports neither circular attribution nor artificial splitting: the earlier configuration-level results are applied to a newly constructed finite Gibbs state. Classical status and replaceability limit both awards to band1. Allocate 66 points from the existing 100-point reserve and return 34 to the downstream contributor; the 400-point upfront payout and fixed 500-point total remain unchanged. No recursive propagation or additional award is justified."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1",
         "pr-15-c4fdad553730-72709631a002"
       ],
       "report": "reports/pr-41-fd0de4ae5015-5be985175796.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47057774537",
-      "updatedAt": "2026-12-03T07:46:59.188Z",
+      "updatedAt": "2026-12-03T07:47:06.384Z",
       "commentId": 7370974285,
       "needsResume": true
     },
