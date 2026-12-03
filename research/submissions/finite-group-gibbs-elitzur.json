@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Finite-group lattice Yang–Mills Gibbs states: Elitzur's theorem, gauge and center invariance, and an unconditional ⟨χ(P)⟩ = 0 selection rule",
+  "claim": "Contribution.result proves, for every finite gauge group G, every d, L ≥ 1, every plaquette weight f : G → ℝ and every coupling β ∈ ℝ, on the periodic lattice (ℤ/Lℤ)^d with pr-10's link configurations, gaugeAct and latticeAction S_f: (1) The finite-volume Gibbs expectation ⟨F⟩_β = Z⁻¹ Σ_U e^{−β S_f(U)} F(U) (sum over all of G^links, i.e. the normalized Haar measure of a finite group) is a ℂ-linear state: Z > 0, ⟨1⟩ = 1, and a nonnegative real observable has a nonnegative real expectation. (2) Center symmetry at the measure level, for any f (no class-function hypothesis): for every central z, direction τ and slice t₀, ⟨F ∘ T_z⟩_β = ⟨F⟩_β for pr-15's center twist T_z. Hence pr-15's selection rule holds unconditionally: ⟨χ(P_b)⟩_β = 0 for the Polyakov loop P_b whenever χ(z h) = ω χ(h) with ω ≠ 1. (3) For class-function f (e.g. the Wilson weight n − Re tr ρ(g) of any unitary representation ρ, clause 4): ⟨F ∘ gaugeAct g⟩_β = ⟨F⟩_β for every gauge transform g; and Elitzur's theorem: if an observable's average over local gauge rotations at one site x, Σ_{h∈G} F(gaugeAct(δ_x^h) U), vanishes for every U, then ⟨F⟩_β = 0. For L ≥ 2 and any φ : G → ℂ with Σ_h φ(h a) = 0 for all a: every single link has ⟨φ(U_{x,μ})⟩_β = 0, and every straight open Wilson line of length 1 ≤ k < L (pr-12's linePath U b τ k) has ⟨φ(line)⟩_β = 0. (4) The Wilson weight of a unitary representation is a class function. (Hand remark, not a Lean clause: any nontrivial multiplicative character χ satisfies Σ_h χ(h a) = 0, so φ = χ is allowed in (3).) Proof: (1) direct; (2)–(3) the twist and gauge maps are bijections of G^links (inverses: twist by z⁻¹, gauge by g⁻¹) that preserve S_f (pr-15's latticeAction_centerTwist, pr-10's latticeAction_gaugeAct), so the counting sum is reindexed; pr-15's selection rule (Contribution.result.2.2.1) is then applied to the Gibbs functional. Elitzur: each local rotation preserves the weighted sum, so |G|·Σ_U w(U)F(U) = Σ_U w(U) Σ_h F(δ_x^h U) = 0. A local rotation δ_x^h left-multiplies the links leaving x and the open lines starting at x, because their other endpoint differs from x (x + e_μ ≠ x when L ≥ 2; pr-15's coord_ne for 1 ≤ k < L) and pr-15's tele_gauge gives line covariance.",
+  "novelty": "pr-15 proved the center selection rule only for an abstract twist-invariant linear functional and states in its limitations that the Haar/Wilson Gibbs measure is not constructed and its twist invariance is not proved. No credited Yang–Mills record defines a Gibbs state at all: every record so far (pr-10 through #40) is configuration-level. This record constructs the finite-volume Gibbs state for every finite gauge group (Z_N, the binary icosahedral subgroup of SU(2), finite subgroups of SU(N), …) and arbitrary plaquette weight, proves it is a normalized positive state, gauge invariant and center invariant, discharges pr-15's hypothesis so ⟨χ(P_b)⟩_β = 0 holds outright, and proves Elitzur's theorem (no spontaneous breaking of local gauge symmetry) on the finite lattice, including vanishing of every single link and open straight Wilson line. It also pins down where gauge-variant observables survive: closed lines (Polyakov loops, k = L) are not killed by Elitzur but by center symmetry, and at L = 1 links are loops, so the L ≥ 2 hypothesis is needed. Elitzur's theorem (1975) and center symmetry are classical; no priority is claimed for the mathematics, only for this Lean-checked version on the ledger's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action: gauge invariance and classical vacua), by MuncleUscles",
+      "relationship": "Imported dependency: LinkConfig, gaugeAct, latticeAction, IsClassFunction, wilsonWeight, IsUnitaryRep; latticeAction_gaugeAct gives gauge invariance of the Boltzmann weight; wilsonWeight_conj gives clause 4."
+    },
+    {
+      "reference": "Accepted track contribution pr-15-c4fdad553730-72709631a002 (center symmetry, Polyakov-loop covariance and the ⟨χ(P)⟩ = 0 selection rule), by MuncleUscles",
+      "relationship": "Imported dependency: centerTwist, IsCentral, latticeAction_centerTwist, expectation_polyakov_eq_zero, tele_gauge, shift_succ, coord_ne. This record supplies the Gibbs measure and its twist invariance that pr-15's limitations name as missing."
+    },
+    {
+      "reference": "Accepted track contribution pr-12-5e1db83b84ba-e1479e1a1833 (axial gauge and Polyakov loops), by MuncleUscles",
+      "relationship": "Transitive dependency via pr-15: polyakovLoop, linePath, e_self."
+    },
+    {
+      "reference": "S. Elitzur, Impossibility of spontaneously breaking local symmetries, Phys. Rev. D 12 (1975) 3978",
+      "relationship": "Background: the theorem formalized in clause 3 (finite lattice, finite group). No priority claimed."
+    },
+    {
+      "reference": "G. 't Hooft, Nucl. Phys. B 138 (1978); B. Svetitsky and L. G. Yaffe, Nucl. Phys. B 210 (1982)",
+      "relationship": "Background: center symmetry and the Polyakov-loop order parameter. No priority claimed."
+    },
+    {
+      "reference": "Accepted track contribution from PR #40, https://github.com/MuncleUscles/yang-mills/pull/40 (U(1) topological charge), by @acastellana",
+      "relationship": "Context only: configuration-level U(1) sectors. Not imported."
+    }
+  ],
+  "research_direction": "Lattice regularization route: finite-volume Gibbs states, Elitzur's theorem and measure-level center symmetry",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.12.3978",
+        "title": "Impossibility of spontaneously breaking local symmetries",
+        "authors": [
+          "S. Elitzur"
+        ],
+        "relationship": "Source of the theorem formalized in clause 3.",
+        "priority_evidence": "Published in Physical Review D 12 (1975); classical, no priority claimed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+        "title": "Center symmetry on the lattice: twist invariance, Polyakov-loop covariance and the ⟨χ(P)⟩ = 0 selection rule",
+        "authors": [
+          "MuncleUscles (pr-15)"
+        ],
+        "relationship": "Its limitation (no Gibbs measure, no measure-level twist invariance) is discharged here for finite groups.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 the Yang–Mills ledger through #40 and the open PRs on MuncleUscles/yang-mills (#26, #30, #33) were read. No record defines a Gibbs measure; pr-15's limitations name the missing measure and its twist invariance. For finite G the normalized Haar measure is the counting measure, so the state, its symmetries and Elitzur's theorem can be proved on the ledger's definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/finite-group-gibbs-elitzur.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/finite-group-gibbs-elitzur.json --lean (dependencies pr-10 and pr-15, and transitively pr-12, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "Contribution.result.1 (class-function actions are gauge invariant) gives gauge invariance of the Boltzmann weight in gibbs_gauge and in elitzur; wilsonWeight_conj and IsUnitaryRep give clause 4; all lattice types are pr-10's.",
+      "importance": "Essential: the lattice, the action and its gauge invariance."
+    },
+    {
+      "id": "pr-15-c4fdad553730-72709631a002",
+      "use": "Contribution.result.1 (twist invariance of every plaquette action) gives twist invariance of the Gibbs state; Contribution.result.2.2.1 (the selection rule) is applied to the Gibbs functional; tele_gauge gives open-line covariance; coord_ne separates line endpoints.",
+      "importance": "Essential: the center twist, the selection rule being made unconditional, and the line telescoping."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Lattice definitions, gauge invariance, the center twist and the selection rule are pr-10's and pr-15's (MuncleUscles). Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Finite gauge groups only: for compact Lie groups (U(1), SU(N)) the Haar product measure, its left/right invariance and integrability are not formalized here. Finite volume only: no infinite-volume limit, phase transition, deconfinement, area law, cluster expansion or mass gap. Elitzur is proved for observables whose single-site gauge average vanishes; general gauge-variant observables are only reduced to their site average. Open lines are straight; arbitrary open paths are not treated. Nothing here constructs the continuum theory."
+}
