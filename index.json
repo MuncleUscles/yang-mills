@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "SU(2) Wilson action ≥ c·dist⁴ to the flat set (exact Łojasiewicz exponent 4 with pr-31); almost-commuting unit quaternions are 2√η-close to commuting ones",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-39-58573f90bab1-de85f48905f6.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47013108401",
-      "updatedAt": "2026-12-03T01:50:53.133Z",
+      "updatedAt": "2026-12-03T01:50:59.444Z",
       "commentId": 7364552747,
       "needsResume": true
     },
