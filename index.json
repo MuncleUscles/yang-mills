@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Finite-group lattice Yang–Mills Gibbs states: Elitzur's theorem, gauge and center invariance, and an unconditional ⟨χ(P)⟩ = 0 selection rule",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-10-51d3068eb273-4b9f0e7dcbd1",
+        "pr-15-c4fdad553730-72709631a002"
+      ],
       "report": "reports/pr-41-fd0de4ae5015-5be985175796.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47057774537",
-      "updatedAt": "2026-12-03T07:36:25.338Z",
+      "updatedAt": "2026-12-03T07:36:31.265Z",
       "commentId": 7370974285,
       "needsResume": true
     },
