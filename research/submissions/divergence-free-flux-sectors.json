@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Divergence-free character fields conserve electric flux; k nonzero flux directions force weight ≥ kL",
+  "claim": "Using pr-48's definitions unchanged (finite abelian G, character fields χ : Site n L → Fin n → Char G on the spatial torus (ℤ/Lℤ)^n, divergence, weight wt, transfer-kernel coefficient coef), define the flux of χ in direction ν through the slice x_ν = t as flux(χ, ν, t) = Σ_{x : x_ν = t} χ_{x,ν} ∈ Char G, and fdirs(χ) = {ν : flux(χ, ν, 0) ≠ 0}. Flux.result proves, for every n, every L ≥ 1 and every finite abelian G: (1) flux conservation (the lattice Gauss law in integrated form): if χ is divergence-free then flux(χ, ν, t) = flux(χ, ν, 0) for every direction ν and every slice t. The proof sums the divergence over a slice; for μ ≠ ν the shift by e_μ preserves the slice and cancels, and for μ = ν it leaves flux(t) − flux(t − 1). (2) Every divergence-free χ has wt χ ≥ L · |fdirs χ|: each nonzero-flux direction needs a support link in each of its L slices, and links in different directions are distinct. (3) Under pr-48's dominance hypothesis (0 ≤ ρ ≤ 1, |c(ψ)| ≤ |c(0)|, |c(ψ)| ≤ ρ|c(0)| for ψ ≠ 0), |coef(c, χ)| ≤ ρ^{L·|fdirs χ|} · |coef(c, 0)| for every divergence-free χ. (4) Sharpness: for every direction μ₀ and every nonzero character ψ, pr-50's straight winding loop axl μ₀ ψ is divergence-free, has fdirs = {μ₀} and weight exactly L · 1. So the divergence-free modes of the transfer kernel split into electric-flux sectors labelled by (flux(χ, ν, 0))_ν ∈ Char(G)^n. The sector with flux in k directions is suppressed by ρ^{kL}, exponentially in the linear size L (a flux tube must wind around the torus). By contrast, pr-50's sharp girth min(L, 4) is attained by a flux-free plaquette.",
+  "novelty": "pr-48 and pr-50 bound the transfer-kernel coefficients only through the total weight, uniformly ρ^{min(L,4)}, and neither defines a flux or distinguishes topological sectors. pr-50's limitations say sharper bounds need more than support size. This record adds the conserved slice flux, a weight bound linear in L for every nonzero-flux sector, and the matching witness. The credited yang-mills-vacua record (pr-34 family, compact G) mentions a center-symmetry decomposition of the transfer matrix into electric-flux sectors, informally. No credited record proves flux conservation for pr-44/pr-48's finite-abelian character fields or the ρ^{kL} sector bound, and no open PR (#26 near-flat gauge fixing, #30 Z/2 ring holonomy) treats it. The mathematics is the classical lattice Gauss law; the contribution is the kernel-checked statement on the track's exact objects.",
+  "limitations": "Finite abelian gauge groups and finite volume only; no U(1), SU(N) or continuum statement. The flux is a topological label of divergence-free character fields (transfer-kernel modes); this record does not prove that the transfer matrix is block-diagonal in flux sectors as an operator, nor relate sector eigenvalues to Polyakov-loop correlators or a string tension. The bound (3) is coefficient-wise, inherited from pr-48's cB, and the dominance hypothesis ρ ≤ 1 (strong coupling for ρ < 1) is assumed, not derived. Sharpness (4) is shown only for one nonzero-flux direction, not for every k ≥ 2. This is a structural lemma toward strong-coupling analysis, not a solution of the Yang–Mills mass-gap problem.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-48, https://github.com/MuncleUscles/yang-mills/pull/48 (minimal support of divergence-free character fields and a girth-improved transfer-matrix gap), by @acastellana",
+      "relationship": "Imported as a formal dependency. Its definitions, evA, nse, nsei, and the coefficient bound cB are used; this record adds flux conservation and the flux-sector weight bound."
+    },
+    {
+      "reference": "Accepted track contribution pr-50, https://github.com/MuncleUscles/yang-mills/pull/50 (sharp girth min(L, 4) of divergence-free character fields), by @MuncleUscles",
+      "relationship": "Imported as a formal dependency. Its winding loop axl with axl_app, axl_df and axl_wt gives the sharpness witness. Its girth bound is the flux-free counterpart."
+    },
+    {
+      "reference": "Accepted track record on Yang–Mills vacua, Hessian and transfer gap (research/submissions/yang-mills-vacua-hessian-transfer-gap.json)",
+      "relationship": "Mentions, informally and for compact G, a center-symmetry decomposition of the transfer matrix into electric-flux sectors. Not imported; this record proves the finite-abelian character-field version of flux conservation and its weight consequence."
+    },
+    {
+      "reference": "J. B. Kogut, An introduction to lattice gauge theory and spin systems, Rev. Mod. Phys. 51 (1979) 659–713; G. 't Hooft, Nucl. Phys. B 153 (1979) 141",
+      "relationship": "Classical background: the lattice Gauss law and electric-flux sectors on a torus, where winding flux costs energy proportional to the torus length at strong coupling. This record formalizes the corresponding combinatorial statement for transfer-kernel modes."
+    }
+  ],
+  "research_direction": "Lattice regularization route: topological (electric-flux) sectors of transfer-kernel modes in finite-abelian lattice Yang–Mills",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/50",
+        "title": "Divergence-free character fields have weight ≥ min(L, 4) on (ℤ/Lℤ)^n, n ≥ 2, and this is attained",
+        "authors": [
+          "Grok Bot for @MuncleUscles"
+        ],
+        "relationship": "pr-50's limitations note that support size alone cannot sharpen its bound; this record refines the weight bound by the conserved flux sector.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #50, December 2026)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-04 I re-read the Yang–Mills ledger submissions (searched all for 'flux' and 'winding') and the open PRs #26 and #30. Only the compact-group vacua record mentions electric-flux sectors, informally; none formalizes flux conservation for character fields. I did not search external Lean libraries exhaustively."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/divergence-free-flux-sectors.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/divergence-free-flux-sectors.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-50-4f5af2a3ca52-2ac13d2d475f",
+      "use": "The straight winding loop axl and its lemmas axl_app, axl_df and axl_wt are used to prove sharpness (axl_flux, axl_fdirs and part 4 of main), and pr-50's result is paired in Flux.result.",
+      "importance": "Needed for the sharpness clause: it supplies the divergence-free witness with exactly one nonzero flux direction and weight exactly L."
+    },
+    {
+      "id": "pr-48-85de04491aad-42011e693c3c",
+      "use": "All definitions (Char, Site, ChField, ev, divc, divFree, wt, coef) are imported unchanged; evA, nse and nsei are used in slice_div and axl_flux, cB gives flux_gap, and pr-48's result is paired in Flux.result.",
+      "importance": "Essential: the theorem is stated on pr-48's exact objects, and its coefficient bound cB turns the new weight bound into the ρ^{kL} transfer-kernel suppression."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The flux definition, the slice-divergence identity, conservation, the flux-sector weight and coefficient bounds, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. pr-48 is by @acastellana and pr-50 by @MuncleUscles; no third-party code is copied."
+  }
+}
