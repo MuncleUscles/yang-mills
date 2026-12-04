@@ -20,14 +20,36 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-51-9099fc4edf99-caea3addd7ed",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-48-85de04491aad-42011e693c3c",
+            "points": "26",
+            "reason": "All definitions (Char, Site, ChField, divc, divFree, wt, ev, coef) are imported unchanged and used throughout: evA in slice_div, nse/nsei in axl_flux, and cB in flux_gap to convert the new weight bound into the ρ^{kL} transfer-kernel suppression. This is essential, substantive reuse of known infrastructure that enables the new flux-sector result, but the contribution is replaceable by restating the same definitions (as pr-48 itself does for pr-44)."
+          },
+          {
+            "band": 1,
+            "id": "pr-50-4f5af2a3ca52-2ac13d2d475f",
+            "points": "26",
+            "reason": "The straight winding loop axl and its lemmas axl_app, axl_df, axl_wt are used to provide the sharpness witness (part 4): axl_flux and axl_fdirs compute the flux of axl, and axl_wt gives its weight. The flux calculation itself is new, but the witness object is imported from pr-50. This is useful, replaceable known infrastructure supporting the sharpness clause."
+          }
+        ],
+        "reason": "pr-51 adds conserved slice flux, the flux-sector weight bound L·|fdirs|, and the ρ^{kL} suppression, building on pr-48's definitions/cB and pr-50's axl witness. Both dependencies are substantively used in the proof body (verified). The reuse is meaningful but replaceable (definitions could be restated; the witness could be rebuilt). Neither dependency represents new mathematics—pr-48's girth/coefficient bound and pr-50's sharp girth are known infrastructure, and the flux conservation is the classical lattice Gauss law. No band2/band3 impact is demonstrated: the contribution is a formalization and integration extension, not a substantive mathematical advance beyond the existing track results. The three-band ceiling is respected with two band1 allocations; the remaining reserve returns to the contributor."
+      },
       "dependencies": [
         "pr-50-4f5af2a3ca52-2ac13d2d475f",
         "pr-48-85de04491aad-42011e693c3c"
       ],
       "report": "reports/pr-51-9099fc4edf99-caea3addd7ed.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47313780057",
-      "updatedAt": "2026-12-04T10:33:01.770Z",
+      "updatedAt": "2026-12-04T10:33:10.165Z",
       "commentId": 7408391567,
       "needsResume": true
     },
