@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact minimal support of divergence-free character fields on (ℤ/Lℤ)^n: min(L, 4) for n ≥ 2, attained, closing pr-48's girth gap",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-48-85de04491aad-42011e693c3c"
+      ],
       "report": "reports/pr-50-4f5af2a3ca52-2ac13d2d475f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47300363697",
-      "updatedAt": "2026-12-04T08:53:19.365Z",
+      "updatedAt": "2026-12-04T08:53:24.749Z",
       "commentId": 7406364505,
       "needsResume": true
     },
