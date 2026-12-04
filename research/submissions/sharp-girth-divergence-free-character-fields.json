@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact minimal support of divergence-free character fields on (ℤ/Lℤ)^n: min(L, 4) for n ≥ 2, attained, closing pr-48's girth gap",
+  "claim": "Using the definitions of credited pr-48 unchanged (finite abelian G, character fields χ : Site n L → Fin n → Char G on the spatial torus (ℤ/Lℤ)^n, divergence, weight wt and transfer-kernel coefficient coef), Contribution.result proves for every n ≥ 1 and L ≥ 1, with sgirth(n, L) = L if n = 1 and min(L, 4) if n ≥ 2: (1) every nonzero divergence-free χ has sgirth(n, L) ≤ wt χ; the new case is that for L ≥ 4 no divergence-free field has weight 3; (2) the bound is attained: if Char G has a nonzero element ψ, some nonzero divergence-free χ has wt χ = sgirth(n, L) exactly (an elementary plaquette ψ, ψ, −ψ, −ψ of weight 4 when n ≥ 2 and L ≥ 4, and a straight winding loop of weight L otherwise); (3) under pr-48's dominance hypothesis (0 ≤ ρ ≤ 1, |c(ψ)| ≤ |c(0)|, |c(ψ)| ≤ ρ|c(0)| for ψ ≠ 0), |coef(c, χ)| ≤ ρ^sgirth(n, L) · |coef(c, 0)| for every nonzero divergence-free χ. So for n ≥ 2 and L ≥ 4 the transfer-kernel suppression of every nontrivial mode improves from pr-48's ρ^3 to ρ^4, the plaquette order of the strong-coupling expansion, and (2) shows that no exponent larger than sgirth can be obtained from support size alone. The weight-3 exclusion uses the coordinate-sum height h(y) = Σ_i y_i: each link changes h by exactly 1, a weight-3 field would have to be a triangle on three sites, and then (h(a)−h(b))² = (h(b)−h(c))² = (h(a)−h(c))² = 1 forces 3 = 0 in ℤ/Lℤ, impossible for L ≥ 4.",
+  "novelty": "pr-48 proves wt ≥ min(L, 3) for n ≥ 2 and its limitations state: 'absence of 3-cycles for L ≥ 4 is not formalized, so the bound is not yet the sharper min(L, 4)'. This record proves exactly that missing step and also proves optimality (attainment) in every case n ≥ 1, L ≥ 1, which pr-48 does not state even for its own bound. No credited Yang–Mills record and no open PR (#26 near-flat gauge fixing, #30 one-dimensional Z/2 holonomy, #33 SU(2) fixed-trace note) treats the support of divergence-free character fields. The mathematics is elementary graph theory (the support of a nonzero flow contains a cycle; the torus graph has girth min(L, 4) for n ≥ 2); the contribution is the kernel-checked, sharp statement on pr-48's exact objects and the improved transfer-kernel exponent.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-48, https://github.com/MuncleUscles/yang-mills/pull/48 (minimal support of divergence-free character fields and a girth-improved transfer-matrix gap), by @acastellana",
+      "relationship": "Imported as a formal dependency. Its definitions and lemmas (degree counting, wt ≠ 1, 2, 1D bound wgg, coefficient bound cB) are reused; this record sharpens its girth min(L, 3) to min(L, 4) and proves attainment."
+    },
+    {
+      "reference": "Accepted track contribution pr-44, https://github.com/MuncleUscles/yang-mills/pull/44 (finite abelian transfer matrix: exact spectrum and positivity), by @acastellana",
+      "relationship": "Not imported; source of the transfer-kernel coefficient that pr-48 restates. Cited for context only."
+    },
+    {
+      "reference": "R. Diestel, Graph Theory, Graduate Texts in Mathematics 173, Springer, chapter 6 (flows)",
+      "relationship": "Classical background: a nonzero group-valued flow has support containing a cycle, so its weight is at least the girth. This record formalizes the special case needed on the torus without importing graph-theory libraries."
+    },
+    {
+      "reference": "K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Annals of Physics 110 (1978) 440–471",
+      "relationship": "Classical strong-coupling analysis of lattice gauge theory, where the plaquette (weight 4) is the leading nontrivial term. This record proves the finite-abelian, finite-volume combinatorial counterpart for the transfer kernel; it does not reprove their mass-gap results."
+    }
+  ],
+  "research_direction": "Lattice regularization route: sharp support (girth) bound for transfer-kernel modes of finite-abelian lattice Yang–Mills",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/48",
+        "title": "Minimal support of divergence-free character fields and a girth-improved spectral gap for the finite-abelian Yang–Mills transfer matrix",
+        "authors": [
+          "Albert Castellana (@acastellana)"
+        ],
+        "relationship": "pr-48 states the girth min(L, 3) and names min(L, 4) as unformalized; this record extends it to the sharp value and proves attainment.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (PR #48, December 2026)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-04 I read all 23 Yang–Mills ledger records via pnp list/show and the three open research PRs; only pr-48 concerns the support of divergence-free character fields, and its limitations name the min(L, 4) gap. The underlying graph facts are textbook; I did not search other Lean libraries exhaustively for a torus-girth formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sharp-girth-divergence-free-character-fields.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sharp-girth-divergence-free-character-fields.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-48-85de04491aad-42011e693c3c",
+      "use": "All definitions (Char, Site, ChField, divc, divFree, wt, deg, ends, coef, ev) are imported unchanged; lemmas sVle, esV, eC, ule, tcu, enz, einj, nse, nsei, w0, wgg and cB are used in the proofs, and pr-48's result is paired in Contribution.result.",
+      "importance": "Essential: the statement is about pr-48's exact objects, and the degree-counting infrastructure and the min(L, 3) bound are the base that this record sharpens."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The weight-3 exclusion via the height function, the plaquette and winding-loop witnesses, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. pr-48 is by @acastellana; no third-party code is copied."
+  },
+  "limitations": "Finite abelian gauge groups and finite volume only; no U(1), SU(N) or non-abelian groups, and no continuum or infinite-volume statement. Attainment assumes a nonzero character ψ is supplied (true exactly when G is nontrivial, but that duality fact is not formalized here). The bound in (3) is coefficient-wise on the transfer kernel, inherited from pr-48; it is not an operator-norm or spectral-radius statement, and the dominance hypothesis ρ < 1 (strong coupling) is assumed, not derived. Weight alone cannot give more than ρ^sgirth, as (2) shows; sharper bounds would need cancellations or counting of minimal fields, which are not addressed. This is a small combinatorial input toward a lattice mass gap, not a solution of the Yang–Mills mass-gap problem."
+}
