@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-50-4f5af2a3ca52-2ac13d2d475f",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-48-85de04491aad-42011e693c3c",
+            "points": "80",
+            "reason": "pr-50 directly imports pr-48's namespace and reuses its core definitions (Char, Site, ChField, divc, divFree, wt, deg, ends, coef, ev) and multiple lemmas (sVle, esV, eC, ule, tcu, enz, einj, nse, nsei, w0, wgg, cB) in its proofs. The weight-3 exclusion proof relies substantively on pr-48's degree-counting infrastructure (sVle, esV, eC, tcu, ule) to bound the support of divergence-free fields. The sharp_gap theorem combines pr-48's coefficient bound cB with the improved girth bound to obtain the ρ^{sgirth} suppression. The final theorem result pairs pr-50's new theorem with pr-48's result via And.left. This is substantive mathematical reuse beyond routine infrastructure — pr-48's framework is the foundation that pr-50 extends, closing the min(L,4) gap that pr-48 itself identified in its limitations."
+          }
+        ],
+        "reason": "Only pr-48 is listed as eligible. pr-50's proof explicitly opens pr-48's namespace, imports all of pr-48's definitions unchanged, and reuses pr-48's degree-counting and coefficient-bound lemmas as essential components of the weight-3 exclusion and sharp_gap proofs. The reuse is substantive (not merely citation or routine import) and is the mathematical foundation for pr-50's contribution. No evidence of artificial splitting, circular attribution, or duplication. The reuse is well-supported by the proof body and the verified dependency. Band2 is appropriate: substantive reuse beyond routine infrastructure, but not unusually strong impact since pr-50 is a natural extension that pr-48 itself flagged as a gap. One band allocated; remaining reserve returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-48-85de04491aad-42011e693c3c"
       ],
       "report": "reports/pr-50-4f5af2a3ca52-2ac13d2d475f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47300363697",
-      "updatedAt": "2026-12-04T09:04:29.052Z",
+      "updatedAt": "2026-12-04T09:04:34.567Z",
       "commentId": 7406364505,
       "needsResume": true
     },
