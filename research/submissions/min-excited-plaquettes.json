@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Every non-flat 3D lattice gauge field, any group, has ≥ 4 excited plaquettes for L ≥ 4 (3 iff nonabelian at L = 3); Wilson action ≥ 4δ off flat",
+  "research_direction": "Lattice regularization route: exact combinatorial structure of the Wilson action near the flat set for arbitrary (nonabelian) gauge groups",
+  "claim": "PlaqGap.result holds on the periodic lattice (ℤ/Lℤ)³ for every group G, using pr-10's Site, e, LinkConfig, plaquette and Wilson action latticeAction. Index the 3L³ unoriented plaquettes by (y, n), n the normal direction (face U y n = plaquette U y (da n) (db n) with (da, db) = (1,2), (0,2), (0,1)), and let N(U) be the set of excited plaquettes (holonomy ≠ 1). (1) For L ≥ 3, N(U) nonempty ⇒ |N(U)| ≥ 3. (2) For L ≥ 4, N(U) nonempty ⇒ |N(U)| ≥ 4. (3) For abelian G and L = 3, N(U) nonempty ⇒ |N(U)| ≥ 4. (4) Sharpness: for L ≥ 3 and g ≠ 1 there is a configuration with exactly 4 excited plaquettes (one link set to g). (5) For every L ≥ 1 and a, b with ab ≠ ba there is a configuration with exactly L excited plaquettes (the pr-20-style corner: link 0 = a on the hyperplane y₀ = −1, link 1 = b on y₁ = −1, all else 1, excited exactly on the column y₀ = y₁ = −1 of 0–1 plaquettes). So at L = 3 the minimum non-zero excitation number is 3 if G is nonabelian and 4 if G is abelian, and for L ≥ 4 it is 4 for every nontrivial G. (6) Wilson-action gap: for L ≥ 4, any weight f ≥ 0 with f(g) ≥ δ ≥ 0 for all g ≠ 1, and any non-flat U (∃ x μ ν, plaquette ≠ 1), latticeAction f U ≥ 4δ (the source proves ≥ |N(U)|·δ). The source also proves, outside result, the 2D facts: abelian ⇒ |N₂| ≠ 1 and a nonabelian corner has |N₂| = 1. Proof. The key is a nonabelian cube lemma: if five faces of an elementary cube are flat, so is the sixth (the top holonomy is a conjugate of the bottom one by the vertical link). So every excited plaquette shares each of its two cubes with another excited plaquette. Take an excited p = (x, n), excited q₁ in cube x and q₂ in cube x − e_n. If |N| ≤ 3, then q₁ and q₂ each need a further excited partner in their other cube; with only three excited faces, q₁ and q₂ share a third cube c₃. Writing each cube adjacency as a lattice vector equation, c₃ ≠ x, x − e_n leads to e_i + e_j = e_k or e_i + e_j + e_k = 0. Both are impossible in (ℤ/Lℤ)³ for L ≥ 4, and the second can hold at L = 3 only for i = j = k (a column of three parallel plaquettes around the circle). For abelian G the column is ruled out: the product of all n-plaquettes in a slice y_n = h is 1 (translation-invariant telescoping), so a slice cannot contain exactly one excited plaquette. The Wilson bound follows by rewriting latticeAction as a sum over (y, n) and using |N| ≥ 4.",
+  "novelty": "Known background that I do not claim: for abelian groups the lattice Bianchi identity makes excited plaquettes form closed dual loops, so the cheapest excitation is the 2(d−1) = 4 plaquettes around one flipped link (folklore since Wegner/Kogut); the nonabelian cube (Bianchi) constraint is Batrouni's (1982); the corner configuration W^(a,b) is pr-20's, and on this ledger the 2D corner's action is already computed (nonabelian-quartic-gap), so the 2D facts proved in the source are auxiliary and not claimed. New as stated, as far as my search found: (i) a rigorous lower bound on the number of excited plaquettes for an arbitrary (nonabelian, possibly infinite) group in d = 3, |N| ≥ 4 for L ≥ 4, from the five-flat-faces cube lemma plus a cube-adjacency argument; (ii) the sharp small-torus picture: at L = 3 a nonabelian group admits a non-flat field with only 3 excited plaquettes (the corner column), while abelian groups need 4, so the folklore 'cheapest excitation = one flipped link' fails for nonabelian groups on the 3-torus; (iii) the general corner count |N| = L in 3D; (iv) the resulting uniform gap latticeAction ≥ 4δ off the flat set, for any weight with a gap δ at the identity; (v) Lean proofs. On this ledger, existing gap results (pr-34/two-sided gap, near-flat gauge fixing, quartic gap) bound the action by distances to the flat set; none counts excited plaquettes or gives a lower bound depending only on the weight's gap δ. Literature checked: Batrouni's plaquette formulation papers, standard texts on lattice gauge theory (Kogut RMP 1979), discrete gauge theory / toric-code excitation literature (abelian loops), and the credited YM ledger records.",
+  "limitations": "Only d = 3 (and the 2D facts); higher d is not treated (there the abelian minimum would be 2(d−1)). Only the count of excited plaquettes and a gap-weight bound; no continuum limit, measure or mass gap, and the Clay Yang–Mills problem remains open. The L = 3 nonabelian minimum 3 is shown attained and optimal (by item 1), but minimisers are not classified. The Wilson bound uses only a gap of the weight at non-identity elements (true for discrete groups or bounded-away excitations); for continuous groups f(g) → 0 as g → 1, so δ = 0 and the bound is then vacuous.",
+  "prior_art": [
+    {
+      "reference": "G. G. Batrouni, Plaquette formulation and the Bianchi identity for lattice gauge theories, Nucl. Phys. B 208 (1982) 467–483, https://doi.org/10.1016/0550-3213(82)90231-0",
+      "relationship": "Nonabelian lattice Bianchi identity on elementary cubes. The cube lemma used here (five flat faces force the sixth) is a direct consequence; proved from scratch in Lean."
+    },
+    {
+      "reference": "J. B. Kogut, An introduction to lattice gauge theory and spin systems, Rev. Mod. Phys. 51 (1979) 659; F. J. Wegner, J. Math. Phys. 12 (1971) 2259",
+      "relationship": "Folklore that abelian excitations are closed dual loops, minimal one = four plaquettes around a link. Recovered here (items 2–4) for abelian G; the nonabelian and L = 3 statements are new."
+    },
+    {
+      "reference": "Credited track contribution pr-20-9ce33cbc6f13-95a63add1ff1 (corner flats W^(h)), by @acastellana",
+      "relationship": "Source of the corner configuration; redefined here (not imported) and its excited plaquettes counted in 3D."
+    },
+    {
+      "reference": "Credited track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action, gauge invariance), by MuncleUscles",
+      "relationship": "Imported dependency: Site, e, LinkConfig, plaquette, plaquette_swap, plaquette_self, latticeAction."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0550-3213(82)90231-0",
+        "title": "Plaquette formulation and the Bianchi identity for lattice gauge theories",
+        "authors": [
+          "G. G. Batrouni"
+        ],
+        "priority_evidence": "Nuclear Physics B 208 (1982) 467–483.",
+        "relationship": "Nonabelian cube constraint, the basic local input of the counting argument."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+        "title": "Wilson lattice action: gauge invariance and classical vacua for unitary representations",
+        "authors": [
+          "MuncleUscles (pr-10)"
+        ],
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger.",
+        "relationship": "Lattice, plaquette and Wilson action definitions used throughout."
+      }
+    ],
+    "discovery_basis": "Looking for a Yang–Mills direction beyond 2D U(1), I asked how small a non-flat lattice gauge field can be measured by the number of excited plaquettes, for an arbitrary group. The abelian answer (closed dual loops, minimum 4) is folklore, but the loop argument uses the abelian Bianchi identity. The nonabelian cube constraint only gives 'no cube with exactly one excited face', and working out the counting showed the minimum is still 4 for L ≥ 4 but drops to 3 at L = 3 for nonabelian groups, attained by a pr-20-style corner column. On 2026-12-05 I checked the credited YM records and open PRs (none count excited plaquettes), Batrouni's papers and standard lattice texts; none states the nonabelian minimum or the L = 3 exception."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/min-excited-plaquettes.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/min-excited-plaquettes.json --lean (dependency pr-10 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "Contribution.Site, e, LinkConfig, plaquette, plaquette_swap, plaquette_self and latticeAction define all objects; Contribution.result is referenced in PlaqGap.result.",
+      "importance": "Essential: the statement is about pr-10's lattice, plaquettes and Wilson action."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission, found the counting argument, the L = 3 nonabelian exception and the Wilson-gap corollary, and wrote the Lean proofs and this record. The cube (Bianchi) constraint is Batrouni's, the abelian minimum is folklore, the corner configuration is pr-20's; pr-10's definitions are imported with credit."
+  }
+}
