@@ -20,14 +20,36 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-53-9fc2de9608ed-f0ea32bd699b",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+            "points": "33",
+            "reason": "The downstream proof uses the lattice and plaquette definitions throughout, plaquette_self and plaquette_swap to establish flatness in every orientation, and action gauge invariance to transfer the gap estimate to every gauge. This is useful, substantive reuse of replaceable classical infrastructure. The unused representation-level and Frobenius results receive no impact credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-40-0b7f128d1873-2b6087b96910",
+            "points": "33",
+            "reason": "The downstream ang_sq lemma uses jw to derive the angle-energy bound needed for the explicit gap constant, and the converse uses that bound again through arg_le. Charge gauge invariance transfers the zero-charge hypothesis and converse between gauges. These are concrete mathematical inputs, but the reused estimates and invariance are replaceable known infrastructure; the charge-quantization and action-barrier results are not used to prove the new bounded-curl construction."
+          }
+        ],
+        "reason": "Award two bands total, paying 66 points from the existing 100-point reserve. The remaining 34 points return to the downstream contributor; the 400-point upfront payout and fixed 500-point total budget remain unchanged. Neither dependency supplies the downstream variational bounded-curl construction or its isoperimetric argument, so higher bands are not justified. The two awards cover distinct direct uses, without separately rewarding each imported lemma or recursively crediting the earlier dependency chain. The evidence shows no artificial splitting or circular attribution warranting rejection. Identity and account arrangements play no role."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1",
         "pr-40-0b7f128d1873-2b6087b96910"
       ],
       "report": "reports/pr-53-9fc2de9608ed-f0ea32bd699b.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47489932415",
-      "updatedAt": "2026-12-05T06:56:55.297Z",
+      "updatedAt": "2026-12-05T06:57:01.200Z",
       "commentId": 7433495534,
       "needsResume": true
     },
