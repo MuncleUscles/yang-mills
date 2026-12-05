@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-54-691234838223-9796e13caa32",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-53-9fc2de9608ed-f0ea32bd699b",
+            "points": "66",
+            "reason": "The earlier volume-independent zero-charge gap supplies the substantive stability step: after proving that the shifted configuration W has zero charge and action at most twice the sector action excess, the downstream proof applies the earlier result to obtain a flat V' with per-link distance at most (π/2)√S(W), then transports V' back to constant curvature. Replacing this input would require a comparable nontrivial uniform gap theorem; routine plaquette identities alone do not supply it. This is meaningful extension rather than citation-only use or duplication: the downstream proof additionally establishes the convexity gap, no-wrap reduction, charged-sector minimum and attainment."
+          }
+        ],
+        "reason": "Award two bands for demonstrated substantive reuse, not for the known instanton formula or imported definitions. The earlier theorem has a standalone zero-charge conclusion, and its use in a charged-sector extension does not establish artificial splitting or circular attribution. The evidence supports band2, but not unusually strong impact warranting band3. Two bands pay 66 points from the existing 100-point reserve; the remaining 34 points return to the downstream contributor. The 400-point upfront payout and fixed 500-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-53-9fc2de9608ed-f0ea32bd699b"
       ],
       "report": "reports/pr-54-691234838223-9796e13caa32.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47493887966",
-      "updatedAt": "2026-12-05T07:46:18.762Z",
+      "updatedAt": "2026-12-05T07:46:24.969Z",
       "commentId": 7434109429,
       "needsResume": true
     },
