@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "2D U(1) lattice instantons: exact minimal Wilson action in every charge sector 80π|n| ≤ L², and L-independent stability around constant-curvature minimisers",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-53-9fc2de9608ed-f0ea32bd699b"
       ],
       "report": "reports/pr-54-691234838223-9796e13caa32.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47493887966",
-      "updatedAt": "2026-12-05T07:44:23.532Z",
+      "updatedAt": "2026-12-05T07:44:29.547Z",
       "commentId": 7434109429,
       "needsResume": true
     },
