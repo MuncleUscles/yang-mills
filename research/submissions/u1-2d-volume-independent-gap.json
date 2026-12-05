@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "2D U(1) lattice gauge theory: at zero topological charge, distance to the flat set is ≤ (π/2)·√S with no volume factor; zero charge is necessary",
+  "claim": "U1Flow.result holds on the periodic lattice (ℤ/Lℤ)² for every L ≥ 1, with G = U(1) (Mathlib's Circle). It uses pr-10's plaquette U_p(x,0,1), IsFlat, gaugeAct and Wilson action S = latticeAction wt, where wt z = 1 − Re z, and pr-40's charge Q(U) = Σ_x arg(U_p(x,0,1))/(2π). (1) Volume-independent quadratic gap. If Q(U) = 0, then for every gauge transform g there is a flat configuration V with ‖(gU)_{x,μ} − V_{x,μ}‖ ≤ (π/2)·√S(U) on every link. The constant does not depend on L. The lemma gap proves this for U itself, with no gauge fixing, and pr-10's result.1 (S(gU) = S(U)) together with pr-40's result (Q(gU) = Q(U)) transfers it to every gauge. (2) The charge condition is necessary. If some gauge transform gU is within 1/2 of a flat configuration on every link, then Q(U) = 0. Proof of (1): let θ_x = arg U_p(x) be the plaquette angles, with Σθ = 0 and Σθ² ≤ (π²/2)·S (pr-40's Jordan bound jw). The key step builds a real link field A with discrete curl A = θ and |A| ≤ M := √(Σθ²/2) on every link, a 2D lattice analogue of Bourgain–Brezis's div Y = f with Y bounded. It combines three parts. (a) A minimiser A of the residual energy Σ(θ − curl A)² over the compact box |A| ≤ M. First-order optimality on single links shows that A saturates at ±M, with the sign of the dual gradient of the residual r, wherever that gradient is nonzero. (b) If r ≠ 0, then Σr = 0 forces max r > 0. On the top level set R = {r = max r}, the minimiser saturates on every boundary edge, so discrete Stokes gives Σ_R r = flux(R) − M·per(R). (c) A flux–perimeter bound |flux(R)| ≤ M·per(R) gives Σ_R r ≤ 0, a contradiction. That bound comes from Cauchy–Schwarz, (Σ_R θ)² ≤ |R|·Σθ², the complement R ↦ R^c (using Σθ = 0), and a new edge-isoperimetric inequality on the discrete torus, proved here by a row/column count: 2|R| ≤ per(R)² whenever 2|R| ≤ L². Then V = U·exp(−iA) is flat, and ‖U − V‖ = |exp(iA) − 1| ≤ |A| ≤ (π/2)√S. Proof of (2): write gU = V·w. Each |arg w| < π/4, so arg of the plaquette of gU equals curl(arg w) with no wrap-around. The curl sums to zero, and pr-40's gauge invariance of Q transfers this to U. Why it matters: pr-34 gives S ≥ dist²/(2D²) with D = 2(L²+L) in 2D, so its constant degrades like L⁴ in S. Here the constant is π/2 in every volume, as long as the charge is zero. (2) shows that the sector restriction cannot be dropped: charged configurations stay at link distance ≥ 1/2 from every flat configuration, in every gauge, while by pr-40's hand family their action can be as small as O(1/L²).",
+  "novelty": "No credited Yang–Mills record gives a Łojasiewicz-type gap with a constant independent of the lattice size. pr-34 (near-flat gauge fixing) and pr-37 (two-sided gap) use D = (L²+L)·d, coming from a staircase gauge along paths of length O(L²). pr-40 quantizes the charge but proves no stability. New on this ledger: (i) the first volume-independent bound dist(U, flat) ≤ (π/2)√S, here for 2D U(1) in the zero-charge sector, with no gauge transformation needed; (ii) its non-local proof, which replaces path counting with a variational max-flow/min-cut argument (a box-constrained minimiser, saturation on the top level set of the residual, and isoperimetry); (iii) the converse that ties L-independence exactly to the topological sector; (iv) a Lean-checked edge-isoperimetric inequality on (ℤ/Lℤ)² and a lattice div/curl Bourgain–Brezis lemma with the explicit constant 1/√2. The duality idea behind it is Bourgain–Brezis's (their Proposition 1: Hahn–Banach plus the W^{1,1} ⊂ L^{d/(d−1)} embedding). Here it is realised without Hahn–Banach, by an extremal argument. Torus edge-isoperimetry is classical, and Bollobás–Leader give sharp forms. No priority is claimed for these ideas. I found no statement of the lattice gauge consequence with an L-independent constant. That search was limited: the ledger, Bourgain–Brezis and follow-ups on bounded solutions of div u = f, and Uhlenbeck-type gauge fixing.",
+  "prior_art": [
+    {
+      "reference": "J. Bourgain and H. Brezis, On the equation div Y = f and application to control of phases, J. Amer. Math. Soc. 16 (2003) 393–426, https://doi.org/10.1090/S0894-0347-02-00411-3",
+      "relationship": "Continuum source of the duality method. Their Proposition 1 solves div Y = f in L^∞ for f ∈ L^d by Hahn–Banach and the Sobolev embedding. Here a discrete 2D curl version with an explicit constant is proved by an extremal argument and applied to U(1) lattice fields."
+    },
+    {
+      "reference": "B. Bollobás and I. Leader, Edge-isoperimetric inequalities in the grid, Combinatorica 11 (1991) 299–314, https://doi.org/10.1007/BF01275667",
+      "relationship": "Sharp edge-isoperimetry in grids and tori. Here a weaker, self-contained torus inequality 2|R| ≤ per(R)² (for 2|R| ≤ L²) is proved in Lean and suffices."
+    },
+    {
+      "reference": "K. K. Uhlenbeck, Connections with L^p bounds on curvature, Commun. Math. Phys. 83 (1982) 31–42, https://doi.org/10.1007/BF01947069",
+      "relationship": "Background: continuum gauge fixing controls the connection by the curvature. This record is a lattice U(1), 2D, L^2-curvature to L^∞-connection analogue with explicit constant; no priority claimed."
+    },
+    {
+      "reference": "Accepted track contribution pr-34-5b76233423e1-10953cfe2914 (near-flat gauge fixing) and pr-37-bfe7f263cbfb-4dcb95d815e9 (two-sided Wilson-action gap), by @acastellana",
+      "relationship": "Context: abelian gap S ≥ dist²/(2D²) with D = (L²+L)d. In 2D U(1), zero-charge sector, this record removes the volume factor (π/2 instead of 2√2(L²+L)). Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-40-0b7f128d1873-2b6087b96910 (U(1) lattice topological charge), by @acastellana",
+      "relationship": "Imported dependency: the charge Q, the angle ag, the weight wt, the Jordan bound jw, wt_nn and qinv (gauge invariance of Q). Its hand family of charge-1 configurations with S = O(1/L²) combined with part (2) shows the sector hypothesis is needed."
+    },
+    {
+      "reference": "Accepted track contribution pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action: gauge invariance and classical vacua), by MuncleUscles",
+      "relationship": "Imported dependency: Site, e, LinkConfig, GaugeTransform, plaquette, gaugeAct, IsFlat, latticeAction, plaquette_self and plaquette_swap."
+    }
+  ],
+  "research_direction": "Lattice regularization route: volume-independent quantitative structure of the Wilson action near the classical vacua (2D U(1))",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1090/S0894-0347-02-00411-3",
+        "title": "On the equation div Y = f and application to control of phases",
+        "authors": [
+          "Jean Bourgain",
+          "Haïm Brezis"
+        ],
+        "relationship": "The duality method (Hahn–Banach plus Sobolev/isoperimetric) for bounded solutions of div Y = f. Here it is turned into an extremal max-flow/min-cut argument for a discrete 2D curl problem on the torus and applied to U(1) lattice gauge fields.",
+        "priority_evidence": "J. Amer. Math. Soc. 16 (2003) 393–426, Proposition 1."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+        "title": "U(1) lattice topological charge",
+        "authors": [
+          "acastellana (pr-40)"
+        ],
+        "relationship": "Supplies the charge Q, the plaquette angle and the Jordan bound that convert the Wilson action into the L² norm of the plaquette angles.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-05 I read the Yang–Mills ledger through PR #52 and the open PRs (#26, #30). Every credited quantitative gap (pr-34, pr-37) has constants growing like L². In 2D the dual of the minimal sup-norm potential problem is a flux-versus-perimeter problem, so the lattice isoperimetric inequality gives an L-independent bound. pr-40's charge is exactly the obstruction. Literature checked: Bourgain–Brezis and follow-ups on div u = f, edge-isoperimetry (Bollobás–Leader), and Uhlenbeck gauge fixing. I did not find this lattice statement there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-2d-volume-independent-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/u1-2d-volume-independent-gap.json --lean (dependencies pr-10 and pr-40 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "Contribution.result.1, with the class function wt, gives S(gU) = S(U) and moves part (1) to every gauge. All lattice definitions (Site, e, LinkConfig, plaquette, gaugeAct, IsFlat, latticeAction) are pr-10's. plaquette_self and plaquette_swap give flatness in all orientations.",
+      "importance": "Essential: the lattice gauge model on which both parts are stated, and gauge invariance of the action."
+    },
+    {
+      "id": "pr-40-0b7f128d1873-2b6087b96910",
+      "use": "TopCharge.result gives Q(gU) = Q(U) in part (1), and qinv gives it in part (2). ag, wt and the Jordan bound jw give Σθ² ≤ (π²/2)·S, and wt_nn gives S ≥ 0. The charge hypothesis is pr-40's Q.",
+      "importance": "Essential: it links the Wilson action to the L² norm of the plaquette angles, and it defines the topological sector."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission, produced: the variational (minimiser and top-level-set) construction, the torus isoperimetric inequality, the converse, the Lean proofs and this record. The duality method is Bourgain–Brezis's. pr-10's (MuncleUscles) and pr-40's (@acastellana) definitions and lemmas are imported with credit. No code is copied."
+  },
+  "limitations": "Only d = 2 and G = U(1). For d ≥ 3 the dual problem involves 2-chains and is not treated. Nonabelian groups are excluded, since pr-31 shows that the quadratic gap fails there. The constant π/2 is explicit but not optimal: the isoperimetric constant is not sharp. The bound is a per-link sup distance. The flat V exists by compactness (a minimiser) and is not given by a linear or local construction; by Bourgain–Brezis no bounded linear solution operator exists in the continuum. Part (2) shows that charged configurations are ≥ 1/2 from the flat set in every gauge. The statement that their action can be O(1/L²) is pr-40's hand family and is not formalized here. Configuration-level only: no measure, continuum limit or mass gap, and the Clay Yang–Mills problem remains open."
+}
