@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-55-d7f94486e202-23b6e54096b9",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+            "points": "40",
+            "reason": "The downstream proof substantively reuses the lattice and plaquette definitions throughout its cube and excitation-counting arguments. It uses plaquette_swap to establish the cube constraint, plaquette_self and plaquette_swap to relate non-flatness to excited faces, and latticeAction to derive the action bound by reindexing the sum. This is useful, replaceable classical infrastructure, warranting one band rather than discovery credit. The wrapper that passes Contribution.result through use1 adds no mathematical value; the earlier gauge-invariance, vacuum and Frobenius results do not substantively support the new counting argument."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The concrete foundational reuse supports modest infrastructure impact, but not a higher band. The evidence establishes neither a further substantive dependency nor grounds for duplicate credit, circular attribution or additional awards. The remaining 80 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-10-51d3068eb273-4b9f0e7dcbd1"
       ],
       "report": "reports/pr-55-d7f94486e202-23b6e54096b9.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/47506943000",
-      "updatedAt": "2026-12-05T10:16:27.608Z",
+      "updatedAt": "2026-12-05T10:16:34.193Z",
       "commentId": 7436090555,
       "needsResume": true
     },
