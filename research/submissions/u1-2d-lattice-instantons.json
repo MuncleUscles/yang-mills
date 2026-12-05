@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "2D U(1) lattice instantons: exact minimal Wilson action in every charge sector 80π|n| ≤ L², and L-independent stability around constant-curvature minimisers",
+  "claim": "U1Inst.result holds on the periodic lattice (ℤ/Lℤ)² for every L ≥ 1 with G = U(1) (Mathlib's Circle), using pr-10's plaquette and Wilson action S = latticeAction wt (wt z = 1 − Re z) and pr-40's topological charge Q(U) = Σ_x arg U_p(x)/(2π). Put t_n = 2πn/L² and S_n = L²(1 − cos t_n). (1) Lower bound and stability. If 80π|n| ≤ L² and Q(U) = n, then S(U) ≥ S_n, and there is a configuration V whose plaquettes all equal e^{i t_n} (constant curvature) with ‖U_{x,μ} − V_{x,μ}‖ ≤ (π/2)·√(2(S(U) − S_n)) on every link. The constant does not depend on L. (2) Attainment. For every such n the explicit instanton I (link angles t·x₀ on 0-links, with the twist −L·t·x₁ on the wrap-around 0-links at x₀ = L−1, and t·x₀ on 1-links) has all plaquettes e^{i t_n}, charge Q(I) = n and S(I) = S_n. So S_n is the exact minimum of the Wilson action in sector n, and every near-minimiser is uniformly close on every link to a constant-curvature configuration; in particular the minimisers are exactly the constant-curvature configurations. Proof: let θ_x = arg U_p(x), so |θ_x| ≤ π and Σθ = 2πn = L²·t. A pointwise convexity-gap inequality (gapK) gives, for |θ| ≤ π and |t| ≤ 1/40, 1 − cos(θ − t) ≤ 2[(1 − cos θ) − (1 − cos t) − sin t·(θ − t)]; its proof bounds the cubic remainder by φ − sin φ ≤ 16(1 − cos φ) on [0, π] using pr-40's Taylor and Jordan bounds. Summing, the linear term vanishes (Σ(θ − t) = 0), so 0 ≤ Σ(1 − cos(θ − t)) ≤ 2(S(U) − S_n). If S(U) − S_n ≥ 9/10 the stability bound is trivial (|U − V| ≤ 2). Otherwise every θ_x − t lies in (−π, π] (no wrap), so W = U·exp(−iB) with B the instanton angles has plaquette angles θ_x − t, charge 0 and S(W) = Σ(1 − cos(θ − t)) ≤ 2(S(U) − S_n). #53's zero-charge volume-independent gap gives a flat V' with ‖W − V'‖ ≤ (π/2)√S(W); V = V'·exp(iB) has constant curvature e^{i t_n} and ‖U − V‖ = ‖W − V'‖.",
+  "novelty": "The minimal-action formula S_n = L²(1 − cos(2πn/L²)) for 2D U(1) Wilson action at charge n is known in the lattice literature, where constant-field-strength configurations are used as instantons (Dürr–Rouenhoff 2024 state it and cite earlier work); I claim no priority for the formula or the instanton construction. New on this ledger and, as far as my search found, new as stated: (i) a complete proof that S_n is the minimum in every sector with 80π|n| ≤ L² (the usual argument assumes constant curvature is optimal, or proves it only in the Villain/quadratic approximation); (ii) a quantitative, volume-independent stability theorem in charged sectors: dist(U, constant-curvature set) ≤ (π/2)√(2(S − S_n)) per link, with no L-dependence, which identifies the minimisers and controls near-minimisers; (iii) the reduction of charged sectors to the zero-charge sector of #53 by a twisted background field and an explicit convexity gap for 1 − cos with constants; (iv) Lean proofs of all of this. #53 only treats Q = 0; this record extends it to all sectors with |n| = O(L²) and adds the exact minimum, so it is not a restatement. Literature checked: Dürr–Rouenhoff (arXiv 2411.11593) and the 2D U(1) topology references it cites, standard texts on lattice instantons and Lüscher's admissibility-based topology; none gives an L-independent stability bound in charged sectors.",
+  "prior_art": [
+    {
+      "reference": "S. Dürr and P. Rouenhoff, Topology in 2D non-Abelian lattice gauge theories, arXiv:2411.11593 (2024), https://arxiv.org/abs/2411.11593",
+      "relationship": "States the 2D U(1) lattice instanton action L²(1 − cos(2πn/L²)) for constant-curvature configurations (with earlier references). Here minimality is proved, together with L-independent stability; the formula itself is not claimed."
+    },
+    {
+      "reference": "M. Lüscher, Topology of lattice gauge fields, Commun. Math. Phys. 85 (1982) 39–48, https://doi.org/10.1007/BF02029132",
+      "relationship": "Background: topological sectors on the lattice for smooth (admissible) fields. Here the no-wrap condition comes from the action excess itself, not from an admissibility assumption."
+    },
+    {
+      "reference": "Accepted track contribution pr-53-9fc2de9608ed-f0ea32bd699b (2D U(1) volume-independent gap in the zero-charge sector), by MuncleUscles",
+      "relationship": "Imported dependency: its result (zero-charge gap, gauge g = 1) is applied to the shifted configuration W = U·e^{−iB}. This record extends it to every charge n with 80π|n| ≤ L²."
+    },
+    {
+      "reference": "Accepted track contribution pr-40-0b7f128d1873-2b6087b96910 (U(1) lattice topological charge), by @acastellana; and pr-10-51d3068eb273-4b9f0e7dcbd1 (Wilson lattice action), by MuncleUscles",
+      "relationship": "Used through pr-53's bundle: charge Q, angle ag, weight wt, the Taylor/Jordan bounds ps and jq; Site, e, LinkConfig, plaquette, IsFlat, latticeAction."
+    }
+  ],
+  "research_direction": "Lattice regularization route: volume-independent quantitative structure of the Wilson action near its minimisers in every topological sector (2D U(1))",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2411.11593",
+        "title": "Topology in 2D non-Abelian Lattice Gauge Theories",
+        "authors": [
+          "Stephan Dürr",
+          "Philip Rouenhoff"
+        ],
+        "relationship": "Source of the known instanton action formula used as the target; minimality and stability are proved here.",
+        "priority_evidence": "arXiv:2411.11593, submitted 2024-11-18."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/53",
+        "title": "2D U(1) volume-independent quadratic gap in the zero-charge sector",
+        "authors": [
+          "MuncleUscles (pr-53)"
+        ],
+        "relationship": "Extended here from charge 0 to all charges n with 80π|n| ≤ L², via a twisted background and a convexity gap.",
+        "priority_evidence": "Credited formal contribution on the Yang–Mills ledger (merged 2026-12-05)."
+      }
+    ],
+    "discovery_basis": "After #53 (zero charge) the natural question was what happens in charged sectors, where #53 shows configurations stay ≥ 1/2 from flat. Subtracting the constant-curvature background reduces the sector-n problem to sector 0 once the action excess rules out wrap-around; a convexity gap for 1 − cos makes the linear term vanish because Σ(θ − t) = 0. Checked Dürr–Rouenhoff and its 2D U(1) references for prior minimality/stability statements; found the formula but not these theorems."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-2d-lattice-instantons.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/u1-2d-lattice-instantons.json --lean (dependency pr-53 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-53-9fc2de9608ed-f0ea32bd699b",
+      "use": "U1Flow.result.1 (the zero-charge volume-independent gap, at gauge g = 1) is applied to W = U·e^{−iB}, giving the flat V' that is shifted back to the constant-curvature V. Its lemmas plaq_mul, plaq_mul2, plaq_exp, act2 and the definitions it imports from pr-10 and pr-40 are reused.",
+      "importance": "Essential: part (1)'s stability bound is the zero-charge gap transported to sector n."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission, produced the minimality and stability theorems, the convexity-gap inequality, the explicit twisted instanton, the Lean proofs and this record. The instanton action formula is from the literature (Dürr–Rouenhoff and references). pr-53's, pr-40's (@acastellana) and pr-10's results are imported with credit."
+  },
+  "limitations": "Only d = 2 and G = U(1). The sector condition 80π|n| ≤ L² (|t_n| ≤ 1/40) is a convenience for the explicit convexity gap and is not sharp; large charges |n| ~ L²/2 are not covered. The stability constant (π/2)√2 is explicit but not optimal. The stability distance is per link to some constant-curvature configuration (not a specific gauge orbit). Configuration-level only: no measure, continuum limit or mass gap; the Clay Yang–Mills problem remains open."
+}
