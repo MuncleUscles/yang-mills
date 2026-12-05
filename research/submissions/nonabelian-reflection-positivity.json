@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Nonabelian Osterwalder–Seiler: the Wilson bond kernel is positive definite for any unitary group, and the finite-group transfer matrix is reflection positive",
+  "research_direction": "Reflection positivity and the transfer matrix for nonabelian lattice Yang–Mills (Osterwalder–Seiler)",
+  "claim": "YMReflection.result holds for any finite set Λ of spatial links with endpoint maps src, tgt : Λ → S into a finite set S of sites (any finite spatial graph, e.g. a torus), any N and any coupling β ≥ 0. A slice configuration is U : Λ → G, and the Wilson weight of g is exp(β Re tr ρ(g)) for a unitary representation ρ : G → M_N(ℂ), meaning ρ(ab) = ρ(a)ρ(b) and ρ(a⁻¹) = ρ(a)*. (A) For every group H, finite or not (e.g. SU(N) or U(N) with σ the identity), and every unitary representation σ, the bond kernel bond(U,V) = exp(β Σ_l Re tr σ(V_l U_l⁻¹)) is positive definite: Σ_{i,j} c_i c_j bond(U_i, U_j) ≥ 0 for every finite family of configurations U_i and real weights c_i. (B) For every finite group G with a unitary representation ρ, the temporal transfer kernel K(U,V) = Σ_{W : S → G} Π_l exp(β Re tr ρ(W_{src l} V_l W_{tgt l}⁻¹ U_l⁻¹)) (the sum over temporal links of the temporal-plaquette Wilson weights) (1) is symmetric, K(U,V) = K(V,U); (2) is gauge invariant, K(g·U, g·V) = K(U,V) for every gauge transformation g : S → G with (g·U)_l = g_{src l} U_l g_{tgt l}⁻¹; (3) for every spatial weight w (e.g. exp(−S_spatial/2)), the transfer matrix T(U,V) = w(U) K(U,V) w(V) has every power T^n positive semidefinite: Σ_{U,V} F(U) F(V) T^n(U,V) ≥ 0 for every real F and every n, where T^n is written as the iterated sum Tn. This is reflection positivity across n time steps, so T is a nonnegative self-adjoint operator.",
+  "novelty": "The only Lean-checked transfer-matrix positivity on this ledger is pr-44, for finite abelian groups; it relies on the character (Fourier) expansion, which does not extend to nonabelian groups. pr-17's statements on nonabelian transfer matrices are a nonformal note. This record gives the first Lean-checked nonabelian Osterwalder–Seiler positivity. The argument is new to the ledger and works directly for nonabelian groups: Re tr ρ(V U⁻¹) is a Gram kernel in the real and imaginary parts of the matrix entries; exp of a Gram kernel is positive definite by a Schur-product expansion of the exponential series; and the temporal sum over W is handled by averaging over the gauge group, with no representation theory of G. Part (A) holds for every group with a unitary representation, so the kernel-level positivity covers SU(N) itself, not only finite subgroups.",
+  "limitations": "Osterwalder–Seiler (1978) is classical; the contribution is a kernel-checked proof by a direct, representation-free route. Part (B) needs a finite gauge group, because the sums over configurations and temporal links stand in for Haar integrals; for compact Lie groups only the kernel-level statement (A) is proved, and the Haar-integrated transfer operator is not constructed. The Wilson weight is exp(β Re tr ρ), which differs from exp(−β Σ(1 − Re tr ρ/N)) by a positive constant factor per plaquette. Spatial plaquettes enter only through an arbitrary weight w. Finite volume only. No spectral gap, no Perron–Frobenius uniqueness of the vacuum, no infinite-volume or continuum limit, and nothing about the Clay mass gap.",
+  "prior_art": [
+    {
+      "reference": "K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Annals of Physics 110 (1978) 440–471, https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Source of reflection positivity and the positive transfer matrix for lattice gauge theories; this record formalizes it for finite gauge groups and, at the kernel level, for all unitary groups."
+    },
+    {
+      "reference": "I. Schur, Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen, J. reine angew. Math. 140 (1911) 1–28",
+      "relationship": "The Schur product theorem; its Gram-kernel form underlies the exponential positivity step (proved here from scratch)."
+    },
+    {
+      "reference": "Accepted track contribution pr-44 (https://github.com/MuncleUscles/yang-mills/pull/44)",
+      "relationship": "Abelian transfer-matrix positivity and spectrum via character expansion; this record covers nonabelian groups by a different method. Not used in the proof."
+    },
+    {
+      "reference": "Research note pr-17 (https://github.com/MuncleUscles/yang-mills/pull/17)",
+      "relationship": "Nonformal discussion of Haar–Gibbs transfer matrices for compact groups; not used."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "priority_evidence": "Annals of Physics 110 (1978) 440–471.",
+        "relationship": "Original reflection-positivity theorem formalized here for nonabelian gauge groups."
+      }
+    ],
+    "discovery_basis": "On 2026-12-05 I read the Yang–Mills ledger through PR #51 and the open PRs (#26, #30). Transfer-matrix positivity is Lean-checked only for finite abelian groups (pr-44, via characters), and its limitations exclude nonabelian groups. A Gram-feature and exponential-series argument avoids representation theory, so I proved the nonabelian statement this way."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nonabelian-reflection-positivity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nonabelian-reflection-positivity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The Gram-feature identity for Re tr ρ(V U⁻¹), the exponential Schur-positivity lemma, the gauge-averaging representation of the temporal kernel, the transfer-matrix power and eigenvalue bounds, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The theorem is Osterwalder–Seiler's; no code is copied."
+  }
+}
