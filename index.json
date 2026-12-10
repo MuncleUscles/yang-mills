@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-63-db3487ba0c50-bd978835fe3e",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-51-9099fc4edf99-caea3addd7ed",
+            "points": "20",
+            "reason": "The downstream proof directly applies the earlier flux-conservation clause in unit_cut to propagate unit flux from cut zero to every cut in both directions. This supports the 2L Lee-cost lower bound and, at equality, the one-unit crossing on each cut needed to classify minimum fields. This is meaningful reuse on the exact character-field definitions, not merely an import or citation. However, conservation is classical lattice Gauss-law infrastructure, replaceable by a slice-summation argument; it does not supply the new crossing-profile bijection or exact count. One infrastructure band is justified, without discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The demonstrated conservation use merits modest infrastructure impact, not a higher band. No separate credit is justified for unused clauses, inherited dependencies, or multiple consequences of the same conservation step; there is no demonstrated circular attribution or artificial split warranting rejection of this use. The remaining 40 reserve points return to the downstream contributor, the existing 240-point upfront payout remains unchanged, and no recursive awards or additional points are issued."
+      },
       "dependencies": [
         "pr-51-9099fc4edf99-caea3addd7ed"
       ],
       "report": "reports/pr-63-db3487ba0c50-bd978835fe3e.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48563985603",
-      "updatedAt": "2026-12-10T14:34:20.398Z",
+      "updatedAt": "2026-12-10T14:34:26.436Z",
       "commentId": 7588639706,
       "needsResume": true
     },
