@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact joint plaquette-window law from periodic cyclic lattice gauge links",
+  "claim": "On a rectangular periodic 2D lattice with finite cyclic link labels, the normalized weighted sum of link configurations realizing any fixed assignment on an arbitrary subset of faces equals its product weight times the complement convolution evaluated at the negative observed sum, divided by the whole-torus convolution at zero.",
+  "novelty": "A Lean proof connects the oriented torus curl to the joint law on arbitrary face subsets. It constructs a section via row prefixes, proves equal-size fibers by link translation, and factors the weighted sum over observed and complementary faces. The reusable formalization, not mathematical priority for the conditioned law, is the contribution.",
+  "limitations": "Finite periodic two-dimensional lattices with cyclic labels. The identity uses totalized division in a characteristic-zero field; a probability interpretation requires nonnegative real weights and a strictly positive link partition sum. No total-variation bound, continuum limit, or mass-gap result is claimed.",
+  "research_direction": "Finite-volume lattice regularization: local observables and constrained plaquette distributions",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Exact finite-volume formula for a single Wilson loop; cited as nearby track work, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Normalized single-loop thermodynamic limit; this bundle treats the complete joint law in a finite window."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/46",
+      "relationship": "Fourier coefficient dominance and the one-link transfer kernel; not a joint window law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/53",
+      "relationship": "A volume-independent near-flatness bound in the zero-charge U(1) sector, not equal finite cyclic curl fibers or a joint window law."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2302.12160",
+      "relationship": "Remark 2.24 describes Abelian plaquette conditioning on zero total. No priority is claimed on this mechanism."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9605128",
+      "relationship": "Section 4.1, Eq. (4.2), gives the finite-lattice U(1) torus partition integral as product plaquette weights with a global product-one constraint; the certified theorem treats finite cyclic labels and arbitrary joint windows."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2302.12160",
+        "title": "Invariant measure and universality of the 2D Yang-Mills Langevin dynamic",
+        "authors": [
+          "Ilya Chevyrev",
+          "Hao Shen"
+        ],
+        "relationship": "The Abelian torus conditioning mechanism discussed in Remark 2.24 is prior art, not a discovery claimed by this bundle.",
+        "priority_evidence": "Public arXiv preprint 2302.12160, Remark 2.24 on Abelian plaquette variables and the zero-sum constraint."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9605128",
+        "title": "Closed formula for Wilson loops for SU(N) Quantum Yang-Mills Theory in two dimensions",
+        "authors": [
+          "Abhay Ashtekar",
+          "Jurek Lewandowski",
+          "Donald Marolf",
+          "José Mourão",
+          "Thomas Thiemann"
+        ],
+        "relationship": "Section 4.1, Eq. (4.2), gives the finite-lattice U(1) torus partition integral as product plaquette weights with a global product-one constraint; the certified theorem treats finite cyclic labels and arbitrary joint windows.",
+        "priority_evidence": "1996 arXiv preprint hep-th/9605128v1, Section 4.1, Eq. (4.2)."
+      }
+    ],
+    "discovery_basis": "We audited the accepted track proofs and classical Abelian conditioning literature, then built a direct zero-total curl section and equal-fiber proof on a concrete periodic rectangle. We formalized the joint-window law by finite sums without importing earlier credited declarations."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-torus-window-law.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/ym-torus-window-law.json --lean. The selected theorem is YMWindow.link_window_law."
+  },
+  "attribution": {
+    "wallet": "0x02f41adcbe38ec1268b44bbc2f84ade008cf0db7",
+    "contributions": "Original Lean development and test cases prepared with OpenAI assistance. The known conditioning mechanism and relevant credited track results are attributed above."
+  }
+}
