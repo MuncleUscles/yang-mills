@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact total variation for binary plaquette windows on periodic tori",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-66-4f22c9319706-bbc22e0783af.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48594923157",
-      "updatedAt": "2026-12-10T16:52:32.820Z",
+      "updatedAt": "2026-12-10T16:52:40.501Z",
       "commentId": 7593111683,
       "needsResume": true
     },
