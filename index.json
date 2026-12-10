@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact Wilson action minimum in every nonnegative U(1) charge sector on the square torus",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-40-0b7f128d1873-2b6087b96910"
       ],
       "report": "reports/pr-65-cd9dee8cbacc-0c6a75ea8e2f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48590445204",
-      "updatedAt": "2026-12-10T16:34:07.749Z",
+      "updatedAt": "2026-12-10T16:34:13.853Z",
       "commentId": 7592476178,
       "needsResume": true
     },
