@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-58-60df209e8dd2-fc8625bd0397",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-56-fe034b844ae3-9a06dc60c623",
+            "points": "20",
+            "reason": "The downstream proof rewrites the actual normalized link-derived window marginal using the earlier exact window law, then uses its convolution recurrence and cardinality reduction to identify both numerator and denominator with a cyclic random walk. This is meaningful reuse that avoids rebuilding the link-to-plaquette reduction, not merely a citation or import. However, the conditioning mechanism and finite convolution infrastructure are known and replaceable, supporting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence supports useful formal infrastructure reuse, with no demonstrated artificial splitting, circular attribution, or duplicate allocation. The downstream contraction and total-variation estimates remain separate work; stronger impact is not established. Return the remaining 40 reserve points to the downstream contributor, leaving the upfront payout unchanged and issuing no additional points or recursive awards."
+      },
       "dependencies": [
         "pr-56-fe034b844ae3-9a06dc60c623"
       ],
       "report": "reports/pr-58-60df209e8dd2-fc8625bd0397.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48522873177",
-      "updatedAt": "2026-12-10T10:31:53.942Z",
+      "updatedAt": "2026-12-10T10:32:01.233Z",
       "commentId": 7582600341,
       "needsResume": true
     },
