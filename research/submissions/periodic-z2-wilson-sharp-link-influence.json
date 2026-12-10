@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact anisotropic single-link influence for periodic binary Wilson gauge fields",
+  "claim": "Update a link at the origin of a periodic Z/2 Wilson lattice with L >= 3. Flipping a neighbor in plaquette q of weight Jq >= 0 gives maximal conditional total variation sinh(2 Jq)/(cosh(2 delta)+cosh(2 Jq)), where delta is the least absolute signed sum of the other incident weights.",
+  "novelty": "Disjoint off-link triples realize all contexts and give the exact anisotropic influence. For beta >= 0 the uniform corollary gives row sum 3(d-1)tanh(2 beta).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Section 4 bounds the row by 6(d-1)tanh(n kappa). We compute the exact binary row and anisotropic coefficients."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2611.19051",
+      "relationship": "Lemma 2.18 counts 6(d-1) neighbors. Lemma 3.2 gives the uniform fixed-context response and the tanh(beta) upper bound."
+    },
+    {
+      "reference": "https://www.stat.berkeley.edu/~aldous/260-FMIE/Levin-Peres-Wilmer.pdf#page=218",
+      "relationship": "Theorem 15.1(ii) gives the analogous even-degree Ising parity sharpening."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/lgt",
+      "relationship": "Prior Lean formalization of strong-coupling Dobrushin clustering for U(n) Wilson models."
+    }
+  ],
+  "research_direction": "Sharp strong-coupling conditional influence coefficients for finite periodic Wilson lattice gauge measures",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+        "title": "Classical vacua moduli, Wilson Hessian nullity, and transfer-matrix spectral bounds",
+        "authors": [
+          "Amarudinn"
+        ],
+        "relationship": "Prior Dobrushin row bound in Section 4.",
+        "priority_evidence": "Merged Yang–Mills PR #17, November 28, 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2611.19051",
+        "title": "Slow and rapid mixing in Z2 hyperlattice gauge theory",
+        "authors": [
+          "Adrien Malacan"
+        ],
+        "relationship": "Neighbor count, binary conditional, fixed-context response identity, and upper bound.",
+        "priority_evidence": "arXiv:2611.19051 v1, November 14, 2026, Lemmas 2.18 and 3.2."
+      },
+      {
+        "reference": "https://www.stat.berkeley.edu/~aldous/260-FMIE/Levin-Peres-Wilmer.pdf#page=218",
+        "title": "Markov Chains and Mixing Times",
+        "authors": [
+          "David A. Levin",
+          "Yuval Peres",
+          "Elizabeth L. Wilmer"
+        ],
+        "relationship": "Even-degree Ising heat-bath parity sharpening.",
+        "priority_evidence": "First edition, Theorem 15.1(ii)."
+      }
+    ],
+    "discovery_basis": "Cancel nonincident plaquettes, compare logistic responses by cosh, and realize all contexts with disjoint triples."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/periodic-z2-wilson-sharp-link-influence.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with selected theorem WilsonZ2.result. Separately check WilsonZ2.uniform_row_sum under native Lean with trust level zero. Its exact row includes the coefficient at each link."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex formalized the Gibbs conditional, periodic geometry, and attained influence formula."
+  },
+  "limitations": "Finite periodic binary Wilson lattices with L >= 3. The homogeneous row is a separately native-checked auxiliary."
+}
