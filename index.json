@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Reduce the exact charged U(1) Wilson action minimum to two plateau candidates",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-65-cd9dee8cbacc-0c6a75ea8e2f"
       ],
       "report": "reports/pr-68-03c8fa7a7618-4c68723456b0.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48628575119",
-      "updatedAt": "2026-12-10T19:55:39.899Z",
+      "updatedAt": "2026-12-10T19:55:45.431Z",
       "commentId": 7597851713,
       "needsResume": true
     },
