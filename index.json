@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Quantitative local Wilson action stability at mixed U(1) ground profiles",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-67-4d7322b521cd-973dd2d74980.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48623914771",
-      "updatedAt": "2026-12-10T19:21:41.857Z",
+      "updatedAt": "2026-12-10T19:21:46.876Z",
       "commentId": 7597230663,
       "needsResume": true
     },
