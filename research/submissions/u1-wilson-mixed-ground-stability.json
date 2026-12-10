@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Quantitative local Wilson action stability at mixed U(1) ground profiles",
+  "claim": "On an L-by-L periodic U(1) Wilson lattice with L≥2 and nonnegative geometric charge n with 2n+1<L², let a field U have minimum action as certified by the finite plateau values. Suppose its principal angles are π on a nonempty set S and t<π elsewhere. Then 0<t<π/2. For every link field V of the same charge with π−θᵢ(V)≤sin t on S and |θᵢ(V)−t|≤cos t elsewhere, the action excess is at least (sin t)/2 times total inward displacement on S plus (cos t)/5 times the sum of squared deviations from t off S. The actions are equal exactly when their principal curvature profiles are equal.",
+  "novelty": "Proves strict interiority of the residual angle and an explicit fixed-charge action estimate with positive linear and quadratic terms at every certified mixed ordinary ground plateau. The bound compares actual link fields and identifies exactly when a field in the neighborhood has the same action.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+      "relationship": "Direct formal source for the attained nonnegative-charge action minimum and its finite candidate values. The new result quantifies action excess close to a mixed minimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+      "relationship": "Prior exact homogeneous minimum and small-charge stability without saturated sites. The new result gives a linear inward penalty at saturated sites and a simultaneous quadratic penalty on the other sites."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Transitive formal source for the geometric integer topological charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Transitive formal source for the periodic square link and plaquette geometry and Wilson action."
+    },
+    {
+      "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+      "relationship": "Lemma 3.1 analyzes nonnegative scalar plateau attainment and the complementary pair equality. It states an attaining residual at most π/2. The new theorem proves strict interiority for every mixed ordinary ground plateau and bounds the action of nearby actual link fields."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Trigonometric.lean",
+      "relationship": "The formal scalar bound uses Mathlib's real sine and cosine power-series error estimates for deviations of absolute value at most one."
+    }
+  ],
+  "research_direction": "Finite-volume action stability around charged periodic U(1) Wilson minima",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+        "title": "Exact global Wilson minimum on the periodic U(1) lattice at nonnegative charge",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Direct formal source for the attained nonnegative-charge action minimum and its finite candidate values. The new result quantifies action excess close to a mixed minimum.",
+        "priority_evidence": "Credited pr-65-cd9dee8cbacc-0c6a75ea8e2f."
+      },
+      {
+        "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+        "title": "Sharp All-Rank SU(N) Wilson-vs.-Geodesic Extremality, the Polyhedral Monopole Phase Transition at n_c = 6, and Unconditional Exponential Topological Freezing in d >= 4 Lattice Gauge Theory",
+        "authors": [
+          "Lluís Eriksson"
+        ],
+        "relationship": "Lemma 3.1 analyzes nonnegative scalar plateau attainment and the complementary pair equality. It states an attaining residual at most π/2. The new theorem proves strict interiority for every mixed ordinary ground plateau and bounds the action of nearby actual link fields.",
+        "priority_evidence": "AIRR v1, 2026-12-09 17:07:38 UTC, Lemma 3.1."
+      }
+    ],
+    "discovery_basis": "Use charge-preserving two-site redistributions to rule out the endpoint angles. Subtract the common tangent contribution, use elementary trigonometric bounds pointwise, and cancel the linear terms with the exact charge identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-mixed-ground-stability.json",
+    "reproduce": "Run the pinned Yang–Mills verifier on WilsonPlateauStability.certified_mixed_ground_neighborhood with credited #65."
+  },
+  "dependencies": [
+    {
+      "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+      "use": "Applies the selected GlobalWilson.result and compares its IsLeast action with the candidate-certified reference field.",
+      "importance": "Transfers the reference action's least-candidate certificate to a minimum over all actual fields of the same charge."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed and formalized strict interiority and the quantitative neighborhood comparison."
+  },
+  "limitations": "Finite square U(1) lattice in the geometric branch (−π,π], nonnegative ordinary charge, and a reference mixed plateau certified by its finite candidate action. The theorem gives a local curvature-level estimate. It does not classify gauge or holonomy classes or establish a quantum mass gap."
+}
