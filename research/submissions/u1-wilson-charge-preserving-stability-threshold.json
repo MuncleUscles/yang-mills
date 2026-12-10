@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact charge-preserving Wilson action variations at constant U(1) curvature",
+  "claim": "In the finite periodic two-dimensional U(1) Wilson model of side L >= 2, assume every plaquette has the same principal angle theta. A single link phase epsilon >= 0 that keeps theta±epsilon on the principal branch preserves the integer charge and changes the action by exactly 2 cos(theta)(1-cos(epsilon)). At theta=pi/2, opposite phases on two perpendicular links at one site preserve charge for |epsilon| <= pi/4 and give action change exactly 2 sin(epsilon)(1-cos(epsilon)).",
+  "novelty": "The theorem computes the exact charge-preserving response of prescribed link phases on actual periodic fields. At theta=pi/2 the single-link variation is flat, while opposite phases on two perpendicular links at one site give a local saddle with exact change 2 sin(epsilon)(1-cos(epsilon)) and both signs at arbitrarily small phase. Credited #65, #67 and #69 and Eriksson's Lemma 3.1 supply the preceding scalar redistribution and global-profile comparisons.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Provides the oriented plaquette and Wilson lattice action used in both variations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Directly applies its integer topological charge theorem for the input field and uses its principal-angle and Wilson-weight definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+      "relationship": "Proves exact constant-curvature minima and stability in the small-charge range |theta| <= 1/40."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+      "relationship": "Uses the fixed-sum cosine pair identity at scalar level, realizes feasible curvature profiles on actual links, and gives a 2-by-2 field with lower action than the uniform pi/2 field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/67",
+      "relationship": "Uses constrained scalar two-site variations to exclude residual endpoints in mixed minimizing profiles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/69",
+      "relationship": "Uses fixed-sum scalar redistributions to classify global curvature minimizers at fixed charge."
+    },
+    {
+      "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+      "relationship": "Lemma 3.1 gives strict scalar improvement by separating two angles in (pi/2, pi)."
+    },
+    {
+      "reference": "https://arxiv.org/html/2411.11593v1#S2",
+      "relationship": "Section 2 describes homogeneous U(1) configurations and their constant plaquettes."
+    }
+  ],
+  "research_direction": "Finite-volume stability of charged constant-curvature Wilson configurations",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+        "title": "Exact global Wilson minimum on the periodic U(1) lattice at nonnegative charge",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Prior scalar cosine-pair identity, globally feasible link realization, and explicit lower action than the uniform pi/2 field at side two.",
+        "priority_evidence": "Credited and merged Yang–Mills PR #65."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/67",
+        "title": "Quantitative local stability of mixed U(1) Wilson ground states",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Prior constrained two-site variations in the scalar analysis of mixed minimizing profiles.",
+        "priority_evidence": "Credited and merged Yang–Mills PR #67."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/69",
+        "title": "Classify every U(1) Wilson curvature minimizer at fixed charge",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Prior fixed-sum scalar redistributions in the classification of global curvature minimizers.",
+        "priority_evidence": "Credited and merged Yang–Mills PR #69."
+      },
+      {
+        "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+        "title": "Polyhedral Wilson angle minimization (Lemma 3.1)",
+        "authors": [
+          "Lluís Eriksson"
+        ],
+        "relationship": "Prior strict scalar improvement for two angles in (pi/2, pi) under fixed-sum separation.",
+        "priority_evidence": "AIRR v1, 2026-12-09 17:07:38 UTC, Lemma 3.1."
+      }
+    ],
+    "discovery_basis": "Track the two or three plaquettes changed by chosen link phases. Use cosine addition for the exact response and the zero angle sum within the principal branch for charge preservation. Credited #40 is the sole direct proof source for integer charge and inherits the periodic Wilson model from #10."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-charge-preserving-stability-threshold.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with selected theorem ChargedStability.result and credited #40."
+  },
+  "dependencies": [
+    {
+      "id": "pr-40-0b7f128d1873-2b6087b96910",
+      "use": "Applies selected TopCharge.result to fix a single integer sector and uses its angle and weight definitions.",
+      "importance": "Identifies the sector and physical observables consistently before and after the link perturbations."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex formalized the exact finite-volume link variations and their charge conservation."
+  },
+  "limitations": "Finite periodic square tori, U(1), and initially constant principal plaquette angle. The exact two-link saddle is at theta=pi/2. The result gives explicit local variations within a charge sector."
+}
