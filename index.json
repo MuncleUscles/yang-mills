@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-57-8b29a73ae8ce-8c635970ca2f",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-51-9099fc4edf99-caea3addd7ed",
+            "points": "40",
+            "reason": "Concrete reuse goes beyond citation: the downstream proof applies the earlier flux-conservation conjunct to obtain an occupied link on every prescribed-direction slice and to force cancellation partners on zero-flux transverse slices. These steps support exclusion of transverse links below weight L+2 and hence straight-loop rigidity. Its straight-loop flux lemma also establishes the prescribed flux of the minimum-weight and plaquette-detour witnesses. This is useful but replaceable formal infrastructure for classical lattice Gauss-law mathematics, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The downstream rigidity and support-gap arguments add distinct mathematics beyond the earlier conservation framework; the evidence does not establish artificial splitting or circular attribution. Count the earlier artifact's related uses together, without separate credit for inherited constructions, bundled results, or the coefficient bound not used here. Known mathematics and replaceability limit the award to band1. The remaining 80 points return to the downstream contributor; the existing 480-point upfront payout is unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-51-9099fc4edf99-caea3addd7ed"
       ],
       "report": "reports/pr-57-8b29a73ae8ce-8c635970ca2f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48519070817",
-      "updatedAt": "2026-12-10T10:10:50.044Z",
+      "updatedAt": "2026-12-10T10:10:57.292Z",
       "commentId": 7582039591,
       "needsResume": true
     },
