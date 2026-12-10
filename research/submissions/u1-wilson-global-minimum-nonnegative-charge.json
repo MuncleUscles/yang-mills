@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact Wilson action minimum in every nonnegative U(1) charge sector on the square torus",
+  "claim": "On an L-by-L periodic U(1) Wilson lattice with L >= 2 and N=L², for every integer charge n >= 0 with 2n <= N, the minimum action is the least of 2m+(N-m)(1-cos((2πn-mπ)/(N-m))) over integers 0 <= m <= 2n. The residual term is zero at m=N. The theorem constructs a link configuration of charge n attaining the minimum in every gauge.",
+  "novelty": "A two-value reduction computes the exact attained action minimum in the full nonnegative charge range of the principal branch, including high charges with nonconstant minimizing curvature. The bundle proves the 2-by-2 charge-one minimum 7/2 and the uniform-curvature action 4 as supporting declarations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Transitive formal source for periodic U(1) links and the Wilson action."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Directly applies the selected gauge invariance of the actual integer topological charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+      "relationship": "Proves a uniform-curvature global minimum and stability for |2πn/L²| <= 1/40. Its U1Inst.B links are the constant-profile specialization of the periodic prefix realization, and m=0 gives the uniform value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/56",
+      "relationship": "Uses prefix sums to realize periodic finite cyclic plaquette fields. The construction is adapted here to real angles and exponentiated U(1) links."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2411.11593",
+      "relationship": "Section 2, Eq. (6), presents the homogeneous U(1) instanton as a sector minimum and credits Smit–Vink for its construction. In the full (−π,π] geometric branch, the checked 2-by-2 charge-one example admits a π plaquette and has lower action than the homogeneous field."
+    },
+    {
+      "reference": "https://math.stackexchange.com/a/589958",
+      "relationship": "George Lowther (2013), Lemma 2, studies the same scalar cosine objective on [0,π] at total 2π and N≥7. It derives the uniform and one-π candidate shapes and proves that the uniform candidate wins. The present fixed-sum reduction covers arbitrary totals and gives attaining periodic U(1) links at every admissible nonnegative integer charge."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2612.07169",
+      "relationship": "Wu–Yang (2026), Section 6.3, proof of Eq. (6.6), uses the same cosine pair identity and a minimum-squares tie break for total at most π. The present proof uses a maximum-squares tie break to account for boundary angles at larger totals."
+    }
+  ],
+  "research_direction": "Exact finite-volume Wilson action optimization by topological charge",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+        "title": "U(1) lattice topological charge and Wilson action lower bound",
+        "authors": [
+          "Albert Castellana"
+        ],
+        "relationship": "Direct formal source for the gauge-invariant charge and Wilson observables.",
+        "priority_evidence": "Credited and merged Yang–Mills PR #40."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+        "title": "2D U(1) lattice instantons: exact minimal action and L-independent stability in charged sectors",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Exact prior minimization result under a small-charge bound.",
+        "priority_evidence": "Credited and merged Yang–Mills PR #54."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/56",
+        "title": "Formalize the joint plaquette distribution on a finite cyclic torus",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "Prior prefix construction adapted from integer residues to real angles and Circle links.",
+        "priority_evidence": "Credited and merged Yang–Mills PR #56."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2411.11593",
+        "title": "Topology in 2D non-Abelian Lattice Gauge Theories",
+        "authors": [
+          "Stephan Dürr",
+          "Philip Rouenhoff"
+        ],
+        "relationship": "Classical constant-curvature instanton construction in two-dimensional lattice U(1).",
+        "priority_evidence": "arXiv:2411.11593 v1, November 18, 2024, Section 2."
+      }
+    ],
+    "discovery_basis": "Choose a compact action minimizer of maximal squared-angle sum. Fixed-sum two-angle cosine comparisons force a single common nonendpoint value."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-global-minimum-nonnegative-charge.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with selected theorem GlobalWilson.result and credited #40."
+  },
+  "dependencies": [
+    {
+      "id": "pr-40-0b7f128d1873-2b6087b96910",
+      "use": "Applies selected TopCharge.result to the minimizing field and all gauge transformations.",
+      "importance": "Checks that every gauge image of the attaining field lies in the same actual topological charge sector."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex formalized the two-value minimizer reduction and its periodic U(1) realization."
+  },
+  "limitations": "Finite periodic square tori, U(1), and nonnegative principal-branch charges. The formula determines the minimum value and produces a minimizer. The selected theorem does not classify all minimizing link configurations."
+}
