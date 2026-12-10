@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "id": "pr-68-03c8fa7a7618-4c68723456b0",
+      "contract": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/yang-mills",
+      "pr": 68,
+      "head": "03c8fa7a76186ce6dd9d667fa51560e84849567c",
+      "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+      "policy": "56e3d0e86958d1f5f36976c8eecf234a3f8117557e7c5d6f6f0395d59be6234d",
+      "protocolCommit": "c3fd61feef3c56746df58be6065a53a81ceec0a4",
+      "title": "Submission PR #68",
+      "status": "verifying",
+      "points": "0",
+      "impact": null,
+      "dependencies": [],
+      "report": "reports/pr-68-03c8fa7a7618-4c68723456b0.json",
+      "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48628575119",
+      "updatedAt": "2026-12-10T19:36:47.479Z",
+      "commentId": 7597851713,
+      "needsResume": true
+    },
+    {
       "id": "pr-67-4d7322b521cd-973dd2d74980",
       "contract": "0x983d27779dF7D495d4c881Ab0925B42A7bBf76d7",
       "chainId": 61999,
