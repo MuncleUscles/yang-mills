@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact total variation for binary plaquette windows on periodic tori",
+  "claim": "In the finite periodic binary gauge model with normalized face-specific weights, let U and V be the products of the signed label biases inside and outside an arbitrary plaquette window. If 1+UV>0, the link-derived joint window law has total variation |V|(1-U²)/(2(1+UV)) from the unconditioned product. For homogeneous bias u≠0 and window/complement sizes k,m, the distance divided by |u|^m differs from (1-u^(2k))/2 by -(1-u^(2k))u^(k+m)/(2(1+u^(k+m))).",
+  "novelty": "The binary parity characters evaluate the entire absolute-error sum exactly even with heterogeneous plaquette weights. The homogeneous signed finite-size error identifies the sharp fixed-window coefficient and replaces the previous generic contraction estimate in this binary setting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/56",
+      "relationship": "Directly reuse its weighted link pushforward for heterogeneous weights and its selected normalized joint law for the homogeneous finite-size correction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/58",
+      "relationship": "The earlier cyclic joint-window estimate uses uniform minorization. The binary formula here gives equality and permits varying weights."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2302.12160",
+      "relationship": "Classical conditioning mechanism for the Abelian torus plaquette distribution in Remark 2.24."
+    }
+  ],
+  "research_direction": "Sharp finite-volume joint marginal convergence for binary lattice gauge fields",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/56",
+        "title": "Formalize the joint plaquette distribution on a finite cyclic torus",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "Direct formal dependency for curl fibers, weighted pushforward and normalized joint law.",
+        "priority_evidence": "Credited and merged on December 10, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/58",
+        "title": "Finite-volume total variation bound for cyclic plaquette windows",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Prior quantitative joint-window total-variation estimate.",
+        "priority_evidence": "Credited and merged on December 10, 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2302.12160",
+        "title": "Invariant measure and universality of the 2D Yang-Mills Langevin dynamic",
+        "authors": [
+          "Ilya Chevyrev",
+          "Hao Shen"
+        ],
+        "relationship": "Abelian torus plaquette conditioning.",
+        "priority_evidence": "arXiv:2302.12160, Remark 2.24."
+      }
+    ],
+    "discovery_basis": "Use the two parity classes to evaluate the expected absolute likelihood-ratio correction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-torus-window-exact-total-variation.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with selected theorem BinaryWindow.sharp_link_windows and the credited #56 dependency."
+  },
+  "dependencies": [
+    {
+      "id": "pr-56-fe034b844ae3-9a06dc60c623",
+      "use": "Applies selected YMWindow.link_window_law and the supporting weighted curl pushforward.",
+      "importance": "Identifies the actual gauge-link marginals with even-parity weighted plaquette laws."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex formalized the exact binary window discrepancy and its finite-size correction."
+  },
+  "limitations": "Finite periodic rectangular two-dimensional models with binary labels, normalized nonnegative weights, and a positive parity normalizer. The normalized-rate correction assumes nonzero homogeneous bias."
+}
