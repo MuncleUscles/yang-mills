@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-40-0b7f128d1873-2b6087b96910",
+            "points": "33",
+            "reason": "The downstream proof applies the earlier charge-invariance clause to its constructed minimizer, establishing that every gauge transform remains in charge sector n. It also uses the artifact's action invariance and cosine/real-part identity to connect angle optimization to the Wilson action. This is meaningful mathematical infrastructure, not citation-only use. However, these standard identities are readily replaceable; the earlier charge-quantization and action-lower-bound arguments do not drive the new two-value minimization. One infrastructure band is justified, without discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the downstream result's existing 100-point reserve. The substantive reuse is standard infrastructure rather than the source of the exact minimization argument, so higher bands are unwarranted. No artificial splitting, circular attribution, or duplicate allocation is evidenced. The remaining 67 points return to the downstream contributor; the existing 400-point upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-40-0b7f128d1873-2b6087b96910"
       ],
       "report": "reports/pr-65-cd9dee8cbacc-0c6a75ea8e2f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48590445204",
-      "updatedAt": "2026-12-10T16:36:25.527Z",
+      "updatedAt": "2026-12-10T16:36:31.974Z",
       "commentId": 7592476178,
       "needsResume": true
     },
