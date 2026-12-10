@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Single coordinate flux forces straight minimizers and skips weight L+1",
+  "claim": "For a periodic finite lattice of side length L≥2 with finite abelian gauge group, prescribe a nonzero character flux ψ in one coordinate direction and zero in all other directions. Every divergence-free field of weight below L+2 is a single straight coordinate loop labeled ψ with all other links zero, and has weight L. Weight L is attained. With a second coordinate direction, a plaquette detour attains L+2 at the same prescribed flux.",
+  "novelty": "Credited flux conservation and the kL inequality control the minimum. The new proof excludes a single transverse link because every transverse cut has zero flux; two disjoint parallel loops cost at least 2L. This gives rigidity at L and excludes L+1. Subtracting an elementary plaquette exchanges one winding-loop edge for three and keeps the full flux vector.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/48",
+      "relationship": "Defines the character field, divergence and support weight used in the statement. Inherited through #51."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/50",
+      "relationship": "Supplies the elementary plaquette and straight loop, including divergence and loop support lemmas. Inherited through #51."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+      "relationship": "Supplies flux conservation and proves the kL lower bound and straight-loop attainment. The new theorem classifies minimizers and gives the next support size."
+    },
+    {
+      "reference": "https://www.preskill.caltech.edu/pubs/preskill-2002-memory.pdf",
+      "relationship": "Dennis, Kitaev, Landahl and Preskill, Topological quantum memory (2002), discuss the length-L shortest nontrivial cycle in the square toric code. Here the coefficient group, flux values and next weight are explicit."
+    }
+  ],
+  "research_direction": "Finite-volume character fields in electric flux sectors of finite abelian lattice gauge theory",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+        "title": "Divergence-free character field flux sectors",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Direct credited proof dependency. The selected flux conservation theorem is applied to every cut, with the auxiliary straight-loop flux lemma used for the constructions.",
+        "priority_evidence": "Credited contribution pr-51-9099fc4edf99-caea3addd7ed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/48",
+        "title": "Divergence-free character fields and support weight",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Inherits the precise definitions of divergence-free character fields on the finite torus and their support weight.",
+        "priority_evidence": "Credited contribution pr-48-85de04491aad-42011e693c3c."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/50",
+        "title": "Elementary plaquettes and straight winding loops",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Inherits the elementary plaquette and loop construction. The new proof computes the support and flux of their difference.",
+        "priority_evidence": "Credited contribution pr-50-4f5af2a3ca52-2ac13d2d475f."
+      }
+    ],
+    "discovery_basis": "Combine one occupied link per prescribed-direction cut with cancellation in all transverse cuts and constancy along each remaining axis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/single-flux-sector-support-rigidity.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with credited #51 and its exact inherited dependencies. Select FluxRigidity.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-51-9099fc4edf99-caea3addd7ed",
+      "use": "Uses the selected Flux.result first conjunct to transport flux from a reference cut to every slice. Uses its winding-loop flux lemma for the exact support witnesses.",
+      "importance": "Allows cutwise exclusion for transverse support and identifies the prescribed flux of the straight loop and its plaquette detour."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently proved single-flux rigidity and the first strictly larger support by a plaquette detour."
+  },
+  "limitations": "The theorem concerns a finite periodic cubical lattice and finite abelian gauge groups. The L+2 witness assumes two distinct coordinates. The result is a support-weight statement in a fixed character-flux sector; continuum limits and transfer-matrix mass gaps are outside its scope."
+}
