@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-59-25623b5bfe87-fb35f8704b98",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-55-d7f94486e202-23b6e54096b9",
+            "points": "40",
+            "reason": "Substantive reuse extends beyond imports or an attainment citation. The downstream cycleFour proof uses core, other and common to force the four occupied dual edges into a cycle; no_triangle adapts the earlier signed three-step contradiction. The abelian exclusion applies prod_slice, while the attainment branches use the exact flip and corner support and cardinality lemmas. Replacing this package would require rebuilding the model-specific incidence argument, slice obstruction and witness calculations, not merely substituting notation. Credit is for demonstrated reuse, not discovery of the known Bianchi constraint or local square geometry."
+          }
+        ],
+        "reason": "Award two bands, totaling 40 points from the existing 60-point reserve. The exhaustive support classification adds mathematical content beyond the earlier lower bound and examples, so the evidence supports meaningful extension rather than artificial splitting or duplicate payment for those examples. Attribution runs from the earlier artifact to the downstream proof without a demonstrated cycle. The elementary geometry and limited scope do not support unusually strong band3 impact. The remaining 20 points return to the downstream contributor; the 240-point upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-55-d7f94486e202-23b6e54096b9"
       ],
       "report": "reports/pr-59-25623b5bfe87-fb35f8704b98.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48536623383",
-      "updatedAt": "2026-12-10T11:51:16.629Z",
+      "updatedAt": "2026-12-10T11:51:22.799Z",
       "commentId": 7584587240,
       "needsResume": true
     },
