@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Finite-volume total variation bound for cyclic plaquette windows",
+  "claim": "Let q be the positive order of a cyclic gauge group, N the positive number of plaquettes on a finite rectangular torus, and m the number of plaquettes outside an arbitrary window. Suppose the normalized plaquette weights p satisfy p(a) ≥ ε/q for 0 < ε ≤ 1 and every label a. The total variation distance between the actual normalized link-derived joint window marginal and the product law with one-plaquette weights p is at most q(1−ε)^m / (1−(1−ε)^N).",
+  "novelty": "The proof directly applies #56’s selected normalized marginal law and matches its cyclic convolution recurrence to a finite group walk. An elementary uniform minorization bound controls both the complementary convolution and the normalizing convolution. The resulting estimate applies jointly to all assignments of an arbitrary window and needs no large-volume threshold.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/56",
+      "relationship": "Proves the exact normalized finite cyclic torus window law and the convolution recurrence directly reused here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Gives a Fourier finite-volume rate for a normalized Wilson-loop observable. This theorem bounds the full joint plaquette window distribution in total variation."
+    },
+    {
+      "reference": "https://doi.org/10.1090/mbk/107",
+      "relationship": "Levin and Peres, with contributions by Wilmer, develop standard finite-state Markov chain convergence and contraction. The proof uses the classical uniform minorization argument on the cyclic convolution walk."
+    }
+  ],
+  "research_direction": "Quantitative finite-volume convergence of joint plaquette marginals in two-dimensional finite cyclic lattice gauge theory",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/56",
+        "title": "Joint plaquette distribution on a finite cyclic torus",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "Direct use of YMWindow.link_window_law and its convolution recurrence. The same link weights, plaquette observation, and window event appear in the new statement.",
+        "priority_evidence": "Credited pr-56-fe034b844ae3-9a06dc60c623."
+      },
+      {
+        "reference": "https://doi.org/10.1090/mbk/107",
+        "title": "Markov Chains and Mixing Times, second edition",
+        "authors": [
+          "David A. Levin",
+          "Yuval Peres",
+          "Elizabeth L. Wilmer"
+        ],
+        "relationship": "Classical Markov-chain minorization and convergence background. The formalized application combines contraction with an explicit positive normalizer bound.",
+        "priority_evidence": "Second edition, American Mathematical Society, 2017."
+      }
+    ],
+    "discovery_basis": "Express the normalized joint law as a product law times a ratio of two cyclic convolutions. Control the ratio via uniform minorization and a positive lower bound on the normalizing term."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/plaquette-window-total-variation.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with credited #56 resolved. Select PlaquetteMixing.window_total_variation."
+  },
+  "dependencies": [
+    {
+      "id": "pr-56-fe034b844ae3-9a06dc60c623",
+      "use": "Applies the selected YMWindow.link_window_law to the actual normalized link-sum marginal and reuses the auxiliary finite convolution recurrence.",
+      "importance": "Identifies both the complementary numerator and the normalizing denominator with the same convolution walk."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently proved the convolution bounds and the total variation bound for the actual joint window marginal."
+  },
+  "limitations": "This is a finite two-dimensional result for normalized weights on a positive-order cyclic group. The theorem assumes a positive uniform minorization and a nonempty plaquette set. The stated upper bound may exceed one for small complements. Continuum claims and nonabelian lattice groups lie outside the theorem."
+}
