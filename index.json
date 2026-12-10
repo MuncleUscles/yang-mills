@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact multiplicity of the order-two Z/4 minimum Lee-cost sector",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-51-9099fc4edf99-caea3addd7ed"
+      ],
       "report": "reports/pr-62-05fea5eb1ce1-775ce41beb1f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48560385874",
-      "updatedAt": "2026-12-10T13:57:26.658Z",
+      "updatedAt": "2026-12-10T13:57:31.667Z",
       "commentId": 7588123893,
       "needsResume": true
     },
