@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Sharp Wilson coefficient gap in an order-two flux sector",
+  "claim": "For finite periodic Z/4 gauge theory with side L ≥ 2 and one order-two flux direction, the greatest and second-greatest distinct normalized dual Wilson configuration coefficients are 4^(L^n) q^(2L) and 4^(L^n) q^(2L+2), both attained. Lean uses Wilson weights (x,1,x⁻¹,1) for x > 1, with q = (x−1)/(x+1). The positive-temperature Wilson model has x = exp β.",
+  "novelty": "Every longitudinal cut has Lee cost at least two, and every cut has even Lee cost. Subtracting a unit plaquette cycle from an order-two axial loop attains the first higher cost, 2L+2. The proof computes the normalized Fourier weights explicitly and uses the unequal costs of labels one and two.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1093/ptep/ptab114",
+      "relationship": "Ikeda and Kondo's Wilson Z_N character expansion gives the normalized Z/4 one-link coefficient table used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/57",
+      "relationship": "Establishes an unweighted support gap for prescribed single-direction flux. The present detour changes character labels of unequal Lee costs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/50",
+      "relationship": "Supplies the axial loop and elementary plaquette cycle in the actual character-field model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/46",
+      "relationship": "Earlier Wilson Fourier formalization. This proof computes the four-point transform independently for (x,1,x⁻¹,1) and recovers the positive-temperature weights by the substitution x = exp β."
+    }
+  ],
+  "research_direction": "Exact weighted finite-volume spectrum in a prescribed dual electric flux sector",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+        "title": "Conservation of electric flux",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Supplies the selected conservation law and inherits the #48 coefficient and #50 cycle operators.",
+        "priority_evidence": "Credited pr-51-9099fc4edf99-caea3addd7ed."
+      },
+      {
+        "reference": "https://doi.org/10.1093/ptep/ptab114",
+        "title": "Center group dominance in quark confinement",
+        "authors": [
+          "Ryu Ikeda",
+          "Kei-Ichi Kondo"
+        ],
+        "relationship": "Prior Wilson Z_N character expansion and explicit Z/4 coefficients, Section 2.",
+        "priority_evidence": "PTEP 2021, 103B06, §2, Eqs. (2)–(4) and Eq. (10) for the normalized N=4 weights."
+      }
+    ],
+    "discovery_basis": "Lee length reduces to the character label modulo two. The detour changes weights by −1,+1,+1,+1. Evaluation at the generator determines a character, so the exact order-two and trivial cut labels can be written as generator values −1 and 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/order-two-wilson-flux-coefficient-gap.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier and select CyclicEnergy.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-51-9099fc4edf99-caea3addd7ed",
+      "use": "Applies the selected cut flux conservation law to every cut.",
+      "importance": "Transfers the prescribed labels to all cuts and gives the lower bound and parity restriction."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently proved the Lee-cost bound and parity restriction, the sharp weighted detour, and the coefficient spectrum."
+  },
+  "limitations": "The result concerns normalized dual configuration coefficients on finite periodic tori with a cyclic group of order four. It assumes side length at least two and two distinct directions. The positive-temperature specialization uses the explicit weight substitution x = exp β."
+}
