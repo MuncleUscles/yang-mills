@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Determine the first two positive plaquette support sizes on a cubic torus",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-55-d7f94486e202-23b6e54096b9"
+      ],
       "report": "reports/pr-60-2dd0881178ea-1d69e7f06510.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48539816688",
-      "updatedAt": "2026-12-10T12:07:20.432Z",
+      "updatedAt": "2026-12-10T12:07:26.119Z",
       "commentId": 7585049092,
       "needsResume": true
     },
