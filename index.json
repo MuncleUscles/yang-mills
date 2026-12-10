@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-60-2dd0881178ea-1d69e7f06510",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-55-d7f94486e202-23b6e54096b9",
+            "points": "40",
+            "reason": "The downstream proof body uses pr-55 throughout, beyond a citation. Its main theorem takes PlaqGap.result.2.1 for the lower bound of four, and PlaqGap.result.2.2.2.1 for the weight-four attainment. The five-support classification relies on pr-55's cube-Bianchi consequence `other`, the `core` counting step, `adj`, `common`, `inCube_iff`, `key`, `sum2_ne` and `sum3_ne`. The abelian exclusion uses `prod_slice`, and the side-five attainment uses `corner` with `card_corner`. These pieces are structural to the arguments and would be costly to rebuild. Credit is capped at band 2 because the reused material is known finite-lattice infrastructure and the downstream mathematical increment is narrow, so band 3 is not warranted."
+          }
+        ],
+        "reason": "Only pr-55 is eligible. Its reuse is verified and substantive, covering the cube-Bianchi `other`/`core` machinery, the abelian slice product, the corner column and the lower-bound and attainment conjuncts of PlaqGap.result. The reuse is not artificial splitting, not circular and not a duplicate. The reused material is known lattice infrastructure and the downstream novelty is modest, so the award is band 2 and not band 3. Most of the 60-point reserve is left unspent and returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-55-d7f94486e202-23b6e54096b9"
       ],
       "report": "reports/pr-60-2dd0881178ea-1d69e7f06510.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48539816688",
-      "updatedAt": "2026-12-10T12:17:52.143Z",
+      "updatedAt": "2026-12-10T12:17:58.359Z",
       "commentId": 7585049092,
       "needsResume": true
     },
