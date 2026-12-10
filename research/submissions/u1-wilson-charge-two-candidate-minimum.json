@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Reduce the exact charged U(1) Wilson action minimum to two plateau candidates",
+  "claim": "For a periodic square U(1) Wilson lattice with side L≥2 and nonnegative geometric charge n with 2n<N=L², put A=N−2n. A fixed angle c in (π/2,π) maximizes (1−cos u)/u and satisfies tan(c/2)=c. An actual minimizing link field attains the least admissible plateau action among the at most two unsaturated counts k with |k−min(Aπ/c,N)|<1. For every minimizing plateau candidate with m saturated plaquettes, the fraction m/N differs from max(0,1−(1−2n/N)π/c) by less than 1/N.",
+  "novelty": "Reduces the exact finite charge-sector action minimum from an increasing list of plateau candidates to at most two localized evaluations and bounds the optimal candidate's saturation fraction to less than one plaquette of its bulk formula. The proof transfers the reduction to actual link fields by the credited attainable minimum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+      "relationship": "Direct formal source for exact attainment over actual fields and the least action over every admissible plateau count. The new theorem restricts that exact minimization to at most two explicitly localized counts."
+    },
+    {
+      "reference": "https://www-math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf#page=8",
+      "relationship": "Lemma 3.5 identifies the same critical angle, expressed through the reciprocal Max-Cut scalar ratio, and the same stationary equation. The torus rounding rule and normalized saturation count bound are new applications to the Wilson minimum."
+    },
+    {
+      "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+      "relationship": "Lemma 3.1 analyzes the finite nonnegative scalar plateau candidates and special finite-volume examples. This result bounds the candidate index search at every nonsaturated nonnegative charge on the actual square torus."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+      "relationship": "Prior exact homogeneous minimum and small-charge stability. This theorem also covers charges with inhomogeneous plateau minimizers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Transitive formal source for the geometric integer topological charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Transitive formal source for the periodic square link and plaquette geometry and Wilson action."
+    }
+  ],
+  "research_direction": "Exact finite-volume Wilson action optimization as a function of geometric charge density",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+        "title": "Exact global Wilson minimum on the periodic U(1) lattice at nonnegative charge",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Direct formal source for exact attainment over actual fields and the least action over every admissible plateau count. The new theorem restricts that exact minimization to at most two explicitly localized counts.",
+        "priority_evidence": "Credited pr-65-cd9dee8cbacc-0c6a75ea8e2f."
+      },
+      {
+        "reference": "https://www-math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf#page=8",
+        "title": "Improved Approximation Algorithms for Maximum Cut and Satisfiability Problems Using Semidefinite Programming",
+        "authors": [
+          "Michel X. Goemans",
+          "David P. Williamson"
+        ],
+        "relationship": "Lemma 3.5 identifies the same critical angle, expressed through the reciprocal Max-Cut scalar ratio, and the same stationary equation. The torus rounding rule and normalized saturation count bound are new applications to the Wilson minimum.",
+        "priority_evidence": "Journal of the ACM 42(6), 1115–1145, November 1995, Lemma 3.5; doi:10.1145/227683.227684."
+      },
+      {
+        "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+        "title": "Sharp All-Rank SU(N) Wilson-vs.-Geodesic Extremality, the Polyhedral Monopole Phase Transition at n_c = 6, and Unconditional Exponential Topological Freezing in d >= 4 Lattice Gauge Theory",
+        "authors": [
+          "Lluís Eriksson"
+        ],
+        "relationship": "Lemma 3.1 analyzes the finite nonnegative scalar plateau candidates and special finite-volume examples. This result bounds the candidate index search at every nonsaturated nonnegative charge on the actual square torus.",
+        "priority_evidence": "AIRR v1, 2026-12-09 17:07:38 UTC, Lemma 3.1."
+      }
+    ],
+    "discovery_basis": "Write the candidate action in unsaturated-count coordinates as an affine function of the Wilson deficit ratio. Use the exact cosine midpoint identity to prove strict rise and fall around the continuous maximizer, then compare the adjacent integers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-charge-two-candidate-minimum.json",
+    "reproduce": "Run the pinned Yang–Mills verifier on WilsonThermodynamic.exact_two_candidate_wilson_minimum with credited #65."
+  },
+  "dependencies": [
+    {
+      "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+      "use": "Applies the selected GlobalWilson.result and transfers its IsLeast action certificate to the rounded set of candidates.",
+      "importance": "Supplies an actual link field attaining the exact charge-sector minimum so the smaller discrete optimization determines the exact attained action."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed and proved the exact finite-volume rounding rule and the saturation count estimate."
+  },
+  "limitations": "The proof concerns finite periodic U(1) square lattices in the principal-angle branch (−π,π] and nonnegative, nonsaturated geometric charges. The saturation fraction bound concerns all minimizing candidate indices. Full saturation and quantum mass gaps are outside the statement."
+}
