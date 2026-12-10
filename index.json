@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Finite-volume total variation bound for cyclic plaquette windows",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-56-fe034b844ae3-9a06dc60c623"
+      ],
       "report": "reports/pr-58-60df209e8dd2-fc8625bd0397.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48522873177",
-      "updatedAt": "2026-12-10T10:21:33.235Z",
+      "updatedAt": "2026-12-10T10:21:39.020Z",
       "commentId": 7582600341,
       "needsResume": true
     },
