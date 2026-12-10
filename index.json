@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-70-1d62ec0c64bd-970944b96710",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-40-0b7f128d1873-2b6087b96910",
+            "points": "20",
+            "reason": "The downstream proof explicitly extracts the integer n and charge equality from TopCharge.result, then combines that equality with its independently proved perturbation identities to place the original and perturbed fields in the same integer sector. It also uses the earlier principal-angle and Wilson-weight definitions. This is meaningful reuse of known, replaceable infrastructure, not merely a citation or import. The earlier action bounds and gauge-invariance conclusions do not contribute to the downstream argument, so they receive no additional credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The demonstrated contribution is useful charge-sector infrastructure, not discovery of the exact link variations or critical saddle. No artificial splitting, circular attribution, or duplicate award is demonstrated. The evidence does not justify a higher band. The remaining 40 reserve points return to the downstream contributor; the 240-point upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-40-0b7f128d1873-2b6087b96910"
       ],
       "report": "reports/pr-70-1d62ec0c64bd-970944b96710.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48656393130",
-      "updatedAt": "2026-12-10T22:14:54.308Z",
+      "updatedAt": "2026-12-10T22:15:01.221Z",
       "commentId": 7601728285,
       "needsResume": true
     },
