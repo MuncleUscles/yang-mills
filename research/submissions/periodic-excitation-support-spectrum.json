@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Determine the first two positive plaquette support sizes on a cubic torus",
+  "claim": "For every cubic torus of side L ≥ 4, every nonempty support of nonidentity plaquettes has size at least four. A group with a nonidentity element realizes sizes four and six. Size five forces L = 5 and a straight wrapped column with a common normal and fixed transverse coordinates. Every commutative group excludes size five, and at L = 5 any noncommuting pair supplies a size-five witness. Thus the first two positive sizes for a nontrivial group are four and five in the nonabelian side-five case, and four and six otherwise.",
+  "novelty": "The selected theorem classifies every weight-five support in the periodic model and certifies the next attainable positive size for each side length and group type. Its argument refines the credited Bianchi degree constraint to a five-step cycle and uses integer lift parity and winding to distinguish side five from all other sides. A two-link field gives the six-face witness with exact support.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/55",
+      "relationship": "Establishes the floor four, a one-link attainment witness and the nonabelian corner-column configuration with weight L. The new proof uses these facts to determine the next attainable positive weight through the weight-five support classification and a weight-six witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Defines the underlying periodic link configurations and plaquettes inherited through #55."
+    },
+    {
+      "reference": "https://academic.oup.com/imrn/article/2025/12/rnaf163/8161752",
+      "relationship": "Forsström and Viklund, IMRN 2025, Lemmas 2.3–2.5 establish the local support gap and the minimum-six two-edge curl characterization in dimension three for interior Abelian box excitations. The present theorem treats the periodic model for arbitrary groups, including the side-five wrapped classification and commutative obstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/59",
+      "relationship": "Our separate four-excitation result classifies weight-four supports. This source adapts its cycle helpers inline. The new result determines the next attainable size and classifies weight-five supports."
+    }
+  ],
+  "research_direction": "Sharp small plaquette support spectrum in finite periodic three-dimensional lattice gauge theory",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/55",
+        "title": "Minimal excited plaquette supports",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Directly uses the selected lower bound and attainment in PlaqGap.result. Reuses cube incidence, Bianchi, Abelian slice and nonabelian corner facts.",
+        "priority_evidence": "Credited pr-55-d7f94486e202-23b6e54096b9; merged at 0e0d732ee1e3196043f3a0d74a26d93cc6e67eaa."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+        "title": "Periodic lattice link configurations and plaquettes",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Inherits the actual link and plaquette definitions through the #55 dependency.",
+        "priority_evidence": "Credited pr-10-51d3068eb273-4b9f0e7dcbd1."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/59",
+        "title": "Dual support of four excited plaquettes on a cubic torus",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Adapts private same-author geometric support helpers inline for the five-edge argument. No proof dependency on this PR is declared.",
+        "priority_evidence": "Open PR #59; same-author predecessor for four-face support geometry."
+      }
+    ],
+    "discovery_basis": "The cube Bianchi consequence excludes degree-one dual vertices. Five occupied dual edges form a cycle, whose signed integer steps have odd total parity. A nonzero winding can only occur at side five and forces a straight coordinate column. The six-face witness uses cancellations between the two adjacent parallel links."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/periodic-excitation-support-spectrum.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with credited #55 and its inherited dependency. Select ExcitationSpectrum.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-55-d7f94486e202-23b6e54096b9",
+      "use": "Applies the selected PlaqGap.result lower-bound and weight-four attainment conjuncts in the actual lattice model.",
+      "importance": "Establishes the minimum positive support size and its attainment for every nontrivial group."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently proved the five-step geometry, commutative obstruction, exact six-face witness and the combined spectrum theorem."
+  },
+  "limitations": "The selected theorem concerns support cardinality on a finite three-dimensional torus of side at least four. It classifies the positions and normals of weight-five supports. It gives a weight-six construction; weight-six shape classification and gauge-orbit classification lie outside the statement."
+}
