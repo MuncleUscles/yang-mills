@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Classify four excited plaquettes on a three-dimensional periodic lattice",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-59-25623b5bfe87-fb35f8704b98.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48536623383",
-      "updatedAt": "2026-12-10T11:48:27.152Z",
+      "updatedAt": "2026-12-10T11:48:33.015Z",
       "commentId": 7584587240,
       "needsResume": true
     },
