@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-61-6907dcc985ad-5dafea80205f",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-51-9099fc4edf99-caea3addd7ed",
+            "points": "20",
+            "reason": "Substantive reuse is demonstrated: the downstream sector_floor proof applies the earlier flux-conservation law to transfer prescribed flux labels from slice zero to every cut. This enables the per-cut Lee-cost lower bound and even-parity restriction, which yield the exclusion of costs between 2L and 2L+2. The earlier axial-loop flux lemma also verifies the sector of the attaining witnesses. This is useful but replaceable formal infrastructure for the classical lattice Gauss law, warranting modest infrastructure credit rather than discovery credit. The downstream Lee-cost analysis, weighted detour and coefficient-spectrum argument remain new downstream work."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The actual conservation-law application supports credit beyond citation or import alone, but its classical and replaceable character does not justify a higher band. No separate credit is assigned for inherited operators, bundled dependencies or repeated uses of the same infrastructure; the evidence does not establish artificial splitting or circular attribution. The remaining 40 points return to the downstream contributor, leaving the 240-point upfront payout and fixed 300-point total budget unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-51-9099fc4edf99-caea3addd7ed"
       ],
       "report": "reports/pr-61-6907dcc985ad-5dafea80205f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48545902277",
-      "updatedAt": "2026-12-10T12:48:20.382Z",
+      "updatedAt": "2026-12-10T12:48:26.669Z",
       "commentId": 7585986553,
       "needsResume": true
     },
