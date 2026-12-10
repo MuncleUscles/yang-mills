@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-66-4f22c9319706-bbc22e0783af",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-56-fe034b844ae3-9a06dc60c623",
+            "points": "33",
+            "reason": "The downstream proof applies the normalized joint-window law to obtain the homogeneous binary marginal and applies the weighted pushforward to both numerator and denominator of the heterogeneous marginal, cancelling the common positive curl-fiber count. This substantively connects actual gauge-link sums to the parity-conditioned laws used in the exact total-variation calculation. It is useful, replaceable formal infrastructure for known Abelian conditioning, not discovery credit; its supporting lemmas are counted together rather than rewarded separately."
+          }
+        ],
+        "reason": "Award one band for demonstrated infrastructure reuse. The downstream parity calculation and finite-size correction supply the new result; the evidence does not justify a higher impact band for the earlier known conditioning machinery. No artificial splitting, circular attribution, or duplicate allocation is demonstrated. The award transfers 33 points from the existing 100-point reserve; the remaining 67 return to the downstream contributor, with the 400-point upfront payout unchanged. No additional points or recursive propagation are authorized."
+      },
       "dependencies": [
         "pr-56-fe034b844ae3-9a06dc60c623"
       ],
       "report": "reports/pr-66-4f22c9319706-bbc22e0783af.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48594923157",
-      "updatedAt": "2026-12-10T17:01:29.119Z",
+      "updatedAt": "2026-12-10T17:01:39.088Z",
       "commentId": 7593111683,
       "needsResume": true
     },
