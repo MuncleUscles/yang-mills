@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact multiplicity of the mixed unit-flux Z/4 minimum on a two-dimensional torus",
+  "claim": "For a square periodic Z/4 gauge lattice of side L > 0 with unit electric flux in both positive coordinate directions, the minimum Lee cost of a divergence-free dual character field is 2L. Exactly L * choose(2L-1,L) such fields attain it.",
+  "novelty": "At equality each coordinate cut has exactly one link carrying label one. The two sets of crossings can compensate divergence and need not be straight. A first-moment identity and signed boundary balance identify the fields with one starting height and a weak composition of L into L column lengths. A constructive inverse includes both paired straight axes and mixed winding paths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+      "relationship": "Supplies exact conservation of the original cut flux and the general unweighted lower bound. The selected proof uses conservation to identify every minimum cut in both active directions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/57",
+      "relationship": "Classifies straight minimizers in a single active coordinate direction. With two active directions, transverse excursions contribute within the minimum budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/61",
+      "relationship": "Adapts the credited Lee cut inequalities and character index and cut-flux bridge. That result determines two Wilson coefficient values for one order-two flux, and this work constructs and counts the mixed unit-flux minimizers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/62",
+      "relationship": "Our still-open related PR counts minima of the single-direction order-two Lee-cost sector. The mixed unit-flux sector has the same 2L exponent and allows coupled direction changes that lead to a different count."
+    },
+    {
+      "reference": "https://doi.org/10.1093/ptep/ptab114",
+      "relationship": "The normalized order-four Wilson Fourier table identifies Lee cost with the power of the unit-link coefficient."
+    }
+  ],
+  "research_direction": "Exact multiplicities in finite-volume dual electric flux sectors and weighted transfer-kernel modes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+        "title": "Divergence-free character fields conserve electric flux; k nonzero flux directions force weight ≥ kL",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Supplies the selected conservation law and inherits the #48 finite torus character-field geometry.",
+        "priority_evidence": "Credited pr-51-9099fc4edf99-caea3addd7ed, merged December 4, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/61",
+        "title": "Exact first two Wilson coefficients in the order-two Z/4 flux sector",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Adapted Lean source for the Lee cut inequalities, character-index equivalence, and bridge between the index and the original cut flux. The new proof derives the mixed-sector crossing bijection and its exact cardinality.",
+        "priority_evidence": "Credited pr-61-6907dcc985ad-5dafea80205f, merged December 10, 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1093/ptep/ptab114",
+        "title": "Center group dominance in quark confinement",
+        "authors": [
+          "Ryu Ikeda",
+          "Kei-Ichi Kondo"
+        ],
+        "relationship": "Prior Z_N Wilson character expansion and explicit normalized Z/4 coefficients, Section 2.",
+        "priority_evidence": "PTEP 2021, 103B06, Section 2, Eqs. (2)–(4) and Eq. (10)."
+      }
+    ],
+    "discovery_basis": "Enumerated cut-crossing functions and rooted monotone words, then proved a bijection by summing the signed balance equation against the row coordinate and by constructing consecutive vertical segments of prescribed lengths."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mixed-unit-z4-minimum-lee-cost-multiplicity.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier and select CyclicEnergy.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-51-9099fc4edf99-caea3addd7ed",
+      "use": "Uses the selected theorem to propagate the unit flux from cut zero to every cut in both coordinate directions.",
+      "importance": "Makes every cut contribute at least one unit of Lee cost and forces exactly one unit on each cut at the global minimum."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed the mixed-flux bijection, the constructive tiled inverse, and the Lean proof on actual dual character fields."
+  },
+  "limitations": "The theorem is specific to the finite square two-dimensional torus with positive unit flux in both coordinate directions. It counts individual minimum-cost dual fields."
+}
