@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Classify four excited plaquettes on a three-dimensional periodic lattice",
+  "claim": "For any gauge group on the cubic torus of side L ≥ 4, every link configuration with exactly four nonidentity plaquettes has support dual to an elementary coordinate square, or L = 4 and its support is a straight wrapped column. The wrapped column is excluded for abelian groups. An elementary square occurs for every group with a nonidentity element. At L = 4, a noncommuting pair realizes the wrapped column.",
+  "novelty": "The proof classifies all four-face supports of the actual periodic link model of #55. It turns cube incidence into a four-edge cycle and lifts its signed steps to integer coordinates. The only possible nonzero integer coordinate sum occurs at side four and forces a wrapped column. The abelian slice product excludes that case.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/55",
+      "relationship": "Proves the four-plaquette lower bound, a one-link witness, and the nonabelian corner-column support. The new result classifies every support at weight four and rules out the wrapped branch for abelian groups."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Defines the underlying periodic link configurations and plaquettes inherited through #55."
+    },
+    {
+      "reference": "https://academic.oup.com/imrn/article/2025/12/rnaf163/8161752",
+      "relationship": "Forsström and Viklund, IMRN 2025, Lemma 2.4 identifies an interior Abelian box excitation supported on 2(m−1) plaquettes as the curl of a one-edge field. This already gives the local four-plaquette shape in m = 3. The selected theorem treats arbitrary groups on a periodic three-dimensional lattice and determines the wrapped alternative at L = 4."
+    },
+    {
+      "reference": "https://doi.org/10.1063/1.1665530",
+      "relationship": "Wegner develops lattice gauge duality for generalized Ising models. The selected theorem treats the four-edge support classification for arbitrary gauge groups in the credited cubic model."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.nuclphysb.2009.02.008",
+      "relationship": "Borisenko, Voloshin and Faber develop dual field-strength and lattice Bianchi formulations for nonabelian models. The new proof uses the credited cube consequence and analyzes the finite periodic four-edge case."
+    }
+  ],
+  "research_direction": "Geometry and sharp support classification of minimal excitations in finite three-dimensional lattice gauge theory",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/55",
+        "title": "Minimal excited plaquette supports",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Directly uses the selected attainment theorem and the credited common-face, Bianchi, slice and corner lemmas. The no_triangle lemma adapts the signed three-step contradiction in four_le.",
+        "priority_evidence": "Credited pr-55-d7f94486e202-23b6e54096b9; merged at 0e0d732ee1e3196043f3a0d74a26d93cc6e67eaa."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+        "title": "Periodic lattice link configurations and plaquettes",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Inherits the actual link and plaquette definitions through the #55 dependency.",
+        "priority_evidence": "Credited pr-10-51d3068eb273-4b9f0e7dcbd1."
+      }
+    ],
+    "discovery_basis": "The cube Bianchi consequence forbids degree-one vertices incident to the dual support. With four occupied edges, every used dual vertex has degree at least two, forcing a simple cycle. Signed steps determine its shape and the side-four exception."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/four-excitation-dual-support.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 verifier with credited #55 and its exact inherited dependency. Select FourExcitations.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-55-d7f94486e202-23b6e54096b9",
+      "use": "Applies the selected PlaqGap.result sharp attainment conjunct to a nonidentity element, then classifies the support of the resulting weight-four witness.",
+      "importance": "Establishes elementary-square attainment for side length at least five in the same actual finite lattice model."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently proved the cycle and signed-step support classification, including the abelian boundary case, and linked the exact witnesses."
+  },
+  "limitations": "The selected theorem concerns the support of exactly four nonidentity plaquettes on a finite three-dimensional cubic torus. It assumes side length at least four. It classifies occupied positions and orientations; plaquette values and gauge-orbit classification lie outside the statement."
+}
