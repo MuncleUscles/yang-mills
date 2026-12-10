@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-67-4d7322b521cd-973dd2d74980",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+            "points": "40",
+            "reason": "Substantive reuse extends beyond imports or a final certificate wrapper. The downstream proof uses the attained finite-candidate minimum to turn the reference field's certificate into global minimality, and uses the scalar minimum and angle-to-link realization to transfer field minimality back to scalar competitors. Its strict-interiority argument also applies the earlier charge-preserving pair updates, equalization, boundary improvement and equality lemmas. Replacing these components would require rebuilding a substantial optimization and realization argument. The new quantitative estimate remains downstream work; the evidence does not establish unusually strong impact warranting band3."
+          }
+        ],
+        "reason": "Award two bands, totaling 40 points from the existing 60-point reserve. The earlier optimization result supports a distinct local stability extension, with no demonstrated artificial splitting, circular attribution or duplicate allocation. This award recognizes concrete mathematical reuse, not discovery credit for classical trigonometric facts. The remaining 20 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-65-cd9dee8cbacc-0c6a75ea8e2f"
       ],
       "report": "reports/pr-67-4d7322b521cd-973dd2d74980.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48623914771",
-      "updatedAt": "2026-12-10T19:29:07.853Z",
+      "updatedAt": "2026-12-10T19:29:13.725Z",
       "commentId": 7597230663,
       "needsResume": true
     },
