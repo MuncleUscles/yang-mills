@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Single coordinate flux forces straight minimizers and skips weight L+1",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-51-9099fc4edf99-caea3addd7ed"
+      ],
       "report": "reports/pr-57-8b29a73ae8ce-8c635970ca2f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48519070817",
-      "updatedAt": "2026-12-10T10:00:43.982Z",
+      "updatedAt": "2026-12-10T10:00:49.919Z",
       "commentId": 7582039591,
       "needsResume": true
     },
