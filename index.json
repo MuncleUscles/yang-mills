@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-62-05fea5eb1ce1-775ce41beb1f",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-51-9099fc4edf99-caea3addd7ed",
+            "points": "20",
+            "reason": "The downstream proof directly uses exact cut-flux conservation to propagate the prescribed order-two label to every longitudinal cut. This gives cost at least two per cut; saturation at total cost 2L then forces all transverse links to vanish, enabling the axial-profile reduction and multiplicity count. This is meaningful reuse, but the conservation law is classical lattice Gauss-law infrastructure replaceable by a direct slice-sum argument, so it merits modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence supports a concrete mathematical role beyond citation or import, but not impact beyond known infrastructure. The downstream equality-case classification and profile counting remain distinct work; no artificial splitting, circular attribution, or duplicate allocation is established. No credit is assigned to unused clauses or recursively to inherited dependencies. The remaining 40 reserve points return to the downstream contributor, with the 240-point upfront payout and fixed 300-point total budget unchanged."
+      },
       "dependencies": [
         "pr-51-9099fc4edf99-caea3addd7ed"
       ],
       "report": "reports/pr-62-05fea5eb1ce1-775ce41beb1f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48560385874",
-      "updatedAt": "2026-12-10T14:08:18.003Z",
+      "updatedAt": "2026-12-10T14:08:24.441Z",
       "commentId": 7588123893,
       "needsResume": true
     },
