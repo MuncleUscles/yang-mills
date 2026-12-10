@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact charge-preserving Wilson action variations at constant U(1) curvature",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-40-0b7f128d1873-2b6087b96910"
       ],
       "report": "reports/pr-70-1d62ec0c64bd-970944b96710.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48656393130",
-      "updatedAt": "2026-12-10T22:13:30.108Z",
+      "updatedAt": "2026-12-10T22:13:36.168Z",
       "commentId": 7601728285,
       "needsResume": true
     },
