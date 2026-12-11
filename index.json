@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-75-5570c1802e43-02b054d607f9",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+            "points": "40",
+            "reason": "Substantive reuse goes beyond imports or a restated baseline. The downstream fixed_cut_min applies the earlier exact_candidate_minimum to the reflected residual fixed-sum problem after reserving q-p cut plaquettes, then shifts its candidates to obtain the exact trimmed list and its leastness. The earlier periodic realization constructs attaining links, while GlobalWilson.result supplies the attained ground value used in the comparison and equality criterion. Replacing this bundle would require re-establishing the specialized scalar optimization and attainment machinery, not merely substituting routine infrastructure. These connected uses receive one combined award, without separate credit for supporting lemmas."
+          }
+        ],
+        "reason": "Award two bands for demonstrated substantive mathematical reuse. The downstream closed-lift incidence and cut-flipping arguments add genuine content rather than merely duplicating the earlier sector minimum; the dependency direction provides no evidence of circular attribution or artificial splitting. Routine compactness and prefix-construction ingredients do not independently earn discovery credit. The evidence does not establish unusually strong impact warranting band3. The award transfers 40 points from the existing 60-point reserve; the remaining 20 returns to the downstream contributor. The 240-point upfront payout and fixed 300-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-65-cd9dee8cbacc-0c6a75ea8e2f"
       ],
       "report": "reports/pr-75-5570c1802e43-02b054d607f9.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48768964475",
-      "updatedAt": "2026-12-11T11:22:21.796Z",
+      "updatedAt": "2026-12-11T11:22:27.447Z",
       "commentId": 7618292840,
       "needsResume": true
     },
