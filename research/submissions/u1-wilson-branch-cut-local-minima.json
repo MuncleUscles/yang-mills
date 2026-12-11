@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Classify fixed-charge U(1) Wilson local minima at the principal branch cut",
+  "claim": "Let L ≥ 2 and n ∈ ℤ. Take a periodic L-by-L square U(1) link field of geometric charge n whose principal plaquette angles in (−π, π] include at least one π. Let m count the residual angles, those below π. Relative to the full charge-n sector in the product topology of links, the field is a weak local minimum of the Wilson action if and only if one of the following holds: m = 0; m = 1 and its unique residual equals zero; m = 2 and both residuals are strictly positive with sum π; or m ≥ 3 and every residual equals one common angle in (0, π/2).",
+  "novelty": "The advance is necessity at arbitrary cut profiles and the complete fixed-charge weak local iff. The proof excludes negative residuals and opens a cut to exclude two zeros when there is no positive residual; it completes #71's fixed-face reduction for positive residuals. The saturated and highest-odd global families are established by #69. Local sufficiency of mixed uniform plateaux with 0 < a < π/2 already follows from #67's supporting WilsonPlateauStability.actual_plateau_bound and #71's relative continuity.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/71",
+      "relationship": "The credited link chart, relative angle continuity, signed interior scalar classifier and positive-residual face equivalence are reused. WilsonInterior.interior_localMin_iff already supplies the strict threshold and both directions for entirely interior profiles on an arbitrary finite index type."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/69",
+      "relationship": "Classifies global minimizing curvatures, including full saturation and the highest-odd sector with one zero residual or two complementary residuals, and proves the complementary identity there. It selects the globally minimizing cut count in ordinary sectors, using #65 and #68. These global families are prior cases of the local test."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/67",
+      "relationship": "The supporting WilsonPlateauStability.actual_plateau_bound applies to a uniform mixed plateau without the selected #67 theorem's global certification. At 0 < a < π/2, choosing the cut-displacement bound δ = sin a gives positive coefficients sin a/2 for inward deficits and cos a/5 for squared residual deviations. #71's relative angle continuity makes these angle bounds hold in a link neighborhood of the same charge, already giving local sufficiency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+      "relationship": "The transitive #65 bundle supplies the Wilson action in curvature coordinates, the pair-energy identity GlobalWilson.sum_pair, and the prefix reconstruction used in #71's based link chart."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "#40 supplies the principal branch and integer charge, and #10 (https://github.com/MuncleUscles/yang-mills/pull/10) supplies the periodic link, plaquette and action model. Both are credited transitive dependencies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/70",
+      "relationship": "#70's charge-preserving variations and #71's interior classifier already use the three-angle descent at the uniform π/2 threshold. The present boundary descent opens one π angle at a profile with two zero residuals."
+    },
+    {
+      "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+      "relationship": "Lluís Eriksson's v1 Lemma 3.1 uses complementary pairs, convexity, and the instability of a large angle alongside multiple small angles in nonnegative global optimization."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1512.04266v2",
+      "relationship": "Delabays, Coletta and Jacquod's Theorem IV.1 gives uniform differences in equal-frequency cycle stability. Mehta and Kastner (https://arxiv.org/abs/1010.5335, Section 2, Theorem 1) characterize periodic odd-length cosine minima by uniform effective differences with positive cosine. #71 records these related cycle criteria."
+    }
+  ],
+  "research_direction": "Exact finite-volume Wilson action stability at fixed geometric topological charge",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/71",
+        "title": "Classify signed interior Wilson minima and reduce positive-residual cut faces",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The sole direct formal dependency. Uses the positive-residual face equivalence from its selected WilsonClassification.result in both directions. Its based link chart and arbitrary finite-index interior classifier supply the no-positive-residual transfer and the residual-subtype classification, respectively.",
+        "priority_evidence": "Credited pr-71-20bdc05c56b1-f9f318304726; merged at de08bc3f."
+      }
+    ],
+    "discovery_basis": "Transfer an arbitrarily small positive amount from a cut angle to exclude negative residuals, and open a cut toward two zero angles to exclude a minimum with multiple zero residuals and no positive residual. For zero or one residual, superadditivity on the fixed-sum deficit simplex gives sufficiency. With a positive residual, keep the old cut labels fixed, restrict to the residual subtype and fill omitted coordinates with π. The residual sum (2n−k)π, where k is the cut count, rules out a single positive residual and forces the exact complementary face when there are two residuals at a minimum. With at least three, apply #71's interior scalar classifier to the restricted box."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-branch-cut-local-minima.json",
+    "reproduce": "Run the pinned Yang–Mills Policy v6 isolated verifier on WilsonCutScalar.cut_localMin_iff with credited dependency pr-71-20bdc05c56b1-f9f318304726 and its exact #65/#40/#10 closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-71-20bdc05c56b1-f9f318304726",
+      "use": "Projects the positive-residual face equivalence from the selected WilsonClassification.result and composes it with the exact residual-profile test. Also applies WilsonInterior.interior_localMin_iff to the subtype of residual plaquette labels.",
+      "importance": "The face equivalence accounts for nearby fields that move inward at old cut plaquettes. The restricted interior theorem supplies necessity and sufficiency for every residual count at least three."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with AI assistance formalized the boundary descents, zero-or-one residual sufficiency, continuous residual restriction and filling, and exact complementary-pair face. The proof composes these with the credited #71 chart and interior classification."
+  },
+  "limitations": "Finite classical two-dimensional square U(1) tori, at a base field with a principal angle equal to π and relative to its exact integer charge sector. The result gives a weak local curvature criterion, not a strict link-local or global minimization theorem. It does not classify gauge or holonomy classes or establish a quantum or continuum result or a four-dimensional mass gap."
+}
