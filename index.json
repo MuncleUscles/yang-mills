@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Classify signed interior Wilson minima and reduce positive-residual cut faces",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-65-cd9dee8cbacc-0c6a75ea8e2f"
       ],
       "report": "reports/pr-71-20bdc05c56b1-f9f318304726.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48697507522",
-      "updatedAt": "2026-12-11T02:41:57.218Z",
+      "updatedAt": "2026-12-11T02:42:02.672Z",
       "commentId": 7607534496,
       "needsResume": true
     },
