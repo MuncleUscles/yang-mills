@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact common-closure minima for Wilson charge sectors on the square torus",
+  "claim": "WilsonInterface.result concerns periodic L-by-L U(1) links with L >= 2, N = L^2, principal plaquette angles in (-pi, pi], geometric charge Q, and Wilson action S = sum_x (1-cos(theta_x)). Write C_q for the sector Q = q and c(U) for the number of pi plaquettes of U. In the full product topology of links, U is in closure(C_q) exactly when -N < 2q <= N and Q(U)-c(U) <= q <= Q(U). For eligible integers p < q, set m = max(-p,q) and d = q-p. For 0 <= k <= 2m let F(k) = 2k + (N-k)(1-cos((2m-k)pi/(N-k))), with F(N) = 2N when k = N. The Wilson action on closure(C_p) intersect closure(C_q) attains min_{d <= k <= 2m} F(k). The charge-m sector attains the unrestricted minimum min_{0 <= k <= 2m} F(k). The common-closure minimum is at least this ground value, and equality holds exactly when an index k >= d still realizes it.",
+  "novelty": "The lift is based at the specified ambient link field, including its flat-link information: U R(a(t)-a) approaches U even when U has a different principal-branch charge from the approaching sector. The incidence condition then identifies the exact cut constraint for two distinct closures, and minimizing after reserving those cuts gives the trimmed #65 candidate list. Credited #74 transfers a single negative sector's sharp infimum and gives its attainment criterion; the common-closure minimum and its comparison with the positive ground value depend on two charges. At L = 2 the intersection of the charge -1 and +1 closures has action minimum 4, although the infimum in the charge -1 sector of #74 is 7/2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/1bf2762de2e20b5333dc42689246def2a70ab814/research/submissions/u1-wilson-global-minimum-nonnegative-charge.json",
+      "relationship": "Credited pr-65-cd9dee8cbacc-0c6a75ea8e2f: GlobalWilson.result supplies the attained positive ground value, and the supporting prefix realization and scalar fixed-sum minimum are reused. The #10 link model and #40 charge quantization are transitive."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/1bf2762de2e20b5333dc42689246def2a70ab814/research/submissions/u1-wilson-charged-local-minima.json",
+      "relationship": "Credited #71: fixed-sector continuity of principal angles and a based continuous prefix lift. The ambient limit here can have a different principal-branch charge; the construction uses a closed lift of the limiting plaquettes as its base."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/1bf2762de2e20b5333dc42689246def2a70ab814/research/submissions/u1-wilson-branch-cut-local-minima.json",
+      "relationship": "Credited #73: classifies weak local minima within one fixed charge sector at cut plaquettes. This classifies closure incidence for arbitrary links and optimizes on the intersection of two closures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/acd7f042db017340a58129e63b5bba4f14b92026/research/submissions/u1-wilson-negative-charge-infimum.json",
+      "relationship": "Credited pr-74-53c3f3120470-f81f9b4d2e6c, exact reviewed head 53c3f3120470139c74139c99b8d619dff8f2b4a2, WilsonNegativeCharge.result: single-sector feasibility and exact negative infimum and attainment. Fixed-sum interpolation and prefix lifting are shared ingredients. Neither this theorem nor its supporting four-plaquette example is used as a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/1bf2762de2e20b5333dc42689246def2a70ab814/research/submissions/u1-wilson-charge-minimizer-curvatures.json",
+      "relationship": "Credited #69 describes the minimizing curvatures of nonnegative sectors, using #68's reduction of the unrestricted candidate list. Here the number of upper cuts is restricted before minimization."
+    },
+    {
+      "reference": "https://arxiv.org/html/2411.11593v1#S2",
+      "relationship": "Dürr and Rouenhoff, sections 1–2: the same finite-volume U(1) charge sectors, homogeneous configurations and action barriers supply the physical setting."
+    },
+    {
+      "reference": "https://arxiv.org/html/2412.15136v2",
+      "relationship": "Berglund, Medvedev and Simpson, equation (2.4): communication height minimizes a maximum along continuous paths in the cosine-energy landscape. The common-closure minimum is a pointwise threshold."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1010.5335",
+      "relationship": "Mehta and Kastner, sections 2 and 4: stationary points, their energies and Hessians on a periodic XY ring. The closure calculation concerns all ambient link configurations, regardless of stationarity."
+    }
+  ],
+  "research_direction": "Ambient incidence and exact common-closure Wilson minima for finite-volume geometric charge sectors.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/1bf2762de2e20b5333dc42689246def2a70ab814/research/submissions/u1-wilson-global-minimum-nonnegative-charge.json",
+        "title": "Exact Wilson action minimum in every nonnegative U(1) charge sector on the square torus",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The selected theorem supplies the global attained ground baseline. Supporting scalar minimization and the periodic prefix construction supply the exact residual minimum and the realizing links.",
+        "priority_evidence": "Exact credited pr-65-cd9dee8cbacc-0c6a75ea8e2f, artifact SHA-256 3858d9b10d4c0813c8f2778308d7587744b0915ffc7d08f430787225dec36e14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/1bf2762de2e20b5333dc42689246def2a70ab814/research/submissions/u1-wilson-charged-local-minima.json",
+        "title": "Classify signed interior Wilson minima and reduce positive-residual cut faces",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The prior based prefix construction is generalized to a closed lift of an ambient limit, using zero-sum displacement from that lift.",
+        "priority_evidence": "Canonical credited #71, with supporting declarations WilsonBranch.lift, lift_base and lift_continuous."
+      }
+    ],
+    "discovery_basis": "Project the compact graph of closed fixed-sum angle lifts and approach each lift by an interior fixed-sum interpolation based at the given links. Flipping exactly q-p upper cuts turns the q-lift into a p-lift and leaves an explicit residual optimization. The scope was compared with the canonical track records and the cited literature; no general priority claim is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-charge-sector-closure-minimum.json",
+    "reproduce": "Select WilsonInterface.result in the version-two Lean artifact. Use the pinned Yang–Mills Policy v6 verifier with credited pr-65-cd9dee8cbacc-0c6a75ea8e2f and its exact #40/#10 ancestry. The proof and reduced #65 reference were checked in an isolated Lean trust-zero compile/export diagnostic. A production run requires its own eligible exact Git head and six-checker receipt."
+  },
+  "dependencies": [
+    {
+      "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+      "use": "GlobalWilson.result gives a link field of charge m, its least candidate value, and a lower bound against all charge-m fields. Supporting lemmas give the periodic prefix lift and the residual box minimum.",
+      "importance": "The selected theorem identifies the actual attained positive-sector value compared with the attained common-closure minimum. Its leastness is used to prove the inequality and the exact equality test for the trimmed list."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with an OpenCode research agent formalized the ambient closure incidence and the common-closure minimum. The preceding based lift and the selected positive-sector theorem and its supporting lemmas are credited above."
+  },
+  "limitations": "Finite classical square U(1) links with periodic boundary conditions and the stated principal branch. The theorem concerns a pointwise minimum on a common closure. It gives no path minimax or dynamical transition rate, Gibbs estimate, continuum limit, quantum theory or mass gap."
+}
