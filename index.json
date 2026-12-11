@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-73-6baf8d4b7785-c96fe9dd4202",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-71-20bdc05c56b1-f9f318304726",
+            "points": "66",
+            "reason": "Substantive reuse beyond routine infrastructure: the downstream proof projects the positive-residual face equivalence from the selected earlier result and composes it with its residual-profile classification. This controls nearby fixed-charge fields that move inward at existing cut plaquettes, not merely variations within the fixed face. It also applies the earlier arbitrary-finite-index interior classifier to the residual subtype for every residual count at least three, obtaining both necessity and sufficiency with the strict half-angle threshold. The based link-to-angle equivalence handles the no-positive-residual branch. Replacing these components would require substantial mathematical arguments, although related known cosine-minimum criteria and prior plateau sufficiency limit discovery credit."
+          }
+        ],
+        "reason": "Award two bands for demonstrated mathematical leverage. The downstream contribution adds boundary descents, small-residual cases, and restriction/filling arguments, so the evidence supports a genuine extension rather than mere duplication or artificial splitting. No circular attribution is evidenced. Multiple uses of the same earlier artifact are assessed together, not rewarded separately. The narrow extension and overlapping prior mathematics do not establish unusually strong band3 impact. Two bands transfer 66 points from the existing 100-point reserve; the remaining 34 return to the downstream contributor. The 400-point upfront payout and fixed 500-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-71-20bdc05c56b1-f9f318304726"
       ],
       "report": "reports/pr-73-6baf8d4b7785-c96fe9dd4202.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48743624574",
-      "updatedAt": "2026-12-11T08:41:53.301Z",
+      "updatedAt": "2026-12-11T08:41:59.443Z",
       "commentId": 7614399353,
       "needsResume": true
     },
