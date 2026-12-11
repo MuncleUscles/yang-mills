@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Classify signed interior Wilson minima and reduce positive-residual cut faces",
+  "research_direction": "Exact finite-volume Wilson action stability at fixed geometric topological charge",
+  "claim": "Let L ≥ 2 and n be a signed integer. In the fixed-charge sector of periodic square U(1) link fields, the principal plaquette angle map is continuous in the relative link topology, including at a cut plaquette. A field in this sector whose angles all lie in (−π, π) is a local Wilson minimum exactly when all angles equal 2πn/L² and 4|n| < L². If a base field has an angle strictly between 0 and π, local minimality in the sector is equivalent to local minimality of the scalar Wilson energy on the face keeping its π labels fixed. On the 3-by-3 torus, any field with all angles 4π/9 has strictly higher action than some charge-two field.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-charged-local-minima.json",
+    "reproduce": "Run the pinned Yang–Mills verifier on WilsonClassification.result with accepted dependency pr-65-cd9dee8cbacc-0c6a75ea8e2f and its closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+      "use": "Uses GlobalWilson.result for the attained charge-two sector minimum. Also reuses the bundle's prefix reconstruction, cosine pair identity and action identity.",
+      "importance": "Supplies the lower-action field for the charge-two comparison and the curvature realization for a continuous section through any given base field."
+    }
+  ],
+  "novelty": "The finite, signed classification is checked in the link topology against all nearby fields of the same charge. One based curvature chart gives both the interior theorem and the boundary results: fixed charge restores relative continuity at the principal cut, and a positive residual permits reduction to the fixed-cut face without assuming global minimality or stationarity. The scalar two- and three-angle mechanisms have counterparts in the cited cycle and lattice results. The charge-two comparison applies an already credited global formula.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "#10 (https://github.com/MuncleUscles/yang-mills/pull/10) supplies periodic link configurations, oriented plaquettes and the lattice action. #40 supplies the principal argument and U(1) Wilson weight, charge quantization and a charge-sector action lower bound. Both are transitive formal sources through #65."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+      "relationship": "U1Inst.result already proves homogeneous global minimality and a volume-independent link-distance estimate for |2πn/L²| ≤ 1/40. Uniform local minimality in that range is prior work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/69",
+      "relationship": "#69 uses fixed-sum pair comparisons and a third interior coordinate for nonnegative-charge global minimizing curvatures. #68 (https://github.com/MuncleUscles/yang-mills/pull/68) reduces the global minimum to at most two candidate evaluations. The supporting declarations of #67 (https://github.com/MuncleUscles/yang-mills/pull/67) give inward and quadratic penalties near mixed plateaux without assuming global minimality. Here the face test applies to arbitrary base profiles with a positive residual; the face itself may still admit descent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/70",
+      "relationship": "ChargedStability.result computes prescribed one-link increments at uniform curvature. Its +π/2 saddle uses the direction (−2,1,1) and increment 2 sin(t)(1−cos(t)), the same action identity up to direction reversal. Here the necessity starts from arbitrary interior fields and covers both charge signs."
+    },
+    {
+      "reference": "https://arxiv.org/html/2411.11593v1#S2",
+      "relationship": "Dürr and Rouenhoff, §2, Eq. (6), give the homogeneous U(1) link construction, citing Smit and Vink."
+    },
+    {
+      "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+      "relationship": "Eriksson's Lemma 3.1 separates two outer angles and excludes one outer angle t against r ≥ 2 equal inner angles u by cos(t) + cos(u)/r < 0 in a nonnegative global optimization. At r = 2 this matches the three-site second variation up to scaling."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1512.04266v2",
+      "relationship": "Delabays, Coletta and Jacquod, Theorem IV.1, give uniform differences 2πq/N in [−π/2, π/2] in the equal-frequency cycle's linear stability analysis; those differences have fixed sum 2πq and lift by prefix sums. Mehta and Kastner (https://arxiv.org/abs/1010.5335, §2, Theorem 1) characterize periodic odd-length cosine minima by uniform effective differences with positive cosine."
+    },
+    {
+      "reference": "https://arxiv.org/html/2112.12034v3#Thmtheorem8",
+      "relationship": "Sclosa, Theorem 8, treats completely degenerate zero-intrinsic-frequency Kuramoto equilibria, including cycles, with the same exact sign-changing energy difference sin(2t) − 2sin(t)."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/65",
+        "title": "Exact Wilson action minimum in every nonnegative U(1) charge sector on the square torus",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Sole direct formal dependency. Its prefix construction adapts mieayam9's finite-cyclic reconstruction in #56 (https://github.com/MuncleUscles/yang-mills/pull/56). The present proof uses it on angle differences through the given base field.",
+        "priority_evidence": "Credited pr-65-cd9dee8cbacc-0c6a75ea8e2f."
+      }
+    ],
+    "discovery_basis": "Pair transfers and a three-coordinate perturbation use exact cosine identities. On the closed half-angle box, averaging any unequal pair lowers the action at fixed sum, so compactness gives the uniform local sufficiency. At a cut, coordinatewise upper semicontinuity and the fixed sum bound each possible decrease. Restoring cut labels costs quadratically in their inward displacement; subtracting the total inward displacement from a positive residual saves linearly. For the charge-two comparison, the admissible candidate with three angles π and six angles π/6 has action below 7, while uniform 4π/9 has action above 7."
+  },
+  "limitations": "Classical finite two-dimensional square tori, with weak local minimality in a fixed-charge sector. The boundary theorem assumes a positive residual and reduces to a face test; it does not classify the residual configurations or the cases without a positive residual. The charge-two comparison takes a uniform reference field as input. No gauge or holonomy classes, quantum dynamics, continuum limit, or four-dimensional mass gap are established.",
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with AI assistance formalized the signed interior classifier, the based curvature chart and relative boundary continuity, the face reduction, and the charge-two comparison."
+  }
+}
