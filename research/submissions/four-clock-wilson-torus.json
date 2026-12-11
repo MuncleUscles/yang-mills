@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact four-clock Wilson heat-bath influence on the square torus",
+  "claim": "Fix a link of a periodic square Z/4 lattice (L>=3) with incident weights J>0 and K>=0. Vary one off-link in the J-plaquette. A common permutation maps both normalized Wilson conditionals to product laws, with equal TV ranges. The attained maximum (p-q)(p+q), p=az/(1+az), q=z/(a+z), a=exp(J), z=exp(K), peaks only at z=v+1/v, v=exp(J/3).",
+  "novelty": "Exact maximum over realizable phase pairs and the global peak.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/66",
+      "relationship": "Computes equilibrium plaquette-window TV."
+    }
+  ],
+  "research_direction": "Wilson heat-bath influence",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/64",
+        "title": "Exact anisotropic single-link influence for periodic binary Wilson gauge fields",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Adapts binary disjoint labels, realization and cancellation.",
+        "priority_evidence": "Credited merge 19b4ba09."
+      },
+      {
+        "reference": "https://doi.org/10.5281/zenodo.24501803",
+        "title": "A total-variation counterpart of the GHS inequality",
+        "authors": [
+          "Alexander Ross Cohen"
+        ],
+        "relationship": "The three-atom law gives the aligned fixed-pair TV and the local increase.",
+        "priority_evidence": "v1, Prop. 28; Online Resource 1, S13."
+      }
+    ],
+    "discovery_basis": "Compare four joint laws and factor the gap to the peak."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/four-clock-wilson-torus.json",
+    "reproduce": "Check the version-2 artifact with the pinned Yang-Mills Policy v6 isolated verifier; the selected theorem is ClockTorus.exact_influence_and_peak."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with GPT-6.2 Sol (OpenCode); geometry adapted from #64. Original work Apache-2.0."
+  },
+  "limitations": "Finite square tori; peak in exp(K). The log-weight and row sum are corollaries. No mixing or mass gap."
+}
