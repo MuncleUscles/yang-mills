@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact Wilson action infimum and attainment at negative geometric charge",
+  "claim": "WilsonNegativeCharge.result: On the periodic L-by-L U(1) link model with L >= 2, plaquette axes 0 and 1, N = L^2, principal angles in (-pi, pi], charge Q = sum_x theta_x/(2*pi), and Wilson action S = sum_x (1-cos(theta_x)), the sector Q = -n (n a natural magnitude) is nonempty exactly when 2n < N. In that range its sharp action infimum M is the least of 2k + (N-k)(1-cos((2n-k)pi/(N-k))) over natural 0 <= k <= 2n, the attained value at +n. The infimum is attained exactly when M = N(1-cos(2pi*n/N)); within the sector, a field attains M exactly when that equality holds and all its principal angles are -2pi*n/N.",
+  "novelty": "The credited local classifications #73 (WilsonCutScalar.cut_localMin_iff) and #71 (WilsonClassification.result) already imply that an attained minimum at Q = -n is cut-free and has uniform curvature with 4n < N. They give qualitative nonattainment at L = 2, Q = -1. The half-open principal branch prevents an attained positive minimum with a pi plaquette from being carried to a negative minimizer by sign reflection. Fixed-sum interpolation and the credited periodic prefix realization transfer the sharp global value to the negative sector. The proof gives the exact global test for attainment: the infimum equals the uniform action.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/4ff2ad1dade6e090266173f368bfeb110e9abefb/research/submissions/u1-2d-lattice-instantons.json",
+      "relationship": "Credited pr-54-691234838223-9796e13caa32, U1Inst.result: homogeneous attainment and quantitative stability for either sign at 80*pi*|Q| <= N. U1Inst.plaq_inst constructs homogeneous plaquette phases for arbitrary integer charge, giving the uniform field when its angle is in the principal range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/4ff2ad1dade6e090266173f368bfeb110e9abefb/research/submissions/u1-wilson-global-minimum-nonnegative-charge.json",
+      "relationship": "Credited pr-65-cd9dee8cbacc-0c6a75ea8e2f, GlobalWilson.result: direct proof dependency for the attained nonnegative minimum. Its prefix realization gives all candidate profiles, including the uniform endpoint k = 0 and the endpoint k = 2n with the remaining angles zero. It also supplies the scalar comparisons and the positive 2-by-2 calculation (costs 4, 7/2, 4); #10 and #40 are transitive."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/4ff2ad1dade6e090266173f368bfeb110e9abefb/research/submissions/u1-wilson-charge-two-candidate-minimum.json",
+      "relationship": "Credited pr-68-03c8fa7a7618-4c68723456b0: localizes the nonsaturated nonnegative minimum to at most two evaluations in the unsaturated count N-k and bounds the optimal saturation fraction within 1/N of its bulk formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/blob/4ff2ad1dade6e090266173f368bfeb110e9abefb/research/submissions/u1-wilson-charge-minimizer-curvatures.json",
+      "relationship": "Credited pr-69-07c90f0d413f-6713f3a50a11: nonnegative curvature classification, including the unique minimizing cut count in ordinary nonsaturated sectors, the highest-odd family with at most two non-cut plaquettes, and the third-coordinate obstruction. The attainment test is equivalent to zero minimizing cuts in ordinary sectors, and is impossible at highest odd charge."
+    },
+    {
+      "reference": "https://arxiv.org/html/2411.11593v1#S2",
+      "relationship": "Dürr and Rouenhoff, §2, Eq. (6): homogeneous U(1) links, citing J. Smit and J. C. Vink, Remnants of the Index Theorem on the Lattice, Nucl. Phys. B 286 (1987), 485–508, doi:10.1016/0550-3213(87)90451-2. The corresponding action is the uniform candidate."
+    },
+    {
+      "reference": "https://math.stackexchange.com/a/591800",
+      "relationship": "George Lowther, Dec. 4, 2013, Lemma 2: the nonnegative cosine comparison at total 2*pi (and above) for at least seven angles, with equality only at the profile uniform at total 2*pi."
+    },
+    {
+      "reference": "https://arxiv.org/html/2612.07169v1#S6.SS3",
+      "relationship": "Wu–Yang, §6.3, Eq. (6.6): use of the fixed-sum cosine pair identity in the small-total range, also credited by #65 and #69."
+    },
+    {
+      "reference": "https://airr.science/papers/ARR-2026-0HKECZ548X8PX92V/versions/v1/",
+      "relationship": "Lluís Eriksson, Lemma 3.1: nonnegative scalar plateau and complementary-pair comparisons, including the four-angle 7/2 scalar minimum at total 2*pi."
+    }
+  ],
+  "research_direction": "Exact finite-volume Wilson action optimization by geometric topological charge.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/f9550de5dd62100e40a01cc5a20fa4cd4c5c19fa/reports/pr-65-cd9dee8cbacc-0c6a75ea8e2f.json",
+        "title": "Exact Wilson action minimum in every nonnegative U(1) charge sector on the square torus",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Source of the attained nonnegative-sector minimum, periodic prefix lift, scalar comparison lemmas, and positive 2-by-2 candidate calculation.",
+        "priority_evidence": "Exact credited artifact 3858d9b10d4c0813c8f2778308d7587744b0915ffc7d08f430787225dec36e14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/blob/f9550de5dd62100e40a01cc5a20fa4cd4c5c19fa/reports/pr-69-07c90f0d413f-6713f3a50a11.json",
+        "title": "Classify all nonnegative-charge U(1) Wilson minimizer curvatures on the square torus",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Prior equality-case analysis, including use of a third interior coordinate to eliminate a complementary-pair obstruction.",
+        "priority_evidence": "Exact credited artifact 9270f90c612f7c6495c14fbc1f90d591aadc5d0ee16a79be1575be2bac07c2f8."
+      }
+    ],
+    "discovery_basis": "Interpolate toward the uniform profile inside each fixed-sum box so the sign-reflected value can be approached by genuine fields in the same half-open principal branch. Apply the credited scalar comparisons to characterize equality after reflection."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-negative-charge-infimum.json",
+    "reproduce": "Use the Yang–Mills Policy v6 verifier on the committed artifact with credited pr-65-cd9dee8cbacc-0c6a75ea8e2f and its exact #40/#10 ancestry. WilsonNegativeCharge.result is the selected export root. The supporting WilsonNegativeCharge.two_square_infimum was checked in the native trust-zero build and is not a selected export root. It specializes the result at L = 2, Q = -1 to the unattained infimum 7/2 (uniform action 4), using #65's positive calculation GlobalWilson.two_square_candidate."
+  },
+  "dependencies": [
+    {
+      "id": "pr-65-cd9dee8cbacc-0c6a75ea8e2f",
+      "use": "GlobalWilson.result supplies a positive-sector link field realizing the least candidate value and the lower bound against all positive-sector fields.",
+      "importance": "The lower bound extends by density to the closed scalar box, and reflection of the attaining curvature supplies the matching sharp bound in the negative sector."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with an OpenCode research agent formalized the signed-sector density transfer and attainment proof. The nonnegative minimum, scalar comparison lemmas, and periodic prefix reconstruction are credited to #65, with the earlier results cited above."
+  },
+  "limitations": "Finite periodic square U(1) links with L >= 2 and the specified principal branch. The result gives global action values and the curvature profile at attainment. Gauge and holonomy classes, Gibbs measures, quantum theory, and the continuum mass gap are outside its scope."
+}
