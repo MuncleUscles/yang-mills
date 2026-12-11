@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Classify fixed-charge U(1) Wilson local minima at the principal branch cut",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-71-20bdc05c56b1-f9f318304726"
       ],
       "report": "reports/pr-73-6baf8d4b7785-c96fe9dd4202.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/48743624574",
-      "updatedAt": "2026-12-11T08:40:29.333Z",
+      "updatedAt": "2026-12-11T08:40:35.401Z",
       "commentId": 7614399353,
       "needsResume": true
     },
