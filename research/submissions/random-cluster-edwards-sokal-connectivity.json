@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Edwards-Sokal random-cluster identity at q = 2: Ising correlation is exactly the connectivity probability",
+  "claim": "For a finite graph (vertices V, edges E with endpoints a e and b e, loops and parallel edges allowed) and 0 <= p <= 1, a spin configuration s : V -> Bool gets weight prod_e ((1 - p) + p * delta_e(s)), where delta_e(s) is 1 when the endpoints of e carry the same spin and 0 otherwise; with p = 1 - exp (-2K) each factor is exp (K * spin_u * spin_v) / exp (K), the ferromagnetic Ising factor up to a constant. The bundle proves: (1) the spin partition function equals the q = 2 random-cluster partition function sum over open-edge sets A of p^|A| (1 - p)^|E \\ A| 2^(number of connected components of A); (2) the correlation numerator sum_s spin_u spin_v weight(s) equals the random-cluster weight of exactly those A in which u and v are connected through open edges, so the correlation <sigma_u sigma_v> is exactly the random-cluster connectivity probability of u and v; (3) 0 <= <sigma_u sigma_v> <= 1 and <sigma_u sigma_u> = 1; (4) if no path in the full graph joins u to v then <sigma_u sigma_v> = 0; (5) the one-point function vanishes, sum_s spin_u weight(s) = 0, so finite volume has correlation without magnetization; (6) the partition function is at least 1.",
+  "novelty": "First random-cluster, percolation or connectivity-probability ground on this track. Checked live 2026-12-13 against the credited ledger checked 2026-12-13T04:47:55Z (37 yang-mills rows), the 49-entry changelog, all 82 open and merged yang-mills PRs and the research tree of 101 paths: keyword scans for random cluster, random-cluster, fortuin, kasteleyn, edwards-sokal, edwards sokal, percolation, connectivity probability, connected component and component count all return zero hits on the track, in the credited archive and in the changelog, and search-API checks for random cluster, fortuin kasteleyn, edwards sokal, percolation, connectivity probability, cluster model and component count all return zero. The only Ising, ferromagnetic and spin-correlation hits are our own parked Griffiths PR 82 and the closed heat-bath influence results pr-64 and pr-72 (single-link total variation, no cluster representation); the cluster-expansion hit is a mention inside credited pr-41 (Elitzur Gibbs states). The random-cluster model is also absent from the pinned Mathlib (the only Fortuin-Kasteleyn mention there is the FKG inequality in FourFunctions, a different statement). Adjacent work read and distinguished: parked PR 82 proves Griffiths' first inequality by a parity-subset expansion of multi-spin interactions; this result is the graph-component expansion, a different mechanism (spin assignments constant on open clusters are counted by 2^(components), and the disconnected case cancels by flipping the cluster of u), giving an exact identity between a spin correlation and a percolation connectivity probability rather than a sign inequality. No priority for the Edwards-Sokal coupling or the Fortuin-Kasteleyn representation is claimed.",
+  "prior_art": [
+    {
+      "reference": "C. M. Fortuin and P. W. Kasteleyn, On the random-cluster model I, Physica 57 (1972), 536-564",
+      "relationship": "Origin of the random-cluster representation of Potts and Ising models; classical prior art, formalized here at q = 2, not claimed as discovery."
+    },
+    {
+      "reference": "R. G. Edwards and A. D. Sokal, Generalization of the Fortuin-Kasteleyn-Swendsen-Wang representation and Monte Carlo algorithm, Physical Review D 38 (1988), 2009-2012",
+      "relationship": "The Edwards-Sokal joint spin-cluster coupling whose marginal identities are formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/82",
+      "relationship": "Our parked Griffiths first correlation inequality; parity-subset expansion, no graph components or connectivity probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem; gauge averaging, no random-cluster representation."
+    }
+  ],
+  "research_direction": "Random-cluster and percolation representations of lattice spin and gauge systems: connectivity identities as the kernel for phase-transition and correlation-decay arguments",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "C. M. Fortuin and P. W. Kasteleyn, On the random-cluster model I, Physica 57 (1972), 536-564",
+        "title": "On the random-cluster model I",
+        "authors": [
+          "C. M. Fortuin",
+          "P. W. Kasteleyn"
+        ],
+        "relationship": "Origin of the random-cluster representation formalized here at q = 2.",
+        "priority_evidence": "1972 journal publication."
+      },
+      {
+        "reference": "R. G. Edwards and A. D. Sokal, Generalization of the Fortuin-Kasteleyn-Swendsen-Wang representation and Monte Carlo algorithm, Physical Review D 38 (1988), 2009-2012",
+        "title": "Generalization of the Fortuin-Kasteleyn-Swendsen-Wang representation and Monte Carlo algorithm",
+        "authors": [
+          "R. G. Edwards",
+          "A. D. Sokal"
+        ],
+        "relationship": "Edwards-Sokal coupling behind the two marginal identities.",
+        "priority_evidence": "1988 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and all open and merged yang-mills PRs, found random-cluster and percolation ground completely untouched (zero hits for random cluster, fortuin, kasteleyn, edwards-sokal, percolation and connectivity probability), verified the bundle in exact rational arithmetic on 4,468 systems (exhaustive graphs on up to 4 vertices including loops at p in {0, 1/3, 1/2, 1}, and 300 random graphs on up to 7 vertices and 10 edges; 679,379 counted checks covering the partition identity, every correlation numerator against the connected-edge-set weight, the component count of every edge set, vanishing magnetization and the correlation bounds, zero mismatches), and proved the Lean statement by expanding every edge factor over open-edge sets, counting spin assignments constant on open clusters as a choice of spin per cluster, and cancelling the disconnected case by flipping the cluster of u. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/random-cluster-edwards-sokal-connectivity.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/random-cluster-edwards-sokal-connectivity.json --lean. The selected theorem is RandomCluster.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Fortuin-Kasteleyn random-cluster representation and the Edwards-Sokal coupling are attributed above; no priority for them is claimed."
+  },
+  "limitations": "q = 2 only: the general Potts random-cluster identity for q other than 2, FKG monotonicity of the connectivity probability in p, sharpness and any infinite-volume or phase-transition consequence are not proved. The graph is finite and abstract (edge endpoints as functions, loops and parallel edges allowed, no lattice geometry). The identification p = 1 - exp (-2K) with the exponential Ising weight is stated in the claim but not separately formalized; the proved weight is the Edwards-Sokal factor (1 - p) + p * delta_e."
+}
