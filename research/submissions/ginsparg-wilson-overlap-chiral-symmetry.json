@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Ginsparg-Wilson relation and overlap operator: lattice chiral symmetry, modified chirality projectors, index trace, zero-mode chirality and spectral circle",
+  "claim": "For a hermitian involution gamma (the chirality matrix gamma5), a gamma-hermitian matrix D (D-dagger = gamma D gamma, as a lattice Dirac operator is) and a nonzero real lattice spacing a satisfying the Ginsparg-Wilson relation gamma D + D gamma = a D gamma D, the modified chirality hat = gamma (1 - a D) is again a hermitian involution. The chiral projectors (1 +/- X)/2 of any hermitian involution X are complementary orthogonal hermitian idempotents, and the projectors of gamma and of hat intertwine through D: projPlus gamma * D = D * projMinus hat and projMinus gamma * D = D * projPlus hat, so D maps hat-chiral spinors to gamma-chiral spinors of the opposite handedness. The Luscher modified chiral transformation is an exact symmetry at operator level: ((1 - (a/2) D) gamma) D + D (gamma (1 - (a/2) D)) = 0. Also D + D-dagger = a D-dagger D = a D D-dagger, so 1 - a D is unitary. The index trace satisfies Tr hat = Tr gamma - a Tr (gamma D) and Tr (gamma (1 - (a/2) D)) = (Tr gamma + Tr hat)/2. Zero modes of D are preserved by gamma, satisfy hat v = gamma v, and split as v = (v + gamma v)/2 + (v - gamma v)/2 into zero modes of definite gamma chirality. Every eigenvalue lam of D on a nonzero vector lies on the Ginsparg-Wilson circle 2 Re lam = a |lam|^2, the circle through 0 with centre 1/a. Conversely the overlap form D = (1 + V)/a for a unitary V with gamma V gamma = V-dagger (in Neuberger's construction V = gamma sign H for the hermitian Wilson operator H) is gamma-hermitian, satisfies the Ginsparg-Wilson relation, and has 1 - a D = -V, so the whole bundle applies to the overlap operator.",
+  "novelty": "First fermion, Dirac-operator, chiral-symmetry or Ginsparg-Wilson ground on this track. Checked live 2026-12-13 against the credited ledger checked 2026-12-13T04:47:55Z (37 yang-mills rows), the 49-entry changelog, all 80 open and merged yang-mills PRs and the research tree of 101 paths: keyword scans for ginsparg, overlap operator, neuberger, exact chiral, chiral symmetry, chiral, gamma5, dirac, fermion, nielsen, ninomiya, index theorem, zero mode, spectral flow, sign function and modified chiral all return zero hits on the track, in the credited archive and in the changelog, and search-API checks for ginsparg, ginsparg wilson, overlap operator, neuberger, exact chiral, chiral symmetry, gamma5, dirac operator, fermion doubling, nielsen ninomiya, zero mode and modified chiral all return zero. Adjacent credited work read and distinguished: pr-40 proves U(1) plaquette topological charge quantisation with no fermions and no Dirac operator; pr-15 is centre symmetry of the gauge field; pr-52 is Osterwalder-Seiler reflection positivity of the gauge transfer matrix. The axial hits on the track are axial gauge fixing (pr-12 and descendants), not axial or chiral symmetry. The contribution is the finite-dimensional Ginsparg-Wilson package as one reusable statement: overlap construction, modified chirality involution, projector intertwining, exact modified chiral invariance, unitarity of 1 - a D, index trace identities, zero-mode chirality splitting and the spectral circle. No priority for the Ginsparg-Wilson relation, the overlap operator or exact lattice chiral symmetry is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.25.2649",
+      "relationship": "Origin of the Ginsparg-Wilson relation; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9802011",
+      "relationship": "Modified chiral transformation and exact lattice chiral symmetry from the Ginsparg-Wilson relation."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9801031",
+      "relationship": "Overlap Dirac operator satisfying the Ginsparg-Wilson relation."
+    },
+    {
+      "reference": "R. Narayanan and H. Neuberger, A construction of lattice chiral gauge theories, Nuclear Physics B 443 (1995), 305-385",
+      "relationship": "Overlap construction and index of the overlap operator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Credited U(1) topological charge quantisation; no fermions, Dirac operator or chiral symmetry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited nonabelian Osterwalder-Seiler reflection positivity; gauge transfer matrix, no fermion operator algebra."
+    }
+  ],
+  "research_direction": "Lattice fermions and exact chiral symmetry: Ginsparg-Wilson and overlap operators for lattice index theory, zero-mode counting and chiral gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.25.2649",
+        "title": "A remnant of chiral symmetry on the lattice",
+        "authors": [
+          "Paul H. Ginsparg",
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Origin of the Ginsparg-Wilson relation.",
+        "priority_evidence": "1982 journal publication."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/9802011",
+        "title": "Exact chiral symmetry on the lattice and the Ginsparg-Wilson relation",
+        "authors": [
+          "Martin Luscher"
+        ],
+        "relationship": "Exact modified chiral symmetry formalized here.",
+        "priority_evidence": "1998 journal publication."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/9801031",
+        "title": "More about exactly massless quarks on the lattice",
+        "authors": [
+          "Herbert Neuberger"
+        ],
+        "relationship": "Overlap operator construction formalized here in the form D = (1 + V)/a.",
+        "priority_evidence": "1998 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and all open and merged yang-mills PRs, found fermion and chiral-symmetry ground completely untouched (zero hits for ginsparg, overlap, chiral, dirac and fermion; axial hits are axial gauge fixing), verified every identity in exact rational arithmetic on overlap operators built from hermitian involution sign matrices (163 cases in dimension 2 and 4, five lattice spacings each, 21,778 counted checks including projector algebra, intertwining, modified chiral invariance, index traces and zero-mode chirality splitting, zero mismatches) plus 300 random complex cases checking the spectral circle numerically (2,390 checks, zero mismatches), and proved the Lean statement by operator algebra from the Ginsparg-Wilson relation and gamma-hermiticity, with the overlap converse proved from unitarity of V and gamma V gamma = V-dagger. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ginsparg-wilson-overlap-chiral-symmetry.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/ginsparg-wilson-overlap-chiral-symmetry.json --lean. The selected theorem is GinspargWilson.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Ginsparg-Wilson relation, overlap operator and exact lattice chiral symmetry are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Finite-dimensional matrix form only: gamma and, for the overlap construction, the unitary V are supplied, and the sign function of a hermitian Wilson operator H, its gauge-background dependence, locality of the overlap operator and doubler removal are not constructed or proved. The main bundle assumes the Ginsparg-Wilson relation and gamma-hermiticity as hypotheses; the overlap converse shows the standard construction satisfies them. The index statement is the trace identity Tr (gamma (1 - (a/2) D)) = (Tr gamma + Tr hat)/2 together with zero-mode chirality splitting; integrality of the index and equality with a difference of zero-mode dimensions are not proved. The spacing a is a nonzero real, not assumed positive, and the spectral circle is stated as 2 Re lam = a |lam|^2. No continuum limit, anomaly or chiral gauge theory consequence is claimed."
+}
