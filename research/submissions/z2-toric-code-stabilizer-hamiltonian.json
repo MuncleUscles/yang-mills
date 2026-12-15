@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Toric-code stabilizer Hamiltonian for Z/2 lattice Yang-Mills: commuting star and plaquette stabilizers, exact ground space and stoquasticity",
+  "claim": "For a finite cell complex with vertices V, links L, plaquettes P, vertex stars star v and plaquette boundaries bnd p (finsets of links) meeting in an even number of links for every v and p, Z/2 link configurations U : L -> Bool, plaquette holonomy signs hol p, star stabilizers A_v flipping every link in star v, plaquette stabilizers B_p multiplying by hol p, and the toric-code Hamiltonian H = sum_v (1 - A_v) + sum_p (1 - B_p) on real wavefunctions with the counting inner product, ToricStabilizer.result proves as one bundle: (1) every A_v and B_p is an involution; (2) star and plaquette stabilizers commute, as do star-star and plaquette-plaquette pairs; (3) H is self-adjoint; (4) the exact energy identity inner(psi, H psi) = sum_v (1/2) sum_U (psi U - psi (flip (star v) U))^2 + sum_p sum_U (1 - hol p U) (psi U)^2; (5) H is positive semidefinite with energy at most (2|V| + 2|P|) normSq psi; (6) the equal-amplitude flat state (1 on configurations with every hol p = 1, else 0) is a nonzero ground state, H flatState = 0, with normSq equal to the number of flat configurations and at least 1; (7) H psi = 0 if and only if A_v psi = psi for all v and B_p psi = psi for all p, equivalently psi is supported on flat configurations and constant along every star flip (gauge orbit); (8) a Wilson loop operator for a loop C meeting every star evenly preserves the ground space and is an involution; (9) H is stoquastic with exact entries: for U != T, H (delta T) U = -(number of vertices v with flip (star v) U = T) <= 0, and the diagonal H (delta U) U = (number of v with flip (star v) U != U) + sum_p (1 - hol p U). Link configurations, holonomies, star flips, Wilson loop operator and Hamiltonian are in the statement throughout.",
+  "novelty": "First toric-code, stabilizer-Hamiltonian, frustration-free or ground-space statement on this track: checked live 2026-12-15 against all 92 open and merged yang-mills PRs, the research tree (121 paths), changelog, bricks, archive and milestones: rokhsar, kivelson, frustration-free, anyon, topological order, topological degeneracy, surface code, stabilizer Hamiltonian, ground space, logical operator, equal amplitude and stoquastic return zero title/tree/search hits, slug zero; toric returns only pr-57, whose body mentions the square toric code cycle length in passing while proving single-flux support rigidity, with no Hamiltonian, stabilizer operator or ground space. Adjacent credited work read and distinguished: pr-86 (Kogut-Susskind Hamiltonian) has electric link-move Laplacian plus plaquette potential and trivial kernel when the potential is positive somewhere, while here the star terms are gauge-transformation flips and the kernel is exactly the flat gauge-orbit space, nonzero; pr-79 constructs the Gauss-law averaging projection, no Hamiltonian or ground space; pr-80 proves the Wilson-'t Hooft operator algebra, no stabilizer Hamiltonian; pr-67 is classical U(1) Wilson ground-state stability, no quantum ground space. This is the stabilizer kernel itself, on an arbitrary finite cell complex with the even star-plaquette incidence of a real lattice: commuting stabilizers, exact energy identity, flat equal-amplitude ground state, ground-space characterisation and stoquasticity that topological-degeneracy, anyon and code-distance work builds on. Figure searches (1,081,760 and 23,822, comma/plain/spaced) return nothing on this ground except spaced tokenisation hits on pr-1/pr-23. No priority for the toric code itself is claimed; the contribution is the exact finite bundle formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0003-4916(02)00018-0",
+      "relationship": "Kitaev 2003, fault-tolerant quantum computation by anyons; classical source for the toric-code stabilizer Hamiltonian, formalized here for finite Z/2 lattice gauge theory, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1063/1.1499754",
+      "relationship": "Dennis, Kitaev, Landahl and Preskill 2002, topological quantum memory; classical prior art for star and plaquette stabilizers and the ground space."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge theory; classical source for link variables and plaquette holonomies used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited Kogut-Susskind Hamiltonian; electric link-move Laplacian plus plaquette potential with trivial kernel in the stated regime, no star stabilizers or flat ground space."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/79",
+      "relationship": "Credited Gauss-law projection; gauge averaging projection, no Hamiltonian or ground-space characterisation."
+    }
+  ],
+  "research_direction": "Toric-code stabilizer Hamiltonian: commuting stabilizers, flat ground space and stoquasticity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0003-4916(02)00018-0",
+        "title": "Fault-tolerant quantum computation by anyons",
+        "authors": [
+          "A. Yu. Kitaev"
+        ],
+        "relationship": "Classical source for the toric-code stabilizer Hamiltonian, formalized here as an exact finite-complex bundle for Z/2 lattice gauge theory.",
+        "priority_evidence": "2003 Annals of Physics publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills: electric Laplacian and plaquette potential on the physical subspace",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited Hamiltonian ground on this track, distinguished in the novelty field; its plaquette potential sum_p (1 - hol p) convention was used as an exact anchor for the diagonal term here.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "We audited all 92 open and merged yang-mills PRs, the research tree (121 paths), changelog, bricks, archive and milestones on 2026-12-15 and found the stabilizer sector untouched: zero hits for rokhsar, frustration-free, anyon, topological order, stabilizer Hamiltonian, ground space, equal amplitude and stoquastic, toric only as a passing mention in pr-57, while credited pr-86 has the Kogut-Susskind electric Hamiltonian with trivial kernel, pr-79 the Gauss projection and pr-80 the Wilson-'t Hooft algebra, none with star stabilizers or a flat ground space. The statement contains link configurations, plaquette holonomies, gauge star flips, the Wilson loop operator and the Hamiltonian themselves. Verified in exact rational arithmetic before proving: 1,081,760 counted checks, zero mismatches, on the 2D torus at L=2, the cube, an abstract complex and a single-plaquette ring, covering commutation, involutions, self-adjointness, the energy identity and upper bound, stoquastic entries, the flat ground state and ground dimension equalling the flat gauge-orbit count where computed by rank, and validated against the credited pr-89 spanning-surface sums for the partition sum and Wilson numerator and the pr-86 plaquette-potential diagonal convention. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-toric-code-stabilizer-hamiltonian.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-toric-code-stabilizer-hamiltonian.json --lean. The selected theorem is ToricStabilizer.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The toric code and stabilizer Hamiltonian are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Z/2 gauge group only, real wavefunctions, on a finite abstract cell complex: stars and plaquette boundaries are supplied as link finsets with the even-incidence hypothesis stated, not constructed for a concrete 4D torus. The ground space is characterised as flat-supported gauge-orbit-constant wavefunctions, but its dimension is not counted in the theorem (no Betti-number or topological-degeneracy formula), and no spectral gap, anyon braiding, code distance, threshold or mass-gap consequence is proved. The energy upper bound (2|V| + 2|P|) is crude. Nonabelian stabilizers need representation and Haar data not stated here."
+}
