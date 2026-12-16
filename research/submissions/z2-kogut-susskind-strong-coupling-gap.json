@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Z/2 Kogut-Susskind Hamiltonian strong-coupling gap: sharp Poincare bound, exact trial energies, orthogonal separation 2(a-b|P|)",
+  "claim": "For n Z/2 links (configurations U : List Bool of length n), a finite list P of simple plaquette boundaries (each boundary list has a head link occurring nowhere else in it, so a single electric flip reverses its holonomy sign), and couplings a,b >= 0, KS.result formalizes the Kogut-Susskind Hamiltonian ham = a * (electric flip Laplacian sum_l (f(U)-f(flip_l U))) + b * (magnetic plaquette potential sum_p (1-hol_p(U))) * f on rational wavefunctions with the uniform-average inner product, and proves as one bundle: (1) the sharp electric Poincare/Efron-Stein inequality 4*Var(f) <= elec(f) := sum_l avg (f-f o flip_l)^2 for every wavefunction f; (2) avg of the plaquette potential is exactly |P|; (3) the constant electric-vacuum trial state has exact energy quad = b|P|, where quad(f)=a*elec(f)/2+b*avg(pot*f^2); (4) quad(f) >= 2a*Var(f) for every f; (5) quad is the exact Hamiltonian form: avg(f * ham f) = quad(f); (6) for n>=1 the single-link sign state is a unit mean-zero trial state with Var=1, elec=4 (so (1) is sharp) and exact energy 2a+b|P|; (7) near-ground rigidity: every unit f0 with quad(f0) <= b|P| satisfies 2a*Var(f0) <= b|P|; (8) the strong-coupling orthogonal gap: every unit f orthogonal to such an f0 satisfies quad(f) >= 2a-b|P|, i.e. quad(f)-b|P| >= 2(a-b|P|), a strictly positive separation above the trial ground energy whenever b|P| < a. Link configurations, plaquette holonomies, the electric Laplacian, the magnetic potential and the Hamiltonian itself are in the statement throughout. With the usual Kogut-Susskind identification a=g^2/2, b=1/g^2 the gap condition reads 2|P| < g^4, the finite-volume strong-coupling regime.",
+  "novelty": "First quantitative Hamiltonian spectral-gap statement on this track, closing the gap named in the limitations of credited pr-86, which defines the finite-group Kogut-Susskind Hamiltonian and proves physical-subspace invariance, self-adjointness, the quadratic form and trivial kernel, but states explicitly that no quantitative gap bound is proved and trivial kernel is not a mass-gap estimate. Checked live 2026-12-16: the evidence index (63 entries, 58 credited), all 58 credited submission records read at content level, and all 14 open PRs. Content searches over credited claims: poincare 0, efron 0, rayleigh 0, trial 0, kogut only pr-86, hamiltonian only pr-86 and an axial-gauge mention, spectral gap only the finite-abelian transfer-matrix records pr-44/pr-47/pr-48. GitHub search API on the repository: poincare 0, efron 0, variance+hamiltonian 0; spectral gap returns pr-44/pr-47/pr-48 and invalid pr-91 (Perron-Frobenius transfer-matrix clustering, rejected on a record-format error, not credited, and a Euclidean transfer statement rather than a Hamiltonian gap); kogut returns pr-86 plus open stock pr-93 (toric-code stabilizer Hamiltonian, exact ground space, no Kogut-Susskind electric Laplacian or gap bound) and pr-94 (Rokhsar-Kivelson parent Hamiltonian, square-root Gibbs ground state, no gap bound), and the remaining open stock pr-92/pr-95/pr-96/pr-97/pr-98 (Schwinger-Dyson, decimation, spatial Markov, Gibbs variational, twisted disorder) states no Hamiltonian gap. The research-note pr-17 gives a nonformal strong-coupling transfer-matrix mass-gap bound by a Dobrushin argument; this is the formal Hamiltonian counterpart with exact constants and sharpness anchors. No priority for the Kogut-Susskind Hamiltonian, the Efron-Stein inequality or strong-coupling gaps themselves is claimed; the contribution is the exact finite Z/2 bundle formalized as one reusable statement, with pr-86 definitions restated and specialized, not imported.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut-Susskind Hamiltonian formulation of lattice gauge theory; classical prior art, formalized and bounded here for Z/2, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge theory; classical source for link variables and plaquette holonomies."
+    },
+    {
+      "reference": "https://doi.org/10.1214/aos/1176345462",
+      "relationship": "Efron-Stein variance inequality (ANOVA decomposition); classical source for the sharp electric Poincare bound 4 Var <= elec on the Boolean cube of link configurations."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder-Seiler rigorous strong-coupling lattice gauge theory; classical context for strong-coupling gap/confinement control."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian on the physical subspace; defines the Hamiltonian and trivial kernel, states no quantitative gap bound in its limitations. Definitions restated and specialized to Z/2 here, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited research note with a nonformal strong-coupling transfer-matrix mass-gap bound; Euclidean transfer route, not a formal Hamiltonian variational gap."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: quantitative strong-coupling spectral gap for the Kogut-Susskind Hamiltonian from the sharp electric Poincare inequality",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "J. B. Kogut",
+          "L. Susskind"
+        ],
+        "relationship": "Origin of the Hamiltonian formulation whose Z/2 strong-coupling gap is bounded here.",
+        "priority_evidence": "1975 Physical Review D publication, DOI above."
+      },
+      {
+        "reference": "https://doi.org/10.1214/aos/1176345462",
+        "title": "The Jackknife Estimate of Variance",
+        "authors": [
+          "B. Efron",
+          "C. Stein"
+        ],
+        "relationship": "Classical Efron-Stein/ANOVA variance decomposition behind the sharp bound 4 Var(f) <= sum_l avg (f-f o flip_l)^2.",
+        "priority_evidence": "1981 Annals of Statistics publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills: electric Laplacian and plaquette potential on the physical subspace",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Adjacent credited Hamiltonian ground on this track; its limitations name the missing quantitative gap bound proved here for Z/2.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-16."
+      }
+    ],
+    "discovery_basis": "We audited the evidence index (63 entries, 58 credited), all 58 credited submission records at content level, and all 14 open PRs on 2026-12-16, and found the Hamiltonian gap sector untouched: credited pr-86 defines the Kogut-Susskind Hamiltonian but explicitly leaves the quantitative gap unproved, transfer-matrix gap records are finite-abelian Euclidean statements, and open Hamiltonian stock (toric-code pr-93, Rokhsar-Kivelson pr-94) states ground spaces without a Kogut-Susskind gap bound. The proof route is the sharp Efron-Stein inequality for the electric flip Laplacian (equality on single-link sign states), exact trial energies b|P| and 2a+b|P|, near-ground rigidity 2a Var(f0) <= b|P|, and a centered Cauchy-Schwarz step giving (mean f)^2 <= Var(f0) for f orthogonal to a near-ground unit f0, hence quad(f) >= 2a-b|P|. Verified before proving in exact rational arithmetic: 18,000 counted checks, zero mismatches, over 2,000 random finite plaquette complexes (1-6 links, up to 6 simple plaquettes) and random rational wavefunctions and couplings, covering the Poincare bound, avg pot = |P|, potential bounds, both trial energies, the Hamiltonian form identity, self-adjointness on random pairs, quad >= 2a Var and centered Cauchy-Schwarz. The Lean source is core-only (no imports), compiles under Lean 4.36.0 with --trust=0, and #print axioms KS.result gives exactly [propext, Classical.choice, Quot.sound]. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-kogut-susskind-strong-coupling-gap.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-kogut-susskind-strong-coupling-gap.json --lean. The selected theorem is KS.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Kogut-Susskind Hamiltonian and Efron-Stein inequality are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Z/2 gauge group only, finite volume, on an abstract finite plaquette complex: plaquette boundaries are supplied as link-index lists with a non-repeated head link, not constructed for a concrete 4D torus, and no sites, Bianchi structure or Gauss-law physical-subspace restriction is formalized (the bound holds for all wavefunctions, hence in particular on any physical subspace, and the constant trial state is gauge invariant). Wavefunctions and couplings are rational; the inequalities are exact and extend to real wavefunctions by density/continuity, but that extension and eigenvalue existence are not formalized: the gap is stated variationally for every unit near-ground f0 with quad(f0) <= b|P|, which includes a true ground state where one exists. The separation 2(a-b|P|) is positive only in the volume-dependent strong-coupling regime b|P| < a (2|P| < g^4 under a=g^2/2, b=1/g^2); it is not uniform in volume, proves no infinite-volume or continuum mass gap, and does not address SU(N) or the Clay problem. The constants are sharp for the electric Poincare step and the two trial energies, but the orthogonal separation is not claimed optimal for the full Hamiltonian at fixed plaquette complex."
+}
