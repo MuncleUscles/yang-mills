@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Spatial Markov property and multilevel Wilson estimator for Z/2 lattice Yang-Mills: conditional independence, exact variance gain, DLR resampling",
+  "claim": "Finite cell complex (stars/boundaries even), Z/2 links U, act=sum_p hol p, wt=exp(be act), links partitioned interior I, boundary B, exterior E, no plaquette meeting both I and E. inW=exp(be sum over plaquettes meeting I), outW over the rest; cAvg B A U = Gibbs average of A over resampling non-boundary links; kern resamples I given the rest. Markov.result proves: wt=inW*outW with inW exterior-invariant, outW interior-invariant; exterior-invariant A has cAvg B A equal to the interior-flip ratio of inW*A over inW, dually exterior C, and cAvg B (A*C)=cAvg B A*cAvg B C (conditional independence given boundary); cAvg depends only on boundary links, is bounded by 1 for bounded A, expt(H*cAvg B A)=expt(H*A) for boundary-measurable H; var A=var(cAvg B A)+expt((A-cAvg B A)^2), so the multilevel Wilson estimator is unbiased, exact variance gain 1-expt(cAvg^2), gauge invariant for even loops; kern has detailed balance and Gibbs stationarity (DLR).",
+  "novelty": "First spatial Markov / conditional independence / multilevel / DLR statement on this track: checked live 2026-12-15 against all 95 yang-mills and 164 p-vs-np PRs, trees (121/220 paths), changelog, bricks, archive, milestones: spatial markov, conditional independence, multilevel, luscher-weisz, sublattice averaging, dlr, gibbs specification zero yang hits (multilevel ledger hits are WHIR/HSS elsewhere; conditional expectation only pr-90). pr-41 Gibbs, pr-64 heat bath, pr-85 duality, pr-89 surface sums (anchor), pr-92 loop equations, pr-95 decimation state none of this. No priority for the Markov property or multilevel method claimed.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/0109020",
+      "relationship": "Luscher and Weisz 2001, multilevel computation in lattice gauge theory; classical source for sublattice averaging, formalized here exactly for finite Z/2, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited strong-coupling surface expansion; partition and Wilson surface sums used as exact anchors here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited Metropolis kernel; single-link sampler, no conditional independence or multilevel estimator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/95",
+      "relationship": "Parked decimation renormalization; integrates out links, states no boundary conditional independence or DLR kernel."
+    }
+  ],
+  "research_direction": "Spatial Markov property, multilevel Wilson estimation and DLR resampling",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/0109020",
+        "title": "Computation of the action spectrum in lattice gauge theories",
+        "authors": [
+          "Martin Luscher",
+          "Peter Weisz"
+        ],
+        "relationship": "Classical multilevel source, formalized here exactly for finite Z/2.",
+        "priority_evidence": "2001 arXiv hep-lat/0109020, JHEP 11 (2001) 025."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Surface sums used as exact anchors.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Audited 95 yang-mills and 164 p-vs-np PRs, trees, changelog, bricks, archive, milestones 2026-12-15: zero yang hits for spatial markov, conditional independence, multilevel, dlr. Exact rational arithmetic before proving: 722,798 checks, zero mismatches, torus, cube, abstract complex, ring, strip over separated partitions: factorisation, ratios, conditional independence, boundary-only dependence, unbiasedness, variance gain, gauge invariance, DLR row sum, detailed balance, stationarity, idempotence, against pr-89 surface sums; non-separated ring shows separation is load-bearing. No credited declarations imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-spatial-markov-multilevel-wilson.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-spatial-markov-multilevel-wilson.json --lean. The selected theorem is Markov.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The spatial Markov, multilevel and DLR constructions are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Z/2 only, finite abstract complex, supplied stars, boundaries, partition and separation, not SU(N) on a 4D torus. No exponential clustering rate, lower bound on variance gain, continuum limit or mass-gap consequence. DLR kernel resamples the interior only; nonabelian conditional densities need Haar/representation data not stated."
+}
