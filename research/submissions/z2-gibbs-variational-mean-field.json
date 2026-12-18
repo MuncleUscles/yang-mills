@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Gibbs variational principle and mean-field bound for Z/2 lattice Yang-Mills: relative entropy, Donsker-Varadhan, Wilson cosh identity",
+  "claim": "Finite cell complex (stars/boundaries even), Z/2 links U, act=sum_p hol p, wt=exp(be act), psum its sum, gibbs=wt/psum, ent Shannon entropy, kl relative entropy to gibbs, prodM the product measure with link magnetisations m, binEnt binary entropy, tilt the exponentially tilted Gibbs measure. Variational.result proves: for every probability mu, kl mu = log psum - be*mean_mu act - ent mu, kl mu >= 0, so ent mu + be*mean_mu act <= log psum (Gibbs variational principle), 0 <= ent mu <= |L| log 2; ent gibbs = log psum - be*<act>, |log psum - |L| log 2| <= |be| |P|, gibbs positive, normalised, gauge invariant; for |m e|<1, prodM is a probability, mean prodM (loop C) = prod_{e in C} m e, mean prodM act = sum_p prod_{e in bd p} m e, ent prodM = sum_e binEnt (m e), hence the mean-field bound sum_e binEnt (m e) + be*sum_p prod_{e in bd p} m e <= log psum, with 0 <= binEnt x <= log 2 for |x|<=1; Donsker-Varadhan: mean_mu A - kl mu <= log <exp A> for every observable A, with equality at tilt; and <exp(t loop C)> = cosh t + sinh t <loop C>, |<loop C>| <= 1.",
+  "novelty": "First variational / relative-entropy / mean-field statement on this track: checked live 2026-12-15 against all 96 yang-mills and 164 p-vs-np PRs, trees (121/220 paths), changelog, bricks, archive, milestones: variational, relative entropy, kullback, mean field, entropy, bogoliubov, donsker zero yang hits (free energy only pr-92 convexity and pr-74 U(1) action infimum, read in full). pr-41 Gibbs, pr-85 duality, pr-89 surface sums (anchor), pr-90 Metropolis, pr-92 loop equations, pr-95 decimation, pr-96 spatial Markov state none of this. No priority for the variational principle, Donsker-Varadhan formula or mean-field method claimed.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Donsker%E2%80%93Varadhan_variational_formula",
+      "relationship": "Classical Donsker-Varadhan variational formula and Gibbs variational principle; formalized here exactly for finite Z/2 lattice gauge theory, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited strong-coupling surface expansion; partition and Wilson surface sums used as exact anchors here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/92",
+      "relationship": "Parked Schwinger-Dyson loop equations; free-energy convexity and variance identity, no entropy, relative entropy or variational bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/95",
+      "relationship": "Parked decimation renormalization; blocked effective action, no trial-measure variational principle or mean-field bound."
+    }
+  ],
+  "research_direction": "Gibbs variational principle, mean-field bounds and Donsker-Varadhan for lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Donsker%E2%80%93Varadhan_variational_formula",
+        "title": "Donsker-Varadhan variational formula",
+        "authors": [
+          "Monroe D. Donsker",
+          "S. R. S. Varadhan"
+        ],
+        "relationship": "Classical variational formula, formalized here exactly for finite Z/2.",
+        "priority_evidence": "Donsker and Varadhan, asymptotic evaluation of certain Markov process expectations, Comm. Pure Appl. Math. 28 (1975)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Surface sums used as exact anchors.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Audited 96 yang-mills and 164 p-vs-np PRs, trees, changelog, bricks, archive, milestones 2026-12-15: zero yang hits for variational, relative entropy, mean field, entropy, bogoliubov, donsker. Exact rational and 40-digit decimal arithmetic before proving: 253,750 checks, zero mismatches, torus, cube, abstract complex, ring, strip: relative-entropy identity and termwise bound, variational and mean-field bounds, product-measure loop/action means and entropy, Donsker-Varadhan inequality and tilted equality, Wilson cosh identity, gauge invariance, against pr-89 surface sums. No credited declarations imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-gibbs-variational-mean-field.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-gibbs-variational-mean-field.json --lean. The selected theorem is Variational.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The variational, Donsker-Varadhan and mean-field constructions are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Z/2 only, finite abstract complex, supplied stars and boundaries, not SU(N) on a 4D torus. Mean-field bound is for product trial measures with |m e|<1 and is not optimised over m; no self-consistency equation, phase-transition, continuum-limit or mass-gap consequence. Nonabelian trial measures need Haar/representation data not stated."
+}
