@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Transfer operator is block-diagonal in electric-flux sectors",
+  "claim": "TransferFlux.result works on pr-48's finite-abelian character fields (Char, Site, ChField, divFree, wt, coef), pr-50's straight winding loop axl and pr-51's flux and fdirs, imported as declared dependencies. It defines the temporal transfer operator T c on wavefunctions over spatial link configurations from pr-44's temporal kernel (restated on those types), the shift operator S b, the cut shift cut nu g multiplying direction-nu links crossing the slice x_nu = 0 by g, the character mode psi chi, and mode f, the sum of winding loops with prescribed flux vector f. For every finite abelian G, every n and L >= 1 it proves five things. (1) S b (T c F) = T c (S b F) for every shift b, because the temporal plaquette, hence the kernel, is invariant under simultaneous shift of both slices. (2) Block-diagonality: if F is a joint eigenfunction of all cut shifts with eigenvalues lam nu g, then T c F is a joint eigenfunction with the same eigenvalues, so transfer evolution cannot move amplitude between electric-flux sectors. (3) psi chi is in the sector labelled by its flux: S (cut nu g) (psi chi) = chi_g(flux chi nu 0, g) * psi chi. (4) Every prescribed flux vector f is attained: mode f is divergence-free, flux (mode f) nu 0 = f nu for every nu, and wt (mode f) = L * |fdirs (mode f)| exactly. (5) pr-51's sector suppression |coef c chi| <= rho^(L*|fdirs chi|) * |coef c 0| under its dominance hypotheses. Consequence: electric flux is an exact operator selection rule for the transfer matrix, the sector eigenvalues and their rho^(kL) suppression are properties of invariant blocks, and by (4) that suppression exponent kL cannot be improved for any number k of nonzero-flux directions, closing both gaps pr-51's limitations name.",
+  "novelty": "pr-51 divergence-free-flux-sectors proves flux conservation and the rho^(kL) coefficient bound; its limitations say: 'this record does not prove that the transfer matrix is block-diagonal in flux sectors as an operator, nor relate sector eigenvalues to Polyakov-loop correlators or a string tension' and 'Sharpness (4) is shown only for one nonzero-flux direction, not for every k >= 2.' This record closes the operator statement and the every-k sharpness on pr-51's own definitions. Nearest credited neighbours: pr-44 finite-abelian-transfer-matrix computes the temporal kernel spectrum and positivity but defines no shift operator, no sector and no commutation; pr-80 Wilson-'t Hooft operator algebra proves commutation of Wilson and 't Hooft operators on an abstract graph and repeats pr-51's block-diagonal gap in its novelty section, with no transfer operator; pr-57 single-flux-sector-support-rigidity classifies low-weight supports in one prescribed sector, with no operator statement and no multi-direction attainment; pr-48 and pr-50 bound coefficients through weight and supply the winding loop. A full-text sweep on 2026-12-14 of the 49 credited submission records and 48 credited artifacts on the research branch (head cc6c1e7ab3847efcad00919a739ae237c1024a51) finds 'block-diagonal' only in pr-51's limitations and pr-80's novelty sentence repeating it, and no cut-shift, sector-preservation or prescribed-flux-vector statement. Issue searches: 'block-diagonal' and 'block diagonal' return only PR #51, 'prescribed flux vector' returns none, 'flux sharpness every' returns only #51. The 12 open PRs (#86, #85, #84, #83, #82, #81, #79, #78, #77, #76, #30, #26) contain no transfer-sector statement; #79 is Gauss-law projection and #86 a Hamiltonian construction, adjacent infrastructure. The mathematics is classical lattice gauge theory; no priority is claimed, only the operator form and every-k sharpness on this ledger's definitions.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/3-540-11559-5",
+      "relationship": "E. Seiler, Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics, Lecture Notes in Physics 159, Springer (1982). Standard reference for transfer matrices, reflection positivity and electric-flux sectors in lattice gauge theory."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+      "relationship": "Accepted track contribution divergence-free-flux-sectors (PR #51). Imported dependency: flux, fdirs and the rho^(kL) suppression. Its limitations name the operator block-diagonality and every-k sharpness gaps this record closes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+      "relationship": "Accepted track contribution finite-abelian-transfer-matrix (PR #44). Defines the temporal transfer kernel and its exact spectrum; the kernel is restated here on pr-48 types. It has no shift operator or sector statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Accepted track contribution Wilson-'t Hooft operator algebra (PR #80). Nearest operator neighbour: Wilson and 't Hooft commutation on an abstract graph, no transfer operator; its novelty section repeats the block-diagonal gap."
+    }
+  ],
+  "research_direction": "Electric-flux sector decomposition of the finite-abelian transfer operator and sharp sector suppression",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+        "title": "Divergence-free character fields conserve electric flux; k nonzero flux directions force weight at least kL",
+        "authors": [
+          "MuncleUscles (pr-51)"
+        ],
+        "relationship": "Supplies flux, fdirs and the sector suppression imported here; its limitations name the gaps closed.",
+        "priority_evidence": "Credited formal contribution on the Yang-Mills ledger (PR #51), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+        "title": "Transfer-matrix positivity for finite abelian lattice Yang-Mills in any dimension: exact spectrum of the temporal kernel",
+        "authors": [
+          "MuncleUscles (pr-44)"
+        ],
+        "relationship": "Supplies the temporal transfer kernel restated here.",
+        "priority_evidence": "Credited formal contribution on the Yang-Mills ledger (PR #44), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-14 the credited yang-mills submission records were read for limitation gaps; pr-51 names operator block-diagonality in flux sectors and sharpness for every k >= 2 as not proved, and no credited record or open PR states either. The proof was written against pr-48, pr-50 and pr-51 definitions imported by bundle hash, and checked as a replica in Lean 4.36.0 with the dependency surface restated and named stand-in axioms for Mathlib Finset/Fintype lemmas and credited lemmas."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/transfer-flux-sector-block-diagonal.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/transfer-flux-sector-block-diagonal.json --lean (dependencies pr-48, pr-50, pr-51 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-48-85de04491aad-42011e693c3c",
+      "use": "Char, Site, ChField, ev, divc, divFree, wt, coef and the weight-sum lemma wS define the character fields every statement uses.",
+      "importance": "Essential: the sector labels and suppression are pr-48's objects."
+    },
+    {
+      "id": "pr-50-4f5af2a3ca52-2ac13d2d475f",
+      "use": "The straight winding loop axl with axl_df, axl_app, axl_wt and divc_sum builds the prescribed-flux mode and its exact weight.",
+      "importance": "Essential for every-k sharpness: mode f is the sum of pr-50 winding loops."
+    },
+    {
+      "id": "pr-51-9099fc4edf99-caea3addd7ed",
+      "use": "flux, fdirs, axl_flux and Flux.result clause (3), the rho^(kL) sector suppression paired in the result.",
+      "importance": "Essential: this record closes the two gaps pr-51's limitations name, on its definitions."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "contributions": "The shift and cut-shift operators, kernel shift invariance, sector preservation, character-mode sector identification, prescribed-flux mode construction with exact weight, the Lean proofs and this record were produced by an AI agent acting for the wallet holder, who directed the submission. The character-field model is pr-48's, the winding loop pr-50's, flux sectors pr-51's and the temporal kernel pr-44's. No third-party code was copied."
+  },
+  "limitations": "Finite abelian gauge groups and finite volume only; no U(1), SU(N), nonabelian or continuum statement, and no mass gap. The transfer operator is the temporal-plaquette kernel only, as in pr-44; spatial plaquette weights are not included. Sector preservation is stated for joint eigenfunctions of the cut shifts and character modes are identified with their flux sector; a full orthogonal decomposition of the wavefunction space into sectors, Polyakov-loop correlators and string tension are not formalized. The rho <= 1 dominance hypothesis is assumed as in pr-51, not derived. The official verifier check has not yet run on this exact artifact; it was checked as a Lean 4.36.0 replica with the dependency surface restated and named stand-in axioms for Mathlib Finset/Fintype lemmas and credited lemmas (wS, divc_sum, axl_df, axl_app, axl_wt, axl_flux, Flux.result)."
+}
