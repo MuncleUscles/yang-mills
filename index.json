@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-117-62278dc23de6-75008221c68d",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-113-4e076326595b-6e6002f3d467",
+            "points": "40",
+            "reason": "Substantive infrastructure reuse is demonstrated: the parallel-to-sequential equality uses the earlier sweep and update definitions; parallel Gibbs stationarity invokes sw_ex; and parallel reversibility invokes sw_adjoint together with the downstream reverse-order equality. These are actual proof steps, not merely imports or citations. However, the reused results are classical, replaceable Metropolis composition infrastructure, warranting modest infrastructure credit rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The remaining 80 points return to the downstream contributor; the upfront 480-point payout and fixed 600-point total remain unchanged. The redundant pairing with SW.result under And.left adds no impact credit. The evidence shows a meaningful sequential-to-parallel extension, without establishing artificial splitting or circular attribution; overlapping definitions and consequences receive no separate awards. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-113-4e076326595b-6e6002f3d467"
       ],
       "report": "reports/pr-117-62278dc23de6-75008221c68d.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/50596608922",
-      "updatedAt": "2026-12-20T07:47:56.201Z",
+      "updatedAt": "2026-12-20T07:48:02.022Z",
       "commentId": 7882629502,
       "needsResume": true
     },
