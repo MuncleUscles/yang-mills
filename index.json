@@ -20,7 +20,35 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-116-de7527dc30b6-becfe150e5a2",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-48-85de04491aad-42011e693c3c",
+            "points": "20",
+            "reason": "The character-field definitions provide the common mathematical interface for the downstream operator, character modes and prescribed-flux witnesses. Its weight-sum lemma wS is used to establish exact support weight. This is useful, replaceable infrastructure; the earlier girth and spectral-gap results are not credited merely for being paired into the proof."
+          },
+          {
+            "band": 1,
+            "id": "pr-50-4f5af2a3ca52-2ac13d2d475f",
+            "points": "20",
+            "reason": "The downstream prescribed-flux mode is explicitly constructed as a sum of this artifact's winding loops. The proofs use axl_app, axl_df, axl_wt and divc_sum to establish directional support, divergence freedom and exact weight. This is concrete reuse of a working construction, distinct from the base definitions, but remains replaceable classical infrastructure."
+          },
+          {
+            "band": 1,
+            "id": "pr-51-9099fc4edf99-caea3addd7ed",
+            "points": "20",
+            "reason": "Its flux definition is used substantively to identify character-mode cut-shift eigenvalues, and axl_flux establishes attainment of every prescribed flux vector. Its fdirs definition also connects the constructed modes to their exact support weight. These uses justify modest infrastructure impact independently of the suppression estimate, whose unchanged repetition receives no additional credit."
+          }
+        ],
+        "reason": "Award three band1 allocations for distinct, demonstrated infrastructure uses, totaling 60 points from the downstream result's existing reserve. The mathematics is known and replaceable, so no discovery credit or higher band is justified. Discarded conjunction pairings, citations and dependency declarations receive no credit. The evidence shows a substantive extension using existing constructions, not circular attribution; overlapping inherited statements are not counted again. Allocation is independent of contributor identities. The fixed 300-point budget and existing 240-point upfront payout remain unchanged, with no recursive propagation and no reserve remaining."
+      },
       "dependencies": [
         "pr-48-85de04491aad-42011e693c3c",
         "pr-50-4f5af2a3ca52-2ac13d2d475f",
@@ -28,7 +56,7 @@
       ],
       "report": "reports/pr-116-de7527dc30b6-becfe150e5a2.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/50591992818",
-      "updatedAt": "2026-12-20T06:56:57.730Z",
+      "updatedAt": "2026-12-20T06:57:03.598Z",
       "commentId": 7881990973,
       "needsResume": true
     },
