@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Checkerboard parallel Metropolis sweep for Z/2 Yang-Mills is reversible and Gibbs-stationary",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-117-62278dc23de6-75008221c68d.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/50596608922",
-      "updatedAt": "2026-12-20T07:39:52.566Z",
+      "updatedAt": "2026-12-20T07:39:56.692Z",
       "commentId": 7882629502,
       "needsResume": true
     },
