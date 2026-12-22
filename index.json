@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact nonabelian m x n rectangle Wilson-loop law: the two-parameter area law missing from #104's 1 x n strip, at every coupling",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-118-4b233bbccf40-433026b65376.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51101041612",
-      "updatedAt": "2026-12-22T16:00:12.391Z",
+      "updatedAt": "2026-12-22T16:00:19.392Z",
       "commentId": 7957497151,
       "needsResume": true
     },
