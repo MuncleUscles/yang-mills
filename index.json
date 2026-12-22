@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Volume-uniform Dobrushin contraction for pr-102's Z/2 heat-bath: rate 1-(1-alpha)/n, alpha = t*sum m_ij, closing its volume-dependent gap",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "320",
+      "awardBudget": "400",
+      "initialPaid": "320",
+      "impactReserve": "80",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-102-6db939f41f11-a17759768523"
       ],
       "report": "reports/pr-120-e20c8b1e77d9-036a523d626c.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51115063968",
-      "updatedAt": "2026-12-22T17:12:33.247Z",
+      "updatedAt": "2026-12-22T17:12:39.506Z",
       "commentId": 7959575393,
       "needsResume": true
     },
