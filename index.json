@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-119-3377ae6e2d4e-75e8870e704d",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-117-62278dc23de6-75008221c68d",
+            "points": "20",
+            "reason": "Concrete mathematical reuse is demonstrated: full_eq applies the earlier parallel-to-sequential update identity at each colour class, and full_adj applies its parallel-update self-adjointness at each induction step. The downstream sweep is built from its par definition, and the colouring and obstruction statements use its Indep predicate. This supplies useful, replaceable classical infrastructure rather than discovery-level impact, supporting band1 but not band2 or band3."
+          }
+        ],
+        "reason": "The earlier abstract one-class update results and the downstream torus colouring have distinct mathematical roles; the evidence supports meaningful reuse rather than citation-only dependence, artificial splitting, circular attribution or duplicated awards. Multiple uses of the same infrastructure receive one allocation, with no recursive credit to its dependencies. Allocate 20 points from the existing 60-point reserve and return the remaining 40 to the downstream contributor. The 240-point upfront payout and fixed 300-point total budget remain unchanged."
+      },
       "dependencies": [
         "pr-117-62278dc23de6-75008221c68d"
       ],
       "report": "reports/pr-119-3377ae6e2d4e-75e8870e704d.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51110066214",
-      "updatedAt": "2026-12-22T16:49:30.847Z",
+      "updatedAt": "2026-12-22T16:49:36.572Z",
       "commentId": 7958837304,
       "needsResume": true
     },
