@@ -13,15 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact eigenvalues of #106's nonabelian transfer kernel on Wilson-loop observables: (w_phi/w_1)^|C| per step, and #106's S3 rate 1/7 proved",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "The finalized registration transaction failed execution.",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-125-c196229d688e-9bf10eec137f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51194061024",
-      "updatedAt": "2026-12-22T23:13:19.066Z",
+      "updatedAt": "2026-12-22T23:13:22.550Z",
       "commentId": 7971234424,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-124-471d3c2a780a-2469daf75f5e",
