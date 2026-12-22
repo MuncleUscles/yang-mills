@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-118-4b233bbccf40-433026b65376",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-104-2c7f82bd4053-4399a6f184f9",
+            "points": "20",
+            "reason": "Concrete proof reuse goes beyond imports or citations: top_row applies the earlier Stokes and top-link bijection clauses to integrate each added row, norm_eq uses its exact strip law, and the final rectangle bounds invoke its normalized-decay and probability-decay clauses after flattening. This saves genuine formal proof work. However, the reused mathematics is classical, replaceable infrastructure, so the award is modest infrastructure impact, not discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the downstream result's existing 60-point reserve. The rectangle proof adds row induction, conjugation absorption and flattening, so the evidence supports meaningful extension rather than mere duplication. The earlier artifact is standalone and the dependency is one-way; no circular attribution or artificial splitting is demonstrated. Its definitions and multiple reused clauses are assessed as one infrastructure contribution, not separate awards. There is insufficient evidence for a higher band. The remaining 40 reserve points return to the downstream contributor; the 240-point upfront payout and fixed 300-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-104-2c7f82bd4053-4399a6f184f9"
       ],
       "report": "reports/pr-118-4b233bbccf40-433026b65376.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51101041612",
-      "updatedAt": "2026-12-22T16:08:55.996Z",
+      "updatedAt": "2026-12-22T16:09:03.942Z",
       "commentId": 7957497151,
       "needsResume": true
     },
