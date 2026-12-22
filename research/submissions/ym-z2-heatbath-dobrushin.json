@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Volume-uniform Dobrushin contraction for pr-102's Z/2 heat-bath: rate 1-(1-alpha)/n, alpha = t*sum m_ij, closing its volume-dependent gap",
+  "claim": "Dob.result works on pr-102's Z/2 Wilson heat-bath (imported dependency): configurations U:List Bool of length n>=1, plaquette lists P, rational 0<=t<1 (t=tanh beta), conditional q, update up, random scan sc, iterates itr, Gibbs mean m and variance mv. mij P i j counts plaquettes containing links i and j, isum n P i = sum_{j<>i} mij P i j, rt n alpha = 1-(1-alpha)/n and th t m = ((1+t)^m-(1-t)^m)/((1+t)^m+(1-t)^m) = tanh(m beta). Hypotheses: f U - f(flip_j U) <= c_j for all j and U, and t*isum n P i <= alpha for every link i. It proves: (1) |itr k f U - m f| <= rt^k * sum_j c_j, using pr-102's stationarity m(itr k f) = m f; (2) mv(itr k f) <= (rt^k * sum c)^2, using pr-102's mean-square identity; (3) q_i(U) - q_i(flip_j U) <= th t (mij) <= mij*t for every U; (4) one random-scan step maps the bounds c to lc c, lc c j = (sum_{i<>j} (c_j + t mij c_i))/n; (5) Dobrushin contraction sum lc c <= rt * sum c; (6) itr k f U - itr k f V <= rt^k * sum c for all U, V; (7) every rational eigenvalue l of sc with a nonconstant rational eigenfunction has |l| <= rt, so the gap per step is at least (1-alpha)/n; (8) anchor: on the periodic side-3 torus in d=2 (tor 2 3, 18 links), isum = 6 = 6(d-1) for every link, so alpha = 6t < 1 for t < 1/6. The rate depends only on alpha, not on |P| or the volume: per sweep of n steps the contraction is at most exp(-(1-alpha)), whereas pr-102's gap ((1-t)/(1+t))^|P|/n is exponentially small in the volume.",
+  "novelty": "pr-102's limitations state that its gap is 'explicit but crude, volume-dependent, not Dobrushin volume-independent'. This record closes that named gap on pr-102's own kernel with an argument new to the ledger, Dobrushin oscillation contraction: the one-site oscillation transfer, the cross-ratio influence bound tanh(m beta) by induction over the plaquette list, the column-sum contraction and the eigenvalue corollary. pr-102 uses a Poincare/Efron-Stein route and pr-106 a Doeblin route, and both rates degrade with the volume. It also formalizes, for Z/2, the influence bound of Theorem 3(1) of the credited note pr-17 (not Lean-verified there), with the count 6(d-1) checked at d=2; pr-17 states no dynamical gap, its 3(3) is a transfer-matrix gap. pr-64 and pr-72 compute exact single-link influences on concrete tori but prove no contraction, mixing or gap. Search 2026-12-22: 117 PRs, none with Dobrushin, oscillation, contraction or volume-independent mixing except the limitations quoted. The method is classical (Dobrushin 1970; Georgii Ch. 8). No priority is claimed for it, only its formal proof on this ledger's heat-bath.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 Wilson heat-bath dynamics (dependency). Its limitations name the volume-dependent, non-Dobrushin gap closed here; its stationarity and mean-square identity are cited in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited research note. Its Theorem 3(1), the Dobrushin influence sum bound 6(d-1) tanh, is formalized here for Z/2 (count checked at d=2). Its 3(2) covariance decay and 3(3) transfer-matrix gap are not."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/64",
+      "relationship": "Credited exact single-link influence on the periodic Z/2 torus, tanh(2 beta)/2 per neighbour. It is sharper than the bound used here, but it states no contraction or mixing."
+    },
+    {
+      "reference": "https://doi.org/10.1137/1115049",
+      "relationship": "R. L. Dobrushin, Prescribing a system of random variables by conditional distributions, Theory Probab. Appl. 15 (1970): the influence-matrix uniqueness and contraction criterion that is formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1515/9783110250329",
+      "relationship": "H.-O. Georgii, Gibbs Measures and Phase Transitions, 2nd ed., de Gruyter 2011, Chapter 8: the textbook Dobrushin condition and oscillation contraction."
+    }
+  ],
+  "research_direction": "Volume-uniform mixing of lattice gauge heat-bath dynamics: Dobrushin oscillation contraction and spectral gap in the strong-coupling regime",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+        "title": "Z/2 Wilson heat-bath dynamics: Dirichlet identity, explicit spectral gap and geometric mixing",
+        "authors": [
+          "QdanF (pr-102)"
+        ],
+        "relationship": "Supplies the heat-bath kernel, Gibbs mean and variance imported here. Its limitations name the gap closed.",
+        "priority_evidence": "Credited formal contribution on the Yang-Mills ledger (PR #102), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+        "title": "Classical vacua moduli, Wilson Hessian nullity, and transfer-matrix spectral bounds",
+        "authors": [
+          "Amarudinn (pr-17)"
+        ],
+        "relationship": "Theorem 3(1), the Dobrushin influence sum bound, is formalized for Z/2; pr-17 states no dynamical gap.",
+        "priority_evidence": "Credited research note on the Yang-Mills ledger (PR #17)."
+      },
+      {
+        "reference": "https://doi.org/10.1137/1115049",
+        "title": "Prescribing a system of random variables by conditional distributions",
+        "authors": [
+          "R. L. Dobrushin"
+        ],
+        "relationship": "Classical source of the Dobrushin influence condition and contraction.",
+        "priority_evidence": "Theory of Probability and its Applications 15(3), 458-486 (1970)."
+      }
+    ],
+    "discovery_basis": "2026-12-22: pr-102's limitations name a volume-dependent, non-Dobrushin gap, and pr-17 Theorem 3 is not formal. A search of all 117 PRs found no Dobrushin or volume-uniform mixing record. Written in core Lean 4.36.0 with no imports (as pr-102) against pr-102's definitions by bundle hash; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-z2-heatbath-dobrushin.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-z2-heatbath-dobrushin.json --lean (dependency pr-102 fetched by exact bundle hash; no imports)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6db939f41f11-a17759768523",
+      "use": "pr-102's definitions (fl, sm, sb, w, q, up, sc, itr, m, mv) state every clause. Its result supplies stationarity m(itr k f) = m f for clause (1) and the mean-square identity for clause (2), and uf, wp, mm and muConst enter the contraction proof.",
+      "importance": "Essential: the contraction is proved for pr-102's exact heat-bath kernel and closes the volume-dependence limitation that pr-102 names."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The oscillation-transfer and cross-ratio influence lemmas, the Dobrushin contraction, the mixing, variance and eigenvalue corollaries, the torus plaquette construction and anchors, the Lean proofs and this record were produced by an AI agent (Claude) acting for the wallet holder, who directed the submission. The heat-bath kernel and Gibbs functionals are pr-102's, and the Dobrushin method is classical and attributed above. No third-party code was copied."
+  },
+  "limitations": "Z/2 only, finite volume, pr-102's abstract plaquette complex (link lists). The torus enters only through one computed anchor, d=2 with side 3. The general d-dimensional count 6(d-1), in particular d=4, is not proved here. The same check for d=3 (count 12 for all 81 links) compiles in Lean, but it was left out of the bundle because one independent proof checker exceeded its 4 GB limit on it. Rational t, with t = tanh beta stated as in pr-102, not formalized. The influence bound tanh(m beta) is the abstract-complex bound; on the torus pr-64 shows the exact neighbour coefficient is tanh(2 beta)/2, so alpha = 6(d-1)t is not sharp there and the Dobrushin regime 6(d-1)t < 1 is not optimal. Clause (7) covers rational eigenpairs only; the operator statement is the oscillation contraction (4)-(6), and the extension to real eigenvalues is not formalized. The contraction is for the dynamics. It is not Theorem 3(2) or 3(3) of pr-17 (Gibbs covariance decay, transfer-matrix gap) and not a Hamiltonian mass gap. It holds only in the strong-coupling regime alpha < 1, and it gives nothing about infinite volume, the continuum limit, SU(N) or the Clay problem."
+}
