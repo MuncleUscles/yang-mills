@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Faddeev-Popov gauge fixing on an arbitrary rooted spanning tree: the root-path holonomy bijection onto pr-103's star variables, for any finite group",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-123-560ab468445f-0107355e23a4.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51138461625",
-      "updatedAt": "2026-12-22T18:52:57.526Z",
+      "updatedAt": "2026-12-22T18:53:03.743Z",
       "commentId": 7963085022,
       "needsResume": true
     },
