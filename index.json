@@ -20,13 +20,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-123-560ab468445f-0107355e23a4",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-103-4f2bbd602318-78960231f717",
+            "points": "26",
+            "reason": "Substantive proof reuse is demonstrated: the downstream proof applies the earlier Faddeev-Popov identity to F composed with ofStar, transports unique fixing and the fibre count through the tree/star triviality equivalence, and uses the earlier Wilson-weight invariance result after intertwining the gauge actions. These applications avoid re-proving useful counting and invariance infrastructure. However, the reused mathematics is classical and readily replaceable by direct counting arguments, supporting modest infrastructure impact rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "The general-tree bijection and rank-induction arguments genuinely extend the star-variable setting, so the reuse is not merely citation, duplication, or artificial splitting. The supplied proofs show a one-way dependency, with no circular attribution demonstrated. Award one band, paying 26 points from the existing 80-point reserve; the remaining 54 points return to the downstream contributor. The existing 320-point upfront payment and fixed 400-point total remain unchanged. No recursive propagation or additional award is justified."
+      },
       "dependencies": [
         "pr-103-4f2bbd602318-78960231f717"
       ],
       "report": "reports/pr-123-560ab468445f-0107355e23a4.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51138461625",
-      "updatedAt": "2026-12-22T18:58:03.354Z",
+      "updatedAt": "2026-12-22T18:58:12.465Z",
       "commentId": 7963085022,
       "needsResume": true
     },
