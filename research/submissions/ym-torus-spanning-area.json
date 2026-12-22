@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact minimal spanning area min(RT, L^2-RT) on the concrete d-torus: discharges #89's area hypothesis, giving its Z/2 area law on the 4D torus",
+  "claim": "TorusArea.result builds the concrete periodic torus and supplies the missing area hypothesis of credited pr-89, a declared dependency. Sites are (ZMod L)^(n+2), so d = n+2 >= 2 (the 4D torus at n = 2), with L >= 2. Plaquettes are (x, mu < nu), and bnd gives their four links (x, mu), (x+e_mu, nu), (x+e_nu, mu), (x, nu). loop n L R T is pr-89's own boundary of the flat R x T rectangle of (0,1)-plaquettes at transverse coordinate 0, and area L R T = min(R*T, L*L - R*T). For R, T <= L and real t it proves: (1) pr-89's area law on this torus, unconditionally: for 0 <= t <= 1, |wilsonNum bnd t loop| <= partSum bnd t * 2^|P| * t^(area L R T); (2) every plaquette surface whose pr-89 boundary is the loop has at least area L R T plaquettes; (3) some spanning surface has exactly that many: the flat rectangle (RT) or its in-plane complement (L^2 - RT), the wrap-around minimiser once RT > L^2/2; (4) for every region S of the 2D torus, every surface with the boundary of the flat surface over S has at least min(|S|, L^2 - |S|) plaquettes. So area L R T is the exact minimal spanning area. Exhaustive enumeration of spanning surfaces (d = 2, L = 2..5; d = 3, L = 2; all R, T <= L) matches it.",
+  "novelty": "New argument: a mod-2 projection proof of the exact minimal area on the concrete torus. Pair a surface's boundary with the 1-cochains gh, gv, which pick the horizontal and vertical links over one square of the (0,1)-plane at every transverse position. A (0,rho)- or (1,rho)-plaquette with rho >= 2 meets them in two links over the same square, so mod 2 the (0,1)-plaquettes counted over each square satisfy the 2D boundary relations of the loop. Two surfaces with the same boundary then differ, after projection, by a mod-2 2D cycle, and on the connected 2D torus that is all squares or none. So the projected count is the rectangle or its complement, which gives |A| >= min(RT, L^2 - RT). The flat rectangle and its complement attain it, since the whole flat plane is a closed surface. Gap closed: pr-89's area law (clause 5) assumes 'every surface spanning W has area at least a', and its limitations say 'plaquette boundaries are supplied as link finsets, not constructed for a concrete 4D torus'. No record supplies that hypothesis. pr-89 is the consumer; the lower bound, the attainment and the torus construction are new. #42 and #47 compute 2D Wilson loops by characters, with no surfaces in d > 2. #53 is a 2D U(1) isoperimetry and #85 is Wegner duality. A 2026-12-22 search of all 121 PRs for minimal area, spanning, isoperimetry and area hypothesis found no such result. The geometry is classical (Wilson 1974); no priority is claimed for the mod-2 homology fact.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited Z/2 strong-coupling surface expansion and conditional area law (pr-89). Imported dependency: its boundary, partSum, wilsonNum and result clause 5 are used. Its limitation names the concrete-torus boundary gap closed here."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson, Confinement of quarks (1974): lattice gauge theory and the strong-coupling area law with minimal spanning surfaces."
+    },
+    {
+      "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+      "relationship": "Kogut, An introduction to lattice gauge theory and spin systems (1979): strong-coupling expansions and the area law in terms of minimal surfaces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited exact finite-abelian 2D Wilson loops on the torus by character expansion, with wrap-around. 2D only and no spanning-surface minimisation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/85",
+      "relationship": "Credited Wegner Z/2 duality on an abstract complex. It has no minimal-area statement and is not used here."
+    }
+  ],
+  "research_direction": "Confinement diagnostics: unconditional strong-coupling area law for Z/2 Wilson loops on the concrete 4D torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+        "authors": [
+          "PASdeco (pr-89)"
+        ],
+        "relationship": "Supplies boundary, partSum, wilsonNum and the conditional area law discharged here.",
+        "priority_evidence": "Credited formal contribution on the yang-mills ledger (PR #89, 400 points), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Classical strong-coupling area law with the minimal spanning area as exponent.",
+        "priority_evidence": "Phys. Rev. D 10 (1974) 2445."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 pr-89's area hypothesis and its 'not constructed for a concrete 4D torus' limitation were open, with no PR on minimal spanning area. The proof uses pr-89's definitions by bundle hash, compiles in Lean 4.36.0 with Mathlib fc4f59e5, and depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-torus-spanning-area.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-torus-spanning-area.json --lean (dependency pr-89 fetched by exact bundle hash). Theorem TorusArea.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-89-b37a503a37d7-062e8407761e",
+      "use": "boundary, partSum and wilsonNum are pr-89's, applied to the concrete torus plaquettes bnd. result's clause 5, cited first in the root proof, gives the area law once the new lower bound supplies its hypothesis with a = min(RT, L^2-RT).",
+      "importance": "Essential: the record discharges the area hypothesis of pr-89's area law on pr-89's own definitions, closing the concrete-torus gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the torus construction, the cochain-pairing projection argument, the 2D constancy step, the attainment by flat surfaces, the Lean proofs and this record. The surface expansion and the conditional area law are pr-89's. The geometry is classical (Wilson), as attributed above. No third-party code was copied."
+  },
+  "limitations": "Z/2 only, through pr-89's expansion. The resulting bound is weak: pr-89's prefactor 2^|P| counts all plaquette subsets, with |P| = L^d d(d-1)/2, so the bound is nontrivial only for t below about 2^(-|P|/a). It gives exponential decay in the exact minimal area at fixed volume, but no string tension, no infinite-volume limit and no mass gap or Clay claim. Only planar rectangles in the (0,1)-plane at transverse coordinate 0 are treated; other planes and positions follow by symmetry but are not formalized. The loop is defined as pr-89's boundary of the flat rectangle. Its link-by-link perimeter description is not stated. The lower bound covers any flat region S, but not non-planar loops. Finite torus with L >= 2 and R, T <= L. The minimal-area fact is classical mod-2 homology of the torus; the contribution is its formal proof on pr-89's definitions and the unconditional area law it yields."
+}
