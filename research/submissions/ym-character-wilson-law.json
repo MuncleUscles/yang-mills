@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Sharp character-ratio Wilson-loop law for every finite group on #104's strip and #118's rectangle, via a spherical-function convolution lemma",
+  "claim": "Chr.result holds for every finite group G, in particular nonabelian. Sph phi: phi 1 = 1 and sum_g phi(x g y g^-1) = |G| phi(x) phi(y) (normalised irreducible character equation); Cl u: u is a class function; wh u phi = sum_g u(g) phi(g); rt u phi = wh u phi / sum_g u(g). es, er: normalised Wilson-loop expectations of pr-104's 1 x n strip and pr-118's m x n rectangle. For rational class weights w and rational phi with Sph phi, at every coupling: (1) es n w phi = prod_i rt (w i) phi; (2) er m n w phi = prod_{r,i} rt (w r i) phi; (3) with one weight u on every plaquette, er = (rt u phi)^(m n), an exact area law with string tension -log|rt u phi|; (4) over any field of characteristic 0, Sph phi makes phi a class function and sum_b u(b) phi(bX) = wh u phi * phi(X) for every class function u; (5) every multiplicative chi with chi 1 = 1 satisfies Sph; (6) S3 = Fin 3 x Bool with product gm has a group structure; under any such structure S3 is nonabelian, ch = trace/2 and the sign sg satisfy Sph, pr-108's weight wt a b c is a class function, and rt (wt a b c) ch = (a - c)/(a + 3b + 2c), rt (wt a b c) sg = (a - 3b + 2c)/(a + 3b + 2c): pr-108's sharp S3 string tensions, now on the rectangle. At a = 4, b = 1, c = 1/2 they are 7/16 and 1/4 against pr-104's Doeblin factor 5/8.",
+  "novelty": "New argument: a conjugation-averaging convolution lemma, with no Schur orthogonality, representation theory or measure theory. Putting x = 1 in Sph gives the conjugation average of phi; reindexing it shows phi is a class function, so phi(ab) = phi(ba). For a class weight u, sum_b u(b) phi(bX) is unchanged by b -> g b g^-1. Averaging over g and applying Sph gives wh u phi * phi(X). Induction over pr-104's independent plaquette variables (iq_succ) then gives one factor wh(w i) phi per plaquette, and pr-104's exact law (result clauses 3 and 4) and pr-118's rectangle reduction (clause 4) turn this into the exact expectation. Gaps closed: pr-104's limitation says its factor 1 - |G| e/a is 'not the sharp character-ratio eigenvalue' (pr-118 repeats it; pr-108 closed it for S3 only). pr-108's limitation says its S3 closed form 'does not state the general finite-group character formula'. Here it holds for every finite group, Sph solution and class weight, and recovers pr-108's S3 values. Prior character laws (#42, #47) are abelian (Pontryagin). No PR mentions spherical functions or a general nonabelian character ratio (all 122 PRs searched 2026-12-22). The character expansion is classical (Migdal 1975; Drouffe-Zuber 1983); no priority is claimed for it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Credited nonabelian 1 x n strip exact law and Doeblin area decay (pr-104). Imported dependency: sm, iq, am, ff, iq_succ and result's exact-law and partition-function clauses are used. Its limitation names the sharp character-ratio gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+      "relationship": "Credited m x n rectangle law on pr-104 (pr-118). Imported dependency: rs, fw, fw_hw, prod_flat and result's rectangle-equals-strip clause are used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/108",
+      "relationship": "Credited S3 convolution spectrum and torus (pr-108), S3 only. Cited, not imported: compiling it with pr-104 changes pr-104's trusted declaration iq_succ. Its weight wt and its eigenvalues a - c, a - 3b + 2c, a + 3b + 2c are reproduced here on a separate S3 encoding."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0370-1573(83)90034-0",
+      "relationship": "Drouffe and Zuber, Strong coupling and mean field methods in lattice gauge theories (1983): the character expansion of plaquette weights."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited (1992): exact 2D Yang-Mills by characters, following Migdal 1975."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite abelian 2D Wilson loops by Pontryagin characters; abelian only. Not used."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: sharp string tensions of nonabelian finite-group lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+        "title": "Exact nonabelian 2D strip: plaquette independence and area decay",
+        "authors": [
+          "QdanF (pr-104)"
+        ],
+        "relationship": "Strip definitions and exact law used here; names the sharp-ratio gap.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #104), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0370-1573(83)90034-0",
+        "title": "Strong coupling and mean field methods in lattice gauge theories",
+        "authors": [
+          "Jean-Michel Drouffe",
+          "Jean-Bernard Zuber"
+        ],
+        "relationship": "Classical character expansion.",
+        "priority_evidence": "Phys. Rep. 102 (1983); Migdal 1975 earlier."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the gaps named by pr-104 and pr-108 were open, with no PR on spherical functions or general character ratios. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-character-wilson-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-character-wilson-law.json --lean (dependencies pr-104 and pr-118 fetched by exact bundle hash). Theorem Chr.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-104-2c7f82bd4053-4399a6f184f9",
+      "use": "sm, am, iq, ff and iq_succ define the strip and its plaquette recursion. result's exact law sm = ff * iq and partition function, cited first in the root proof, turn the per-plaquette convolution factors into the strip law, clause 1.",
+      "importance": "Essential: the sharp law is proved on pr-104's own strip, closing the character-ratio gap its limitations name."
+    },
+    {
+      "id": "pr-118-4b233bbccf40-433026b65376",
+      "use": "rs and fw define the rectangle. result's clause 4 (rectangle expectation = strip expectation of the row-major weights) with fw_hw and prod_flat gives the rectangle law, clauses 2 and 3.",
+      "importance": "Essential for the two-parameter area law: the rectangle law is deduced from pr-118's reduction."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the class-function and convolution lemmas from the functional equation, the plaquette induction, the strip and rectangle laws, the instance-free S3 anchor, the Lean proofs and this record. The strip and rectangle definitions and reductions are pr-104's and pr-118's. The character expansion is classical, as attributed above. No third-party code was copied."
+  },
+  "limitations": "Sph is a hypothesis: that the solutions of Sph are exactly the normalised irreducible characters is not formalised, and neither is the completeness of characters. So there is no torus or general partition-function expansion, and the sharp ratio is the exact decay of each Sph observable, not a spectral-gap statement over all observables. The strip and rectangle clauses take rational phi (all characters of S3 and of every symmetric group are rational); complex characters enter only through the convolution lemma over a general field. Open-boundary strip and rectangle in 2D only, rational class-function weights, counting measure on a finite group: no Haar measure on SU(N), no continuum, infinite-volume or mass-gap claim. pr-108 is cited, not imported, because the two closures are incompatible; its S3 values are reproduced on a separate encoding of S3. The character expansion is classical; the contribution is its formal proof for every finite group on the track's credited strip and rectangle."
+}
