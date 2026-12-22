@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact nonabelian m x n rectangle Wilson-loop law: the two-parameter area law missing from #104's 1 x n strip, at every coupling",
+  "claim": "Rect.result works on credited pr-104's strip definitions (ex, bp, rp, pl, bd, am, sm, iq, ff, mz, ind), a declared dependency. Take any finite group G (nonabelian allowed) and an m x n rectangle of plaquettes with open boundary: horizontal links h : Fin (m+1) -> Fin n -> G, vertical links v : Fin m -> Fin (n+1) -> G. Row r is pr-104's strip with bottom h r, verticals v r and top h (r+1), and its plaquettes are pr-104's pl. Each plaquette (r, i) has its own rational class-function weight w r i. hb is the boundary holonomy based at the lower left corner. For all m and n, with no positivity or strong-coupling hypothesis in the exact clauses, it proves: (1) the rectangle link sum of weight times F(hb) equals |G|^(n+m(n+1)) / |G|^(2mn+1) times pr-104's 1 x (mn) strip sum sm with the row-major weights fw n w k = w (k/n) (k%n); (2) the exact two-parameter law: for every rational observable F (no class condition on F), the rectangle sum equals |G|^(n+m(n+1)) times the sum over m*n independent plaquette variables q r i of the product of w r i (q r i) times F of their row-ordered product; (3) the partition function is |G|^(n+m(n+1)) times the product over all mn plaquettes of the weight masses a r i; (4) every rectangle expectation equals the corresponding 1 x (mn) strip expectation; (5) area law: if all a r i > 0, e r i is a lower bound for w r i and F is mean-zero and bounded by 1, then |<F(hb)>| <= prod over r < m, i < n of (1 - |G| e r i / a r i); (6) for every h in G, |Prob(hb = h) - 1/|G|| obeys the same bound; (7) for weights of equal mass a and common lower bound e, the bound is (1 - |G| e/a)^(m*n), exponential in the area m*n. Exact S3 enumeration (w = 1 + 2*1_{1}, 2 x 1 rectangle) matches the law; max |Prob(hb = h) - 1/6| = 5/96 against the bound 1/16.",
+  "novelty": "New argument: a row induction with the observable generalised. The rectangle boundary splits as hb(m+1) = c * bd_m * c^-1 * hb(m), with bd_m pr-104's strip boundary of the top row and c = hb(m) times the left-side transport. pr-104's Stokes and bijection clauses turn the top links into independent plaquettes, and class invariance absorbs the conjugation by c, which depends on the lower links. So the top row factors off as pr-104's independent-plaquette sum with observable F(. * hb(m)), and the induction closes. A row-major flattening then identifies the rectangle with pr-104's 1 x (mn) strip, so its decay clauses give the area law. pr-104 treats one row with free bottom links; its proof does not handle shared bottom links or the conjugation and is not reused. Gap closed: pr-104's limitations say 'not a rectangle ... rather than a two-parameter Wilson-loop area law'. #42/#47 are abelian, #77 is Stokes with no measure, #103 is tree gauge fixing only, #108 is S3 convolution only. A 2026-12-22 check of all 117 PRs and 73 credited records found no rectangle law. 2D exact solvability is classical (Migdal; Witten); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Credited nonabelian 1 x n strip exact law and area decay (pr-104). Imported dependency: its Stokes, bijection, exact-law and decay clauses are used. Its limitations name the rectangle / two-parameter area law closed here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited (1992): classical exact solvability of 2D Yang-Mills, following Migdal's 1975 recursion. Formalized here for a finite group on a lattice rectangle."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson, Confinement of quarks (1974): lattice gauge theory, plaquette weights and the Wilson-loop area law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite abelian 2D R x T Wilson loops on the torus by character expansion; abelian only. Here the group is arbitrary and the proof uses no characters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/77",
+      "relationship": "Credited nonabelian ordered rectangle Stokes identity, geometry only; no measure, weight or estimate. Not used as a dependency; the row split here is proved directly."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: nonabelian rectangle Wilson-loop law and two-parameter area law at all couplings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+        "title": "Exact nonabelian 2D strip: plaquette independence and area decay",
+        "authors": [
+          "QdanF (pr-104)"
+        ],
+        "relationship": "Supplies the strip definitions, Stokes, bijection, exact law and decay clauses imported here; its limitations name the rectangle gap closed.",
+        "priority_evidence": "Credited formal contribution on the yang-mills ledger (PR #104, 900 points), December 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solvability of 2D lattice and continuum Yang-Mills (plaquette independence after gauge fixing).",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368; Migdal, Sov. Phys. JETP 42 (1975) 413, and Wilson 1974 earlier."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the 73 credited yang-mills records and all 117 PRs were read for named limitation gaps. pr-104's limitation 'not a rectangle ... two-parameter Wilson-loop area law' was open, with no rectangle record or PR. The proof was written against pr-104's definitions imported by bundle hash. It was compiled in Lean 4.36.0 with Mathlib fc4f59e5, with the dependency source verbatim under its hash namespace. Rect.result depends only on propext, Classical.choice and Quot.sound. The conventions were cross-checked by exact S3 enumeration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-rectangle-wilson-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-rectangle-wilson-law.json --lean (dependency pr-104 fetched by exact bundle hash). Theorem Rect.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-104-2c7f82bd4053-4399a6f184f9",
+      "use": "pl, ex, bp, rp, bd, am, sm, iq, ff, mz and ind define the rectangle's plaquettes, the strip it is compared with, and the decay statements. result's Stokes and bijection clauses factor off each top row; its exact-law and decay clauses give clauses 1 and 4 to 7. pr-104's result is cited first in the root proof.",
+      "importance": "Essential: the rectangle law is reduced to pr-104's strip law on pr-104's own definitions, closing the gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the row-splitting identity, the row induction with a generalised observable and conjugation absorption, the row-major flattening, the Lean proofs and this record. The strip definitions and clauses are pr-104's. The mathematics is classical (Migdal, Witten, Wilson), as attributed above. No third-party code was copied."
+  },
+  "limitations": "Open-boundary m x n rectangle on a planar lattice: no torus and no wrap-around (the torus needs a separate gauge fixing; #108 handles only its S3 reduced form). Finite group with counting measure only: no Haar measure on SU(N), no continuum or infinite-volume limit, no mass gap or Clay claim. The decay factor is pr-104's excess-mass (Doeblin) factor 1 - |G| e/a, not the sharp character-ratio string tension. It needs a strictly positive lower bound e to fall below 1, so weights that vanish somewhere get the exact law but no decay. The Wilson loop is the boundary holonomy of the whole rectangle, based at its corner, not a loop inside a larger lattice. Rational class-function weights and rational observables throughout. Dimension 2 only: in d >= 3 plaquettes are not independent and no such law holds. The mathematics is classical; the contribution is the formal rectangle law on the track's credited strip definitions."
+}
