@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-121-5e8befe6f4df-64eeecb94e1c",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-40-0b7f128d1873-2b6087b96910",
+            "points": "20",
+            "reason": "The downstream Luscher.result proof body explicitly uses pr-40's definitions (ag, wt, sum_arg, cg, jw, card_site) and its quantization and action-bound clauses as the starting point. The downstream result opens with `(B_...TopCharge.result).2 d L U μ ν` to obtain the integer n and the 8n² ≤ L^d S bound, which is then sharpened to 8·L^(d-2)·k² ≤ L²·S by the downstream's own slice argument. This is substantive use of known infrastructure: pr-40 supplies the charge definitions and the base bound that the downstream extends. However, pr-40 is not replaceable in the sense that the downstream could not state its per-plane charge without pr-40's angle and weight definitions and its quantization lemma; on the other hand, pr-40's role here is precisely providing known infrastructure (definitions + a base bound) that the downstream's new admissibility/slice machinery builds on. The use is essential but the contribution of pr-40 to the downstream's novel content (slice independence, per-plane charges, divisibility by L^(d-2), sharpened bound) is limited to providing the algebraic scaffolding. Band 1 (useful but replaceable known infrastructure) is appropriate."
+          }
+        ],
+        "reason": "Only pr-40-0b7f128d1873-2b6087b96910 is listed as eligible (the downstream's own dependency). pr-10 is referenced inside pr-40 and is not in the eligible list, so cannot be allocated. The downstream Luscher.result proof body makes essential, verified use of pr-40's ag, wt, sum_arg, cg, jw, card_site and the TopCharge.result clauses (quantization + action bound) as the foundation on which the new admissibility/slice argument is built. The use is substantive but pr-40 supplies known infrastructure (definitions and a base bound) that the downstream's novel content extends rather than consumes; this fits band 1. No evidence supports band 2 (the downstream's novel contributions — admissibility condition, angle Bianchi identity, plane telescoping, double count, sharpened bound — are its own work, not pr-40's). One band allocated; two remain unallocated and return to the downstream contributor per the reserve rules."
+      },
       "dependencies": [
         "pr-40-0b7f128d1873-2b6087b96910"
       ],
       "report": "reports/pr-121-5e8befe6f4df-64eeecb94e1c.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51121437303",
-      "updatedAt": "2026-12-22T17:45:59.399Z",
+      "updatedAt": "2026-12-22T17:46:08.232Z",
       "commentId": 7960540663,
       "needsResume": true
     },
