@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact minimal spanning area min(RT, L^2-RT) on the concrete d-torus: discharges #89's area hypothesis, giving its Z/2 area law on the 4D torus",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-89-b37a503a37d7-062e8407761e"
+      ],
       "report": "reports/pr-122-5dada5dc4fd5-20f043a57c16.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51130829410",
-      "updatedAt": "2026-12-22T18:09:52.901Z",
+      "updatedAt": "2026-12-22T18:09:58.039Z",
       "commentId": 7961959282,
       "needsResume": true
     },
