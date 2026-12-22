@@ -20,14 +20,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-124-471d3c2a780a-2469daf75f5e",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-104-2c7f82bd4053-4399a6f184f9",
+            "points": "40",
+            "reason": "The downstream plaquette induction uses iq_succ, and its strip proof applies the exact boundary-holonomy law and factorised partition function to convert convolution coefficients into normalised Wilson-loop factors. This is meaningful reuse of a proved link-to-plaquette reduction, not merely definitions or imports. The classical exact-solvability infrastructure is replaceable by reproving that reduction, supporting modest infrastructure impact rather than discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-118-4b233bbccf40-433026b65376",
+            "points": "40",
+            "reason": "The downstream rectangle proof applies the rectangle-to-strip expectation equality, fw_hw and prod_flat to transfer the sharp strip formula to an actual m-by-n link model. The underlying row induction handles shared links and conjugation, so this is more than cosmetic reindexing. It supplies a distinct geometric reduction, but remains replaceable classical infrastructure and does not establish the downstream character-convolution argument."
+          }
+        ],
+        "reason": "Award two bands total: 80 points from the existing 120-point reserve, returning 40 points to the downstream contributor and leaving the 480-point upfront payout unchanged. The two artifacts discharge distinct mathematical obligations; their dependency relationship does not justify counting the strip reduction twice or recursively propagating credit. The supplied proofs support meaningful infrastructure reuse without evidence of circular attribution or an artificial citation-only split. They do not demonstrate impact sufficient for higher bands, and the remaining reserve is not a reason to increase awards."
+      },
       "dependencies": [
         "pr-104-2c7f82bd4053-4399a6f184f9",
         "pr-118-4b233bbccf40-433026b65376"
       ],
       "report": "reports/pr-124-471d3c2a780a-2469daf75f5e.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51143065085",
-      "updatedAt": "2026-12-22T19:22:36.480Z",
+      "updatedAt": "2026-12-22T19:22:43.275Z",
       "commentId": 7963760502,
       "needsResume": true
     },
