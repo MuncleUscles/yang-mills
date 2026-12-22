@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Faddeev-Popov gauge fixing on an arbitrary rooted spanning tree: the root-path holonomy bijection onto pr-103's star variables, for any finite group",
+  "claim": "SpanTree.result proves, for any finite group G (nonabelian allowed) and any rooted spanning tree, the Faddeev-Popov identity that credited pr-103 (a declared dependency) proves only in star variables. Sites are a root plus Fin n; the tree is a parent map p : Fin n -> Option (Fin n) with a rank r that drops along every parent pointer; tree link i runs from p i to i, and m arbitrary extra links run from s e to t e. Gauges act by U_i -> g(p i) U_i g_i^-1. ph is the root-path holonomy (ordered product of tree links from the root). Proved: (1) for every rational F invariant under the tree gauge action, sum_U F U = |G|^n * sum of F over configurations with all tree links 1; (2) toStar (tree links -> root-path holonomies) is a bijection with inverse U_i = ph(p i)^-1 ph(i); (3) ph(i) = ph(p i) U_i; (4) toStar turns the tree gauge action into pr-103's star action, and F is tree-invariant iff F o ofStar is pr-103-invariant; (5) pr-103's holonomy of toStar U is the tree loop ph(s e) U_e ph(t e)^-1; (6) a gauge fixes the tree iff it fixes pr-103's star after the change, so each root value has exactly one tree-fixing gauge and the fibre has |G| elements; (7) Wilson weights of class functions on fundamental cycles are invariant, their partition sum is exactly |G|^n prod_e sum_h w_e(h), and invariant expectations are unchanged by fixing the tree. Lemma path3_anchor checks the non-star path tree root-0-1-2: rank condition and ph(2) = U_0 U_1 U_2.",
+  "novelty": "New argument: the root-path holonomy change of variables for a general tree, proved by induction on the rank. pr-103 states its identity for n link variables attached directly to the root and says in its limitations: 'The tree is presented in root variables (star tree / root-path holonomies); the bijection from the original links of a general spanning tree to root-path variables is stated as interpretation, not formalized.' This record formalizes exactly that bijection and transports pr-103 through it. Three facts are new and need the tree recursion, not pr-103: toStar and ofStar are mutually inverse (a rank induction, since ph of ofStar a must be shown to equal a along every path); toStar conjugates the tree gauge action, which touches both ends of every tree link, into pr-103's star action, which touches only the root end (again a rank induction: the gauge factor telescopes along the path); and tree triviality is equivalent to star triviality. Then pr-103's clause 3 (its Faddeev-Popov identity), clauses 1-2 (unique fixing, fibre |G|) and clause 5 (invariance of Wilson weights) give the general-tree versions, and the partition-sum factorization |G|^n prod_e sum_h w_e(h) is added. No record covers non-star trees with a sum: #78 builds the comb gauge on the quadrant at configuration level, with no partition sum, fibre count or bijection; #12 and #22 are axial gauge on the periodic lattice. A 2026-12-22 search of all 122 PRs for spanning tree, gauge fix, Faddeev, axial, root-path and maximal tree found nothing beyond #103. No priority is claimed for maximal-tree gauge fixing itself, which is classical.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/103",
+      "relationship": "Credited finite-group Faddeev-Popov identity in star variables. Imported dependency: its definitions and result clauses 1, 2, 3 and 5 are used. Its limitation names the general-tree bijection formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/78",
+      "relationship": "Credited maximal-tree comb gauge on the quadrant lattice at configuration level. It is not used (an infinite lattice with no finite sums), and its limitation 'No Faddeev-Popov identity' is addressed for general finite trees."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0370-2693(67)90067-6",
+      "relationship": "Faddeev-Popov 1967: the classical gauge-fixing procedure; here its exact finite-group counting analogue for any spanning tree."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.15.1128",
+      "relationship": "Creutz 1977, gauge fixing on the lattice: fixing links along a maximal tree (axial-type gauges) leaves gauge-invariant expectations unchanged."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory: link variables, gauge action and Wilson weights."
+    }
+  ],
+  "research_direction": "Gauge-fixing measure route: exact finite-group Faddeev-Popov identity for every maximal-tree gauge",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/103",
+        "title": "Finite-group Faddeev-Popov gauge-fixing identity",
+        "authors": [
+          "QdanF (pr-103)"
+        ],
+        "relationship": "Supplies the star-variable definitions and the identity transported here to general trees.",
+        "priority_evidence": "Credited formal contribution on the yang-mills ledger (PR #103, 300 points), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.15.1128",
+        "title": "Gauge fixing, the transfer matrix, and confinement on a lattice",
+        "authors": [
+          "Michael Creutz"
+        ],
+        "relationship": "Classical maximal-tree gauge fixing on the lattice.",
+        "priority_evidence": "Phys. Rev. D 15 (1977) 1128."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 pr-103's limitation left the general-tree bijection unformalized, and no PR treated non-star trees with a sum. The proof uses pr-103's definitions and theorem by bundle hash, compiles in Lean 4.36.0 with Mathlib fc4f59e5, and depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-spanning-tree-gauge-fixing.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-spanning-tree-gauge-fixing.json --lean (dependency pr-103 fetched by exact bundle hash). Theorem SpanTree.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-4f2bbd602318-78960231f717",
+      "use": "Cf, Ga, gv, pv, act, hol, wt, tr, iv, sm, sf, ff and fx are pr-103's. result's clause 3, cited first in the root proof, is applied to F o ofStar, which the new intertwining lemma makes star-invariant; clauses 1 and 2 give unique fixing and the fibre count through the new triviality equivalence, and clause 5 gives invariance of the Wilson weights.",
+      "importance": "Essential: the record transports pr-103's identity, fixing and counting from star variables to every rooted spanning tree, closing the gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the tree model, the fuel-recursive path holonomy, the rank-induction proofs of the bijection, the intertwining and the triviality equivalence, the partition-sum factorization, the path-tree anchor, the Lean proofs and this record. The star-variable identity is pr-103's. Maximal-tree gauge fixing is classical (Faddeev-Popov, Creutz), as attributed above. No third-party code was copied."
+  },
+  "limitations": "Finite groups with counting measure only: no Haar measure on SU(N), no Faddeev-Popov determinant or ghosts, no continuum, Gribov, mass-gap or Clay claim. The tree is given by a parent map with a rank; that every connected finite graph has such a presentation (choose a spanning tree and orient it away from a root) is standard and not formalized, nor is a concrete lattice tree beyond the three-site path anchor. Links are oriented away from the root; the reversed orientation is a relabelling U -> U^-1 not stated. The Wilson weights of clause 7 are class functions of fundamental-cycle holonomies, so a plaquette action that crosses several extra links is covered only as an arbitrary invariant F in clause 1. The mathematics is classical; the contribution is the formal general-tree change of variables and the transport of pr-103 through it."
+}
