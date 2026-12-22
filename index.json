@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Parity checkerboard colouring of the even periodic d-torus and the full reversible sweep: closes #117's general-lattice and composition gaps",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-117-62278dc23de6-75008221c68d"
+      ],
       "report": "reports/pr-119-3377ae6e2d4e-75e8870e704d.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51110066214",
-      "updatedAt": "2026-12-22T16:38:02.608Z",
+      "updatedAt": "2026-12-22T16:38:07.646Z",
       "commentId": 7958837304,
       "needsResume": true
     },
