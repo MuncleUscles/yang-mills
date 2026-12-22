@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Lüscher admissibility for U(1): each (μ,ν)-plane carries the same integer charge, so L^(d-2) divides #40's Q (closes #40's slice gap)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-40-0b7f128d1873-2b6087b96910"
+      ],
       "report": "reports/pr-121-5e8befe6f4df-64eeecb94e1c.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51121437303",
-      "updatedAt": "2026-12-22T17:33:59.853Z",
+      "updatedAt": "2026-12-22T17:34:06.332Z",
       "commentId": 7960540663,
       "needsResume": true
     },
