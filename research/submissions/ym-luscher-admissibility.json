@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Lüscher admissibility for U(1): each (μ,ν)-plane carries the same integer charge, so L^(d-2) divides #40's Q (closes #40's slice gap)",
+  "claim": "Luscher.result works on credited pr-40's definitions (ag = principal angle, wt = 1 - Re) and pr-10's lattice (Site d L = (Z/LZ)^d, plaquette, e, latticeAction, gaugeAct), with pr-40 a declared dependency. Call U : LinkConfig Circle d L admissible (Adm U) if every plaquette angle satisfies |arg U_p(x,μ,ν)| < π/3. Let sc U μ ν y be the charge of the (μ,ν)-plane through y: the sum of arg U_p(x,μ,ν)/(2π) over the sites x that agree with y off μ and ν. For every d, every L ≥ 1 and every admissible U it proves: (1) for μ ≠ ν there is one integer k with sc U μ ν y = k for every plane y; pr-40's charge Q_{μν} = Σ_x arg U_p/(2π) equals L^(d-2)·k, so L^(d-2) divides it; 8·L^(d-2)·k² ≤ L²·Σ_x (1 - Re U_p(x,μ,ν)), and for μ < ν also 8·L^(d-2)·k² ≤ L²·S(gU) for every gauge transformation g, where S is the U(1) Wilson action. This is pr-40's bound at n = L^(d-2)·k, so a charged admissible field has S ≥ 8·L^(d-4) (8 in d = 4), not 8/L^d. Each plane also obeys 8k² ≤ L²·Σ_{x in the plane} (1 - Re U_p). (2) Exact angle Bianchi identity: on every elementary cube (x; μ, ν, ρ) the six oriented face angles sum to 0, with no 2π ambiguity. (3) Slice independence: sc U μ ν (y + e_ρ) = sc U μ ν y for every direction ρ. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "New argument, on pr-40's own definitions. The abelian cube identity puts the six oriented face angles of each cube in 2πZ via pr-40's sum_arg. Admissibility bounds their sum by 6·π/3 = 2π, so the integer is 0 and the angle Bianchi identity is exact. Summed over one (μ,ν)-plane, the ρ-faces telescope under shifts by e_μ and e_ν, so the plane charge is unchanged by e_ρ and is the same on every plane. Plane Stokes makes it an integer k. A double count (each site lies on L² planes) gives Q = L^(d-2)·k. With pr-40's bound, a charged admissible field has S ≥ 8·L^(d-4), not 8/L^d. Gap closed: pr-40's limitations say 'for d > 2 per-slice bounds and slice-independence of the charge (which needs an admissibility condition) are not proved'. No record has an admissibility condition or a per-plane charge (#53 and #54 are 2D). Open #76 proves the cube Bianchi identity for any group; we prove our own abelian one in an internal lemma and do not state it. Our content is the angle version under admissibility and what follows from it. This is the U(1) case of Lüscher (1982); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Credited U(1) topological charge (pr-40): integer charge per orientation summed over all planes, action bound 8n² ≤ L^d S. Imported dependency: ag, wt, sum_arg, cg, jw, card_site and result, whose quantization and bound clauses are cited first in the root proof. Its limitations name the slice gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited lattice definitions (pr-10): Site, e, plaquette, plaquette_swap, latticeAction, gaugeAct. Used through pr-40, which depends on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/76",
+      "relationship": "Open, uncredited: discrete Bianchi identity on one cube for any group, with additive divergence form. It overlaps our internal abelian group-level cube lemma, which is proved independently and is not part of our statement. #76 has no angle-level identity, admissibility condition, plane charge or divisibility."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02029132",
+      "relationship": "Lüscher, Topology of lattice gauge fields, Commun. Math. Phys. 85 (1982) 39-48: admissibility (small plaquettes) makes the lattice topological charge well defined. Formalized here for U(1) on the periodic lattice."
+    }
+  ],
+  "research_direction": "Lattice regularization route: topological sectors of the U(1) Wilson action under Lüscher's admissibility condition",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+        "title": "U(1) lattice topological charge: plaquette angles in each plane sum to 2π·n with n ∈ ℤ, and the Wilson action obeys S ≥ 8n²/L^d in every gauge",
+        "authors": [
+          "acastellana (pr-40)"
+        ],
+        "relationship": "Supplies the charge, angle and weight definitions and the quantization and action-bound clauses used here; its limitations name the gap closed.",
+        "priority_evidence": "Credited formal contribution on the yang-mills ledger (PR #40), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF02029132",
+        "title": "Topology of lattice gauge fields",
+        "authors": [
+          "Martin Lüscher"
+        ],
+        "relationship": "Admissibility condition and well-defined lattice topological charge; the U(1) slice argument is the abelian special case.",
+        "priority_evidence": "Commun. Math. Phys. 85 (1982) 39-48."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited yang-mills records and all 119 PRs were read for named gaps. pr-40's limitation on per-slice bounds and slice independence for d > 2 was open. Only #76 (open) touches the cube identity, and nothing else on the track has admissibility or a per-plane charge. The proof was written against pr-40's and pr-10's definitions, imported by bundle hash, and compiled in Lean 4.36.0 with Mathlib fc4f59e5 with the dependency sources verbatim under their hash namespaces."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-luscher-admissibility.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-luscher-admissibility.json --lean (dependency pr-40, and pr-10 through it, fetched by exact bundle hash). Theorem Luscher.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-40-0b7f128d1873-2b6087b96910",
+      "use": "ag, wt, sum_arg, cg, jw and card_site state and prove the plane charges, the exact cube identity and the bounds. result's quantization and action-bound clauses are cited first in main and give Q = n and 8n² ≤ L^d S, which become 8·L^(d-2)·k² ≤ L²·S once Q = L^(d-2)·k.",
+      "importance": "Essential: the slice gap is pr-40's own limitation, stated and closed on its definitions, and its integer bound is the one sharpened."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, wrote the exact angle Bianchi argument under admissibility, the plane telescoping, the double count giving Q = L^(d-2)·k, the Lean proofs and this record. The charge and lattice definitions are pr-40's and pr-10's. The mathematics is Lüscher's (1982), as attributed above. No third-party code was copied."
+  },
+  "limitations": "U(1) only, on the periodic hypercubic lattice: there is no nonabelian (SU(N)) admissibility, no Lüscher fibre-bundle construction and no instanton number in d = 4. Q here is pr-40's charge for one orientation (μ,ν), not the 4D topological charge. Admissibility is the angle form |arg U_p| < π/3 for every oriented plaquette, not Lüscher's ||1 - U_p|| < ε norm form, and the threshold π/3 is the one this proof needs, not the optimum. No configuration with k ≠ 0 is constructed here; the trivial field shows the hypothesis is satisfiable. The action bound comes from pr-40's Jordan-type estimate and is not sharp. There is no measure, continuum limit, mass gap or Clay claim. The cube identity behind the argument is classical and overlaps open #76."
+}
