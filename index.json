@@ -20,13 +20,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-120-e20c8b1e77d9-036a523d626c",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-102-6db939f41f11-a17759768523",
+            "points": "52",
+            "reason": "The proof body of pr-120's Dob.result uses pr-102's kernel and its verified results, and the use is load-bearing. Every clause is stated for pr-102's heat-bath objects (q, up, sc, itr, m, mv). The mixing clause (1) uses pr-102's stationarity m(itr k f) = m f, taken from its bundled result. The variance clause (2) uses pr-102's mean-square identity. The contraction proof also relies on pr-102's lemmas: uf (flip-invariance of the update), wp (positivity of the weight), mm (monotonicity of the Gibbs mean) and muConst (the mean of a constant). This is substantive reuse beyond a citation, and pr-120 proves its contraction for exactly this kernel. It is not band 3. The Dobrushin argument is classical and independent of pr-102's own Efron-Stein gap proof. Several of the reused lemmas are routine, so some of the infrastructure is replaceable."
+          }
+        ],
+        "reason": "One eligible dependency, pr-102, has verified proof-body use in pr-120 and genuine reuse of its kernel definitions, stationarity, mean-square identity and several Gibbs-mean lemmas. Band 2 is justified because the result is stated for pr-102's exact kernel and reuses its stationarity and mean-square results, which are not routine citation. Band 3 is not warranted because the contraction method is independent and classical, and much of the reused library is replaceable. The remaining reserve is not spent."
+      },
       "dependencies": [
         "pr-102-6db939f41f11-a17759768523"
       ],
       "report": "reports/pr-120-e20c8b1e77d9-036a523d626c.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51115063968",
-      "updatedAt": "2026-12-22T17:14:56.348Z",
+      "updatedAt": "2026-12-22T17:15:04.210Z",
       "commentId": 7959575393,
       "needsResume": true
     },
