@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Glueball versus torelon on the periodic d-torus, every finite group: gauge girth min(4, N), physical gap alpha |G| min(4, N), exact at beta = 0",
+  "claim": "For every finite group G, on the periodic torus (Z/N)^d, N >= 2 (links (x, mu) from ts = x to tt = x + e_mu), with credited pr-86's electric term H_el (he: ham with no plaquettes, S = G \\ {1}), credited pr-132's Gir and pr-127's nq, a class function w maximal at 1, KSTor.result proves: (1) Gir G ts tt (min 4 N): every set of fewer than min(4, N) links is gauge-fixable. (2) LB: for every beta >= 0 and magnetic potential Phi >= 0, alpha |G| min(4, N) nq psi <= Re <psi, (H_el + beta Phi) psi> for every gauge-invariant mean-zero psi. Definitions: sw U t, holonomy of a signed walk ((l, true) gives U l, (l, false) gives (U l)^-1); ls t = |G| [sw U t = 1] - 1; pl x mu nu, the standard plaquette (two links along, two against their orientation); pw x mu, the Polyakov loop. (3) For mu != nu, ls (pl x mu nu) is gauge invariant, has mean zero, and H_el ls = 4 alpha |G| ls (Ex); ls is nonzero when |G| > 1 (value |G| - 1 at U = 1; immediate, not a Lean clause). (4) The same for ls (pw x mu) with energy N alpha |G|. So for |G| > 1, d >= 2, beta = 0, the minimum of the Rayleigh quotient over physical states orthogonal to the vacuum is exactly alpha |G| min(4, N): the glueball (plaquette) is lowest for N >= 4, the torelon (Polyakov loop) for N <= 4.",
+  "novelty": "Discharges on the concrete torus the girth hypothesis of our credited pr-132 ('It is discharged through peel lists ... and on the single square, but not on a concrete d-dimensional torus'), and answers there the question left by credited pr-110 (QdanF): 'these trial energies are exact quadratic-form values, not a proof that the torelon or glueball is the lowest physical excitation' (Z/2, abstract masks 'not derived from a site geometry'). Here, for every finite group, the lowest physical excitation at beta = 0 is identified: the plaquette for N >= 4, the Polyakov loop for N <= 4. It also gives a Hamiltonian on a concrete torus for credited pr-86 (PASdeco: 'Plaquettes are abstract link cycles with endpoint consistency, not a concrete 4D torus'). New arguments: (a) peel lists for every set of at most three torus links, from the coordinate-sum height that pr-50 uses against weight-3 fields: no self-loop, no double link for N >= 3, no triangle for N >= 4; (b) signed walks: gauge covariance of holonomies that traverse links backwards, and the loop law for them (our credited pr-128 states 'loops traversing a link backwards (U^-1) are not covered'); the standard plaquette needs two backward links; (c) exactness for the Polyakov loop (a forward walk, so pr-128's loop law already gives its energy for normalized characters), matched by the lower bound. Credited pr-50 (with pr-48) proves the abelian counterpart, sharp weight min(L, 4) of divergence-free character fields on (Z/L)^n; this record is the nonabelian Hamiltonian form, by gauge fixing, not characters. Search of all PRs (2026-12-23): 'torelon' appears in pr-110 and pr-132, 'Polyakov' in Euclidean and flux-sector PRs (pr-12 to pr-38, pr-116) and our pr-136 (charged sectors, merged); no record proves a lowest excitation on a concrete torus of dimension d >= 2 (pr-132's single square is the 4-cycle (Z/4)^1).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+      "relationship": "Our credited physical electric gap (pr-132). Imported dependency: Gir, Pk and its root theorem (clause 1, the gap, and clause 2, peel lists are gauge-fixable). Its abstract girth hypothesis is discharged here on the torus."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap for every finite group (pr-127): nq, P1, av and its clause 3 (P1 (G \\ {1}) |G|) are used. Dependency of pr-132."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86): ham, act, shift and Inv are used; dependency of pr-127."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/110",
+      "relationship": "Credited Z/2 torelon and glueball states (pr-110): exact trial energies, not shown lowest. Here the lowest one is identified on the torus for every finite group (for Z/2, min(8, 2N) alpha in pr-86's normalisation)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/50",
+      "relationship": "Credited sharp weight min(L, 4) of divergence-free character fields on (Z/L)^n, attained by a plaquette or a winding loop (pr-50, finite abelian G, on pr-48). The abelian, character-support counterpart; here nonabelian, by gauge fixing, on a Hamiltonian. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Our credited Wilson-loop states (pr-128): loop eigenstates on walks along link orientation only. Here signed walks (backward links) are covered. Not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): at strong coupling the lowest excitations are the smallest closed loops (plaquette) and, on a small torus, the winding (Polyakov) loops."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: lowest physical excitation of the finite-group Kogut-Susskind Hamiltonian on the torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Strong-coupling picture of loop excitations.",
+        "priority_evidence": "Phys. Rev. D 11 (1975)."
+      }
+    ],
+    "discovery_basis": "No record proved a lowest physical excitation on a concrete torus (2026-12-23). Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-torus-glueball-torelon.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-torus-glueball-torelon.json --lean (dependency pr-132 fetched by exact bundle hash, with its closure). Theorem KSTor.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+      "use": "KSPhys.result is cited at the start of the root proof: its clause 2 (peel lists are gauge-fixable) proves Gir on the torus (1), and its clause 1 (the physical gap under Gir) gives the bound (2).",
+      "importance": "Essential: the physical gap is pr-132's, and this record supplies its girth hypothesis on the torus."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the torus peel lists, the signed-walk loop law, the plaquette and Polyakov eigenstates, the Lean proofs and this record. The physical gap under a girth hypothesis is our credited pr-132. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume. Exactness holds at beta = 0 and S = G \\ {1} only; for beta > 0 only the lower bound (2) is proved, above the constant state, which is the ground state only at beta = 0 (the beta > 0 ground state is not identified, no eigenvalue is claimed). The magnetic term is any nonnegative Phi; the standard Wilson potential sum over x and mu < nu of (w 1 - w(sw U (pl x mu nu))) is such a Phi (w <= w 1), but it is not a separate clause. pr-86's own pot needs directed 4-cycles (hcyc), and the standard torus plaquettes are not directed (two links run backwards; no reorientation fixes this in d >= 3), so pr-86's ham is used here with no plaquettes and the magnetic term is added outside it. The plaquette clause needs d >= 2. Only neutral (charge-free, flux-summed) physical states are treated: static charges are our pr-136, and centre-flux sectors are not treated. Only S = G \\ {1} is stated; for a general S with P1 S lam, (1) and pr-132's clause 1 give alpha lam min(4, N), not a clause here. Cayley-graph electric term, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
