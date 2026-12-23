@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Elitzur's theorem for arbitrary open paths on pr-41's finite-group Gibbs state: Haar-uniform open-path holonomy, gauge-orbit averaging, sharpness",
+  "claim": "For every finite gauge group G (nonabelian included), every d and L >= 1, on credited pr-10's periodic lattice (Z/LZ)^d with its link configurations U and gauge action, OpenPath.result proves the following. Definitions: a path w is a list of steps (mu, b), forward (b = true, along U x mu) or backward (b = false, along (U (x - e mu) mu)^-1), with no other restriction (any shape, revisits and backtracking allowed); endp x w is its endpoint from x; hol U x w is its holonomy in path order; mean phi = average of phi over G; avg F U = average of F(gaugeAct g U) over all gauge transformations g; ex S F = Z^-1 sum_U exp(-S U) F U (pr-41's expect). (1) Elitzur for every open path: for credited pr-41's Gibbs state gibbs d L f beta with any class-function plaquette weight f and any beta, if endp x w != x then for every phi : G -> C, <phi(hol U x w)>_beta = mean phi: the holonomy of every open path is exactly Haar-uniform. In particular <phi(hol)>_beta = 0 whenever mean phi = 0 (e.g. phi a nontrivial irreducible character, or any spherical function other than 1, by credited pr-126's orthogonality with psi = 1; hand remark). (2) For every gauge-invariant energy S (S(gaugeAct g U) = S U; this includes beta S_f for class f by pr-10): ex S F = ex S (avg F) for every observable F, so every expectation equals that of its gauge-orbit average; and for every Psi invariant under the local gauge rotations at the start site x, if endp x w != x then ex S (phi(hol) Psi) = mean phi * ex S Psi: the open holonomy is uniform and independent of Psi. (3) Gauge covariance: hol (gaugeAct g U) x w = g x * hol U x w * (g (endp x w))^-1. pr-12's straight line linePath U b tau k is the forward path replicate k (tau, true), whose endpoint is b + k e_tau; so pr-41's straight-line clause is the case w = replicate k (tau, true), 1 <= k < L (where b + k e_tau != b by pr-15's coord_ne; hand remark, not part of clause 3). (4) Sharpness: for every x and mu the nonempty back-and-forth path [(mu, true), (mu, false)] is closed with holonomy 1, and its Gibbs expectation is <phi(hol)>_beta = phi 1, which differs from mean phi for every nontrivial irreducible character (hand remark: chi 1 = dim chi > 0 = mean chi): the open-endpoint hypothesis in (1) cannot be dropped.",
+  "novelty": "Closes the open-path limitation of credited pr-41 and extends its single-site reduction to the full gauge orbit, quoted: 'Elitzur is proved for observables whose single-site gauge average vanishes; general gauge-variant observables are only reduced to their site average. Open lines are straight; arbitrary open paths are not treated.' New here: (a) arbitrary open paths, of any shape with backward steps, via a path holonomy with a two-endpoint gauge covariance law proved by induction (holonomy covariance itself is classical; credited pr-88 and pr-123 have its closed-loop and tree-path cases); pr-41's straight lines are the forward straight special case (proved in clause 3); (b) the exact law, not only vanishing: the open-path holonomy is Haar-uniform under the Gibbs state, and jointly uniform and independent of every observable that is gauge invariant at the start site; (c) every observable has the expectation of its full gauge-orbit average avg F, for every gauge-invariant energy, not only Wilson-type actions (still a reduction, not an evaluation of general gauge-variant observables); (d) a sharpness anchor: a nonempty closed path where the uniform law fails. Given the covariance law, the vanishing case of clause 1 also follows from pr-41's single-site Elitzur clause applied to phi - mean phi; the new mathematics is the general path holonomy with its two-endpoint covariance, the exact joint law with start-site-invariant Psi, and the sharpness anchor. Elitzur (1975) and gauge averaging are classical; no priority is claimed for the physics. Search of all 128 PRs (2026-12-23): 'Elitzur' appears only in pr-41 and in pr-96/pr-97 as a pointer to pr-41; no PR evaluates a gauge-variant observable on an open path that is not a straight line. Path holonomies and their gauge covariance appear in credited pr-88 (based closed loops with reversed links, SL(2,C)) and in our credited pr-123 (root paths of a spanning tree), not in a Gibbs state.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem (pr-41). Imported dependency: gibbs, expect, expectL, expect_one, expect_comp_equiv, gaugeEquiv, and its result clause 3 (gauge invariance of the Gibbs state). Its straight-line limitation is closed here; its single-site reduction is extended to the full gauge orbit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited Wilson lattice action and gauge invariance (pr-10): Site, e, LinkConfig, GaugeTransform, gaugeAct, latticeAction, IsClassFunction (in the closure of pr-41)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/12",
+      "relationship": "Credited axial gauge and Polyakov loops (pr-12): linePath, the straight open line that clause 3 identifies with a forward path (in the closure of pr-41)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Credited center symmetry (pr-15): shift_succ, used for the straight-line endpoint (in the closure of pr-41)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/126",
+      "relationship": "Our credited orthogonality of spherical functions (pr-126): with psi = 1 it gives mean phi = 0 for every spherical function phi other than 1, so clause 1 applies to them (hand remark, not imported). Its spherical-function equation Sph is from our credited pr-124."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/88",
+      "relationship": "Credited Mandelstam identities (pr-88): holonomy of oriented-link lists with reversed links and its gauge covariance, for based closed loops in SL(2,C); no Gibbs state. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/123",
+      "relationship": "Our credited spanning-tree gauge fixing (pr-123): root-path holonomies along tree paths and their gauge transformation; counting measure, no open-path expectation. Not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.12.3978",
+      "relationship": "S. Elitzur, Impossibility of spontaneously breaking local symmetries, Phys. Rev. D 12 (1975) 3978: the classical theorem."
+    }
+  ],
+  "research_direction": "Lattice gauge theory foundations: gauge-variant observables and Elitzur's theorem for finite gauge groups",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+        "title": "Finite-group lattice Yang-Mills Gibbs states: Elitzur's theorem, gauge and center invariance",
+        "authors": [
+          "acastellana (pr-41)"
+        ],
+        "relationship": "Gibbs state and Elitzur theorem used here; its limitations are closed.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #41), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.12.3978",
+        "title": "Impossibility of spontaneously breaking local symmetries",
+        "authors": [
+          "S. Elitzur"
+        ],
+        "relationship": "The classical theorem, proved here for arbitrary open lattice paths.",
+        "priority_evidence": "Phys. Rev. D 12 (1975) 3978."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-41's 'open lines are straight' limitation was open (no PR evaluates non-straight open paths in a Gibbs state). Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-elitzur-open-paths.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-elitzur-open-paths.json --lean (dependency pr-41 fetched by exact bundle hash). Theorem OpenPath.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-41-fd0de4ae5015-5be985175796",
+      "use": "Contribution.result clause 3.1 (gauge invariance of the Gibbs state for class-function weights), cited first in the root proof, gives clause 1; clause 2 uses pr-41's expect, expect_one, expect_comp_equiv and gaugeEquiv; clause 3 uses pr-12's linePath and pr-15's shift_succ from pr-41's closure.",
+      "importance": "Essential: clause 1 is stated on pr-41's own Gibbs state and closes its limitation."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the path holonomy and its covariance law, the open- and closed-path laws, the gauge-orbit averaging, the sharpness anchor, the Lean proofs and this record. No third-party code was copied."
+  },
+  "limitations": "Finite gauge groups and finite volume only; compact Lie groups (Haar measure on U(1), SU(N)) are not covered. The state is a Gibbs state with a gauge-invariant energy (strictly positive weights); states with zero weights or non-gauge-invariant boundary conditions are not covered. Closed paths (Wilson loops) are not evaluated: clause 4 only shows that the open-endpoint hypothesis is needed, and nothing is said about infinite-volume limits, phase transitions or the mass gap. Paths live on the periodic hypercubic lattice of pr-10, not on arbitrary graphs. The mean-zero property of nontrivial characters or spherical functions is used only in the hand remark of clause 1, not in Lean. Nothing here constructs a continuum theory."
+}
