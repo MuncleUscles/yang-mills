@@ -20,13 +20,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-126-87d14aeb8bc4-cc633f62be38",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-124-471d3c2a780a-2469daf75f5e",
+            "points": "52",
+            "reason": "Verified proof-body use of pr-124 is substantive and load-bearing, not citation-only. The downstream result pr-126 extracts Chr.result clause 4 (Sph implies class-function property and the convolution identity sum_b u(b) * phi(bX) = wh u phi * phi X) as its first proof step (cl_conv), then applies it with the inverted class weight to obtain k2, from which every headline clause follows: orthogonality of distinct Sph solutions (orth/orth0 via k1 and conv_comm), the commutator/handle lemma hd_sph, and the span, torus and genus-g expansions. The S3 corollary additionally reuses pr-124's encoding (S3, gm, wt, ch, sg, sph_hom, sum_s3, inv_eq, ch_sph, sg_sph) to recover pr-108's torus law. The downstream closes the exact gap pr-124's limitations named ('no torus or general partition-function expansion'), which is concrete demonstrated fertility of the imported lemma beyond anything pr-124 itself proved. The convolution lemma is not routine library infrastructure: it is pr-124's own novel conjugation-averaging argument, deliberately not replaced by Mathlib's Schur-based orthogonality, and the downstream's whole from-Sph-alone method depends on it, so the use is not readily replaceable. It falls short of band 3 because this is a single downstream reuse, the downstream result is itself rated a modest formalization (novelty 1, significance 1), and the entire chain re-derives classical character theory (orthogonality, Mednykh/Witten-type genus sums), so known mathematics caps the impact at substantive-infrastructural rather than unusually strong. Wallet and identity arrangements played no role in this assessment."
+          }
+        ],
+        "reason": "One eligible earlier artifact, pr-124, was used with verified proof-body dependency by the settled downstream result pr-126, and that use is essential and pervasive: the downstream's orthogonality, handle, torus and genus-g clauses all rest on pr-124's convolution lemma (Chr.result clause 4) plus its Sph/Cl/wh definitions and S3 objects, and the downstream closes the no-torus gap pr-124 explicitly named. This is well-supported substantive reuse beyond routine infrastructure, warranting band 2. Band 3 is withheld because the reuse is single-threaded, the downstream result is itself adjudicated as a modest formalization of classical character theory, and known mathematics earns at most substantive infrastructure impact. No other eligible IDs exist; no artificial splitting, circular attribution or duplication was found, and identity or wallet arrangement was not considered. One band (26 points) is drawn from the 80-point reserve; the remaining 54 points return to the downstream contributor. The reserve was not exhausted merely because it existed."
+      },
       "dependencies": [
         "pr-124-471d3c2a780a-2469daf75f5e"
       ],
       "report": "reports/pr-126-87d14aeb8bc4-cc633f62be38.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51293553592",
-      "updatedAt": "2026-12-23T09:24:58.638Z",
+      "updatedAt": "2026-12-23T09:25:05.285Z",
       "commentId": 7986553457,
       "needsResume": true
     },
