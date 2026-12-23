@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-138-958bab928ae9-bd5637e31c84",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+            "points": "66",
+            "reason": "Substantive reuse of two mathematical components: the peel-list gauge-fixing theorem converts the downstream torus peel construction into its gauge-girth statement, and the physical-sector gap theorem supplies the lower bound matched by the downstream loop eigenstates. Replacing these components would require substantial gauge-fixing and number-operator arguments, not merely substituting notation or routine library infrastructure. The earlier abstract result has standalone content, while the downstream contribution supplies concrete torus geometry and signed-walk eigenstates; this supports a genuine extension rather than artificial splitting or duplicate credit. Credit is for demonstrated formal reuse, not discovery of the classical strong-coupling picture."
+          }
+        ],
+        "reason": "Award two bands, totaling 66 points from the existing 100-point reserve. The evidence supports substantial but not unusually strong impact; no third band is warranted. The remaining 34 points return to the downstream contributor, and the existing 400-point upfront payout remains unchanged. No recursive allocation or separate credit for rederived loop-state mathematics is included."
+      },
       "dependencies": [
         "pr-132-01fef5c9a7e1-5d6f82bb022b"
       ],
       "report": "reports/pr-138-958bab928ae9-bd5637e31c84.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51379405770",
-      "updatedAt": "2026-12-23T16:39:32.272Z",
+      "updatedAt": "2026-12-23T16:39:40.297Z",
       "commentId": 7999874198,
       "needsResume": true
     },
