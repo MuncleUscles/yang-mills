@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-127-f1f80a253841-e92a37cb64ca",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-86-bacbec45a2b0-a217d5799947",
+            "points": "33",
+            "reason": "Substantive reuse is demonstrated: the downstream proof applies the earlier exact quadratic-form identity to turn its tensorized electric Poincare inequality into Hamiltonian energy bounds and the constant-trial identity. Earlier shift identities and sum invariance also support the averaging arguments, while potential nonnegativity permits discarding the magnetic contribution. This is useful, replaceable classical infrastructure, not a new discovery; the evidence does not justify band2 or band3."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the existing 100-point reserve. The dependency supplies an established Hamiltonian framework used by a genuinely additional quantitative result, rather than merely receiving a citation or import. No artificial splitting, circular attribution or duplicate allocation is demonstrated; the reused components are credited together, not separately. The downstream tensorization and one-link constants remain its own contribution. The remaining 67 reserve points return to the downstream contributor; its 400-point upfront payout and fixed 500-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-86-bacbec45a2b0-a217d5799947"
       ],
       "report": "reports/pr-127-f1f80a253841-e92a37cb64ca.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51296566743",
-      "updatedAt": "2026-12-23T09:50:24.165Z",
+      "updatedAt": "2026-12-23T09:50:31.971Z",
       "commentId": 7987286615,
       "needsResume": true
     },
