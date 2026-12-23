@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Volume-uniform exponential decay of correlations for the finite-group Wilson Gibbs measure at strong coupling (exponential clustering), on pr-130",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-137-65b012ce95ec-c881a42b4437.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51368538126",
-      "updatedAt": "2026-12-23T15:40:46.168Z",
+      "updatedAt": "2026-12-23T15:40:52.941Z",
       "commentId": 7998197706,
       "needsResume": true
     },
