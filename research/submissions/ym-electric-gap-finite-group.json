@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Kogut-Susskind electric gap for every finite group on pr-86: Efron-Stein tensorization, canonical-path constant 1/D^2, exact |G| for S = G minus 1",
+  "claim": "For every finite group G, nonabelian included, on credited pr-86's Kogut-Susskind Hamiltonian H = ham a b c d S w alpha beta over link configurations U : L -> G, under pr-86's own hypotheses (plaquette cycles, S closed under inversion and conjugation, class weight w maximal at 1, alpha, beta >= 0), KSGap.result proves the following. Definitions: mn f is the mean, vr f = sum_x |f x - mn f|^2, nq f = sum_x |f x|^2; P1 S lam, the one-link Poincare inequality of the Cayley Laplacian of S: lam vr f <= 1/2 sum_h sum_{s in S} |f h - f (s h)|^2 for every f : G -> C. (1) If P1 S lam, then alpha lam vr psi <= Re <psi, H psi> for every wavefunction psi, on every finite set of links: the constant does not depend on the number of links or plaquettes. The proof is Efron-Stein: the link averages are commuting self-adjoint contractions whose product is the mean, and the one-link inequality holds on each fibre. (2) Canonical paths: if every element of G is a product of at most D elements of S, then P1 S (1/D^2). So every generating S has an explicit volume-independent electric Poincare constant alpha/D^2. (3) For S = G \\ {1}, P1 S |G| holds, (4) and is sharp: if |G| > 1, every lam with P1 (G \\ {1}) lam has lam <= |G|. (5) Separation: if P1 S lam and sum_U psi U = 0, so psi is orthogonal to the constant (gauge-invariant) state, then alpha lam nq psi <= Re <psi, H psi>; (6) and the constant trial has Re <1, H 1> = beta sum_U pot U, so its Rayleigh quotient is beta times the average potential. So every state orthogonal to the constant costs at least alpha lam per unit norm, against beta avg(pot) for the constant: the separation alpha lam - beta avg(pot) is positive in strong coupling. The bounds hold for all psi, hence on pr-86's physical subspace.",
+  "novelty": "New: a volume-independent electric Poincare bound for the Kogut-Susskind Hamiltonian of every finite group and every electric set S, stated on credited pr-86's own H, with an unconditional constant 1/D^2 and the exact constant |G| for S = G \\ {1}. It addresses the gap named in pr-86's limitations: 'no continuum, infinite-volume or quantitative gap bound is proved'. What is not new: the Efron-Stein-plus-strong-coupling-separation strategy is that of pr-100 (Z/2: 'Z/2 only') and pr-109 (S3: 'S3 only', constant 6 from its K(3,3) identity), each on its own restated Hamiltonian; the Hamiltonian, its quadratic form and the hypotheses are pr-86's. New steps beyond pr-100 and pr-109: (a) tensorization over arbitrary finite link sets for an arbitrary group, using operator properties of the link averages (commutation, self-adjointness, contraction) rather than a group-specific identity; (b) an unconditional one-link constant 1/D^2 for every generating set of word diameter D, by canonical paths; (c) the exact constant |G| for S = G \\ {1}, with sharpness. Efron-Stein (1981), tensorization of spectral gaps, canonical-path comparison (Diaconis and Saloff-Coste 1993) and strong-coupling separation (Kogut-Susskind 1975) are classical; no priority is claimed for them. Search of all 125 PRs and all credited records (2026-12-23): Efron-Stein or Poincare bounds appear only for Z/2 (pr-100, pr-102 heat-bath, our pr-120) and S3 (pr-109); no record states a Cayley-graph Poincare constant for a general finite group, a canonical-path or diameter bound (pr-109 names diameter bounds only as the cruder alternative it avoids), or the complete-graph constant.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86). Imported dependency: ham, pot, inner, shift and sum_shift, and its quadratic-form clause 3. Its limitation names the missing quantitative gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/109",
+      "relationship": "Credited S3 Kogut-Susskind gap (pr-109): sharp K(3,3) constant, Efron-Stein for S3 and strong-coupling separation, S3 only. Generalised here to every finite group; not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/100",
+      "relationship": "Credited Z/2 Kogut-Susskind strong-coupling gap (pr-100, resubmission of #99), Z/2 only. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 Wilson heat-bath spectral gap (pr-102) by a Poincare/Efron-Stein route: Euclidean dynamics, Z/2 only, volume-dependent. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/120",
+      "relationship": "Our credited volume-uniform Dobrushin contraction for the Z/2 heat-bath (pr-120): Euclidean dynamics, Z/2 only."
+    },
+    {
+      "reference": "https://doi.org/10.1214/aos/1176345462",
+      "relationship": "Efron and Stein, The jackknife estimate of variance (Ann. Statist. 1981): the variance inequality used for tensorization."
+    },
+    {
+      "reference": "https://doi.org/10.1214/aoap/1177005359",
+      "relationship": "Diaconis and Saloff-Coste, Comparison theorems for reversible Markov chains (Ann. Appl. Probab. 1993): canonical-path bounds on Cayley graphs."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): the Hamiltonian formulation and its strong-coupling gap."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: volume-independent electric spectral gaps of the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills",
+        "authors": [
+          "PASdeco (pr-86)"
+        ],
+        "relationship": "Hamiltonian and quadratic form used here; names the quantitative-gap gap.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #86), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1214/aos/1176345462",
+        "title": "The jackknife estimate of variance",
+        "authors": [
+          "Bradley Efron",
+          "Charles Stein"
+        ],
+        "relationship": "Classical Efron-Stein inequality.",
+        "priority_evidence": "Ann. Statist. 9 (1981)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-86's quantitative-gap limitation was open for every group except Z/2 (pr-100) and S3 (pr-109). Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-electric-gap-finite-group.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-electric-gap-finite-group.json --lean (dependency pr-86 fetched by exact bundle hash). Theorem KSGap.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-86-bacbec45a2b0-a217d5799947",
+      "use": "KSHam.result clause 3 (the exact quadratic form <psi, H psi> = alpha/2 sum |psi U - psi (shift l s U)|^2 + beta sum pot |psi|^2), cited first in the root proof, turns the tensorized electric Poincare inequality into clauses 1, 5 and 6. ham, pot, inner, shift, sum_shift, shift_shift, shift_inv_shift, shift_shift_inv and pot_nonneg are pr-86's.",
+      "importance": "Essential: every Hamiltonian clause is stated on pr-86's H and rests on its quadratic-form identity, and the result closes the quantitative-gap gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the general-group Efron-Stein tensorization on link configurations, the canonical-path and complete-graph constants, the separation clauses, the Lean proofs and this record. Efron-Stein, canonical paths and the Kogut-Susskind Hamiltonian are classical, as attributed above. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume. For a general S the constant is a hypothesis P1 S lam, discharged unconditionally by 1/D^2, which is not sharp (S3 transpositions: D = 2 gives 1/4, while pr-109's sharp constant is 3 in this normalisation), and exactly only for S = G \\ {1} (|G|). Sharpness is proved for the one-link inequality, not on the lattice. The separation compares the constant trial with its orthogonal complement. The min-max step to the first two eigenvalues of H is not formalised, so no eigenvalue is claimed. The magnetic term beta avg(pot) can grow with the plaquette count, so the separation is positive only in strong coupling, as in pr-100 and pr-109. Gauge invariance: the bounds hold for all wavefunctions, hence on the physical subspace. No gauge-invariant excited state (Wilson loop) is exhibited. Cayley Laplacian of a finite group, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
