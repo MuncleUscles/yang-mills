@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-127-f1f80a253841-e92a37cb64ca",
+            "points": "40",
+            "reason": "Substantive, verified infrastructure reuse: the downstream Hoeffding decomposition uses the earlier link averages and their commutation, idempotence and self-adjointness lemmas; its physical-gap proof applies KSGap.link, and its exact-gap lower bound uses the earlier complete-group Poincare constant |G|. These are useful but replaceable classical projection and Poincare tools, warranting infrastructure impact rather than discovery credit. The new forest-vanishing argument, girth enhancement and matching lattice eigenstate belong to the downstream contribution."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. Actual mathematical use goes well beyond citation or import, but the reused material is known infrastructure, so a higher band is not justified. No additional credit is assigned for unused canonical-path or sharpness results, nor for multiple uses of the same infrastructure. The evidence does not establish artificial splitting, circular attribution or duplicate impact awards. The remaining 80 points return to the downstream contributor; the 480-point upfront payout and fixed 600-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-127-f1f80a253841-e92a37cb64ca"
       ],
       "report": "reports/pr-132-01fef5c9a7e1-5d6f82bb022b.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51328132824",
-      "updatedAt": "2026-12-23T12:39:33.284Z",
+      "updatedAt": "2026-12-23T12:39:40.452Z",
       "commentId": 7991911367,
       "needsResume": true
     },
