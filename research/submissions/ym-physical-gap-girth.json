@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Physical electric gap of pr-86's Kogut-Susskind Hamiltonian for every finite group: girth x one-link gap, exact 4 alpha |G| at beta = 0 by a plaquette state",
+  "claim": "For every finite group G, nonabelian included, on credited pr-86's Kogut-Susskind Hamiltonian H = ham a b c d S w alpha beta, under pr-86's hypotheses, with credited pr-127's link average A_l = av l (average of U_l over G), norm nq and one-link Poincare constant P1 S lam, KSPhys.result proves: Definitions: Fx T, a link set T is gauge-fixable (every U can be gauged to 1 on all links of T); Gir g, every set of fewer than g links is gauge-fixable (the girth condition in gauge form); Pk src tgt e t, a peel list (no link is a self-loop, and the end e l of each link l is touched by no later link). (1) Physical gap: if P1 S lam and Gir g, every gauge-invariant (pr-86's Inv) mean-zero psi has alpha lam g nq psi <= Re <psi, H psi>, for every beta >= 0. The proof bounds the number operator: g nq psi <= sum_l nq (psi - A_l psi) on such psi. (2) Pk src tgt e t implies Fx (t.toFinset): forests given by a peel order are gauge-fixable. (3) Exact physical gap: if Gir 4 and a plaquette p has distinct links, then at beta = 0 with S = G \\ {1}: 4 alpha |G| nq psi <= Re <psi, H psi> for every gauge-invariant mean-zero psi; and the plaquette (glueball) state gb p = |G| [hol . p = 1] - 1 is gauge invariant, has mean zero, takes the value |G| - 1 at U = 1 (so it is nonzero when |G| > 1), and is an exact eigenstate, H gb p = 4 alpha |G| gb p. So the minimum of the Rayleigh quotient of H over the physical states orthogonal to the vacuum is exactly 4 alpha |G|, for every finite group with |G| > 1 (the proof also gives the eigenstate for every mean-zero class function of hol . p). (4) Anchor: the single square (Fin 4, link i from i to i + 1) satisfies Gir 4, through peel lists checked by decide.",
+  "novelty": "Closes at beta = 0, for every finite group, the gap named in credited pr-110 ('these trial energies are exact quadratic-form values, not a proof that the torelon or glueball is the lowest physical excitation', Z/2 only), in credited pr-109 ('no Gauss-law physical-subspace restriction is formalised') and pr-100 ('no ... Gauss physical-subspace restriction formalized'), and the limitation of our credited pr-127, 'Sharpness is proved for the one-link inequality, not on the lattice' (its judge: 'no eigenvalue is claimed since min-max is not formalized'). Here the physical gap is a lower bound g alpha lam that uses gauge invariance, g times pr-127's bound on all mean-zero states, and it is sharp on the lattice: at beta = 0, S = G \\ {1}, it equals 4 alpha |G|, attained by the plaquette (glueball) state, a Rayleigh minimum, so no min-max theorem is needed. New arguments: (a) the Hoeffding decomposition over links, built from pr-127's commuting projections A_l, gives the number-operator bound; (b) the forest lemma: a gauge-invariant component on a gauge-fixable link set depends on those links only, so it is constant and vanishes; (c) gauge fixing of a forest by peeling (our credited pr-123 gauge-fixes rooted spanning trees on pr-103's variables); (d) the plaquette eigenstate for every mean-zero class function (credited pr-128 has loop eigenstates for spherical functions; re-derived here so that the lower bound is matched). The abelian counterpart, sharp girth min(L, 4) of divergence-free character fields on the torus, is credited pr-50 (pr-48); this record is its nonabelian, Hamiltonian form. Strong-coupling glueball physics (Kogut-Susskind 1975) is classical. Search of all PRs and credited records (2026-12-23): 'girth' appears in pr-48, pr-50, pr-51 and pr-106 (abelian character supports and transfer matrices, not gauge fixing), 'glueball' in pr-110 and our pr-128, and 'Hoeffding', 'forest' and 'peel' nowhere.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap for every finite group on pr-86 (pr-127). Imported dependency: av, nq, P1, the projection lemmas (av_comm, av_idem, av_adj), link and its clause 3 (P1 (G \\ {1}) |G|). Here its gap is multiplied by the girth on the physical subspace and shown sharp on the lattice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86): ham, pot, hol, act, Inv, shift_act, hol_act and its clause 3 (the quadratic form) are used; dependency of pr-127."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/110",
+      "relationship": "Credited Z/2 gauge-invariant torelon and glueball states (pr-110): exact trial energies, not shown lowest. Here, for every group, the plaquette state is shown to be the lowest physical excitation at beta = 0 (Z/2: 8 alpha)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/109",
+      "relationship": "Credited S3 Kogut-Susskind gap (pr-109), and credited Z/2 strong-coupling gap pr-100 (https://github.com/MuncleUscles/yang-mills/pull/100): bounds on all wavefunctions, no physical-subspace restriction. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/50",
+      "relationship": "Credited sharp girth min(L, 4) of divergence-free character fields on the torus, attained by a plaquette (pr-50, finite abelian G, building on pr-48): for abelian G this is, by Fourier, the support form of the bound N >= girth on gauge-invariant states. Here the bound is proved for every finite group, nonabelian included, without characters (Hoeffding decomposition and gauge fixing), on pr-86's Hamiltonian, abstract graph. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Our credited Wilson-loop states on pr-86 (pr-128): eigenstates of energy alpha |C| en S phi on closed walks, upper bounds only. Not imported; here the plaquette state is re-derived for any mean-zero class function and matched by a lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/123",
+      "relationship": "Our credited Faddeev-Popov gauge fixing on a rooted spanning tree (pr-123). Not imported; the forest gauge fixing here is by peeling, on pr-86's gauge action."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): Hamiltonian lattice gauge theory; at strong coupling the lowest gauge-invariant excitation is the smallest closed loop."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: the gauge-invariant (physical) spectral gap of the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+        "title": "Kogut-Susskind electric gap for every finite group on pr-86",
+        "authors": [
+          "filipmm (pr-127)"
+        ],
+        "relationship": "Link averages, one-link Poincare constant and the Efron-Stein framework used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #127), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills",
+        "authors": [
+          "PASdeco (pr-86)"
+        ],
+        "relationship": "Hamiltonian, gauge action and physical subspace used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #86), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Classical strong-coupling glueball.",
+        "priority_evidence": "Phys. Rev. D 11 (1975)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the lowest physical excitation (pr-110) and the lattice sharpness of pr-127 were open. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-physical-gap-girth.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-physical-gap-girth.json --lean (dependency pr-127 fetched by exact bundle hash). Theorem KSPhys.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-127-f1f80a253841-e92a37cb64ca",
+      "use": "KSGap.link (the one-link Poincare inequality on each fibre) is cited in the first conjunct's proof, and KSGap.result clause 3 (P1 (G \\ {1}) |G|) in clause 3. The Hoeffding decomposition is built from pr-127's av, av_comm, av_idem, av_adj, av_sub, sum_av and pyth; nq and P1 are pr-127's.",
+      "importance": "Essential: the physical gap is pr-127's one-link constant times the girth, and the projections A_l are pr-127's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the Hoeffding number-operator bound, the forest and peel lemmas, the plaquette eigenstates, the exact-gap and anchor clauses, the Lean proofs and this record. The link averages and the one-link constant are from our credited pr-127. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume, abstract link graph. The girth enters as the hypothesis Gir g. It is discharged through peel lists (clause 2) and on the single square (clause 4), but not on a concrete d-dimensional torus. Equality is shown for 4-link plaquettes only, so exactness needs Gir 4: for a graph whose shortest cycle has length g > 4, the bound alpha lam g is not shown to be attained here (our credited pr-128 gives loop eigenstates of energy alpha |C| |G| for S = G \\ {1}, on duplicate-free closed walks along link orientation). pr-86's plaquettes are directed 4-cycles (hcyc), so the standard oriented hypercubic torus is an instance only after reorienting links (checkerboard in 2-D). Exactness holds at beta = 0 and S = G \\ {1} only. For beta > 0 the lower bound (1) still holds, but no eigenvalue is claimed. The gap is above the constant state (mean zero), which is the ground state only at beta = 0. For beta > 0 the true ground state is not identified, and the min-max step to an eigenvalue gap is not formalised. For a general S the constant lam is a hypothesis P1 S lam, as in pr-127. Cayley-graph electric term of a finite group, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
