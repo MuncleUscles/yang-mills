@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-128-c9b7653287bc-f9e0e047c5a9",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-86-bacbec45a2b0-a217d5799947",
+            "points": "20",
+            "reason": "Substantive infrastructure reuse is demonstrated: the downstream root proof applies the earlier Hamiltonian's gauge-invariance-preservation clause to the loop states; its Casimir-times-length proof unfolds the earlier ham definition; and its convolution and mean-zero arguments use sum_conj and sum_shift. This is useful mathematical reuse, not merely an import or citation. However, these are classical, replaceable finite-group Hamiltonian constructions and reindexing tools. The downstream work supplies the loop-state and one-link arguments itself, supporting modest infrastructure impact rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence shows a genuine extension of an earlier Hamiltonian framework, with no demonstrated artificial splitting, circular attribution, or duplicate award. Neither verified use alone nor the number of reused declarations warrants additional bands. The remaining 40 points return to the downstream contributor; the 240-point upfront payout remains unchanged. The fixed 300-point total is preserved, with no recursive propagation."
+      },
       "dependencies": [
         "pr-86-bacbec45a2b0-a217d5799947"
       ],
       "report": "reports/pr-128-c9b7653287bc-f9e0e047c5a9.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51314599012",
-      "updatedAt": "2026-12-23T11:19:45.275Z",
+      "updatedAt": "2026-12-23T11:19:52.690Z",
       "commentId": 7989822532,
       "needsResume": true
     },
