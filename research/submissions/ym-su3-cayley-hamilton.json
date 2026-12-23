@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "SU(3) Mandelstam identities for lattice Wilson loops: inverse-loop law, determinant law and four-loop constraint, closing pr-88's rank-two-only gap",
+  "claim": "For link variables U : L -> SL(3,C) on credited pr-88's (restated) words of oriented links (L x Bool, reversal revFlip), with holonomy hol in pr-88's order, Wilson loop W U xs = trace (hol U xs), concatenation cat, and e2W U xs = (W(xs)^2 - W(xs xs))/2, SL3Loop.result proves: (1) inverse-loop law W(revFlip xs) = (W(xs)^2 - W(xs xs))/2 for every word, the rank-three replacement of pr-88's reversal law W(revFlip xs) = W(xs); (2) determinant law W(xs)^3 - 3 W(xs) W(xs xs) + 2 W(xs xs xs) = 6; (3) two-loop SL(3) Mandelstam identity W(xs xs ys) - W(xs) W(xs ys) + e2W(xs) W(ys) = W(revFlip xs ys), the rank-three analogue of pr-88's W(xs) W(ys) = W(xs ys) + W(revFlip xs ys); (4) the four-loop SU(3) Mandelstam constraint, free of inverse loops: for all words xs, ys, zs, w, the sum over the six orderings (a, b, c) of (xs, ys, zs) of W(abcw) - W(c) W(abw) + (W(c) W(b) - W(bc))/2 W(aw) - (W(a) W(b) W(c) - 3 W(c) W(ab) + 2 W(abc))/6 W(w) is zero (the traced, fully polarised Cayley-Hamilton identity); (5) W([]) = 3; (6) SU(3): if every link variable is unitary (U^-1 = U^H entrywise), then W(revFlip xs) = conj W(xs) and conj W(xs) = (W(xs)^2 - W(xs xs))/2, so W(xs xs) = W(xs)^2 - 2 conj W(xs); (7) pr-88's reversal law fails in rank three: there is a one-link SU(3) configuration with W(revFlip) != W (witness diag(i, i, -1): W(revFlip) = -1 - 2i, W = -1 + 2i). The proof goes through three matrix lemmas, each proved by entrywise expansion: the Cayley-Hamilton form of the adjugate, adj A = A^2 - tr A A + e2 A 1, Newton's identity 6 det A = (tr A)^3 - 3 tr A tr A^2 + 2 tr A^3, and the polarised Cayley-Hamilton identity in three matrices.",
+  "novelty": "Closes the gap named in the limitations of credited pr-88 (Mandelstam identities for SL(2,C) Wilson loops): 'The identity is the rank-two case only; SU(N) for N >= 3 needs higher trace identities not stated here.' This record states those identities for N = 3 on pr-88's own words and reversal. pr-88's rank-two laws are W(revFlip C) = W(C) and W(C)^2 = W(CC) + 2. Their rank-three replacements are the inverse-loop law (1) and the determinant law (2). Clause (3) is the two-loop Mandelstam identity. Clause (4) is the four-loop constraint that contains no inverse. Clause (6) gives the SU(3) conjugation law, and clause (7) shows by an explicit SU(3) link that pr-88's reversal law fails at N = 3. The matrix inputs (Cayley-Hamilton, the adjugate formula, Newton's identities, polarisation) are classical, and the SU(N) Mandelstam constraints are classical lattice-gauge physics (Giles 1981). The trace identities of 3 x 3 matrices are classical too (Procesi 1976). No priority is claimed for them. What is new on this track is their exact Lean statement for lattice Wilson loops of arbitrary words, including the polarised four-loop form, proved from an entrywise 27-variable identity. Search of all 129 yang-mills PRs (2026-12-23): 'SU(3)', 'SL(3' and 'polarised' return nothing, 'trace identity' only pr-81 (an index trace, unrelated), and 'Cayley' appears only as the Cayley leapfrog (pr-112) and Cayley graphs (pr-127, pr-128).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/88",
+      "relationship": "Credited Mandelstam identities for SL(2,C) Wilson loops (pr-88). Its flip and revFlip are restated verbatim, not imported. Its named limitation, rank two only, is closed here for N = 3."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.24.2160",
+      "relationship": "Giles (1981), reconstruction of gauge potentials from Wilson loops: the SU(N) Mandelstam constraints. These are classical prior art for clauses 3 and 4; no priority is claimed."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0001-8708(76)90027-X",
+      "relationship": "Procesi (1976), the invariant theory of n x n matrices: trace identities from the polarised Cayley-Hamilton identity. These are classical prior art for clause 4."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9311126",
+      "relationship": "Watson (1993), solution of the SU(2) Mandelstam constraints: the rank-two case formalised in pr-88."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson (1974): lattice links and Wilson loops. Classical."
+    }
+  ],
+  "research_direction": "Loop representation route: based Wilson loops, Mandelstam trace identities and the algebra they generate on the finite lattice",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/88",
+        "title": "Mandelstam identities for SU(2) Wilson loops: based-loop holonomy algebra on the finite lattice",
+        "authors": [
+          "PASdeco (pr-88)"
+        ],
+        "relationship": "Word, reversal and based-loop conventions restated here; its rank-two limitation is the gap closed.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #88), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.24.2160",
+        "title": "Reconstruction of gauge potentials from Wilson loops",
+        "authors": [
+          "R. Giles"
+        ],
+        "relationship": "Classical SU(N) Mandelstam constraints.",
+        "priority_evidence": "Phys. Rev. D 24 (1981) 2160."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-88's 'rank-two case only' limitation was open, and no yang-mills PR states an SU(3) or SL(3) trace identity. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-su3-cayley-hamilton.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-su3-cayley-hamilton.json --lean. Theorem SL3Loop.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the rank-three statements, the polarised four-loop form, the unitary clause, the counterexample, the Lean proofs and this record. The holonomy and reversal lemmas follow pr-88's proofs with SL(3) in place of SL(2). pr-88's flip and revFlip are restated verbatim and credited above. Apart from these two definitions, no third-party code was copied."
+  },
+  "limitations": "Rank three only: SU(N) for N >= 4 needs the degree-N identities and is not stated. Link variables are in SL(3,C); unitarity is a hypothesis in clause 6, and no bound |W| <= 3 is stated. The identities hold for arbitrary words. Based loops (pr-88's Walk) are not restated, and gauge invariance of the SL(3) Wilson loop is not restated: it is pr-88's conjugation argument and does not depend on the rank. No claim that these identities generate all relations among SU(3) Wilson loops: the Procesi-Razmyslov completeness theorem is not formalised. Abstract link type L (no concrete lattice); no Gibbs measure, loop expectation, area law, continuum limit or mass-gap estimate."
+}
