@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Outer plaquettes integrate out of the open nonabelian 2D lattice: every window keeps its own law, so #124's Wilson-loop law holds in every volume",
+  "claim": "Emb.result holds for every finite group G, in particular nonabelian. Links and plaquettes are pr-118's (pr-104's pl, pr-118's e2 and hb): ls M N w O sums, over all links of the open (non-periodic) M x N rectangle, the product of the plaquette weights w r i (pl ...) times an observable O of all links. wd a c f r i = f (r+a) (i+c) relabels from the corner (a, c) and wo a c O places a window observable there; ev M N w O = ls M N w O / ls M N w 1 is the normalised expectation; Loc m n O says O depends only on the links of the m x n rectangle at the origin; am (w r) i = sum_g w r i g is a plaquette mass; ot m a p n c s w is the product of the masses of all plaquettes outside the window (p rows above, a rows below, s columns right, c columns left). In the (m+a+p) x (n+c+s) lattice, with the m x n window at offset (a, c), for all m, n, a, p, c, s: (1) marginal law, for every rational weight array w (no class-function, positivity or normalisation condition) and every window observable O with Loc m n O: ls (m+a+p) (n+c+s) w (wo a c O) = |G|^((p+a)(n+c+s+1) + (s+c)(m+1)) * ot * ls m n (wd a c w) O, i.e. the outer plaquettes integrate out exactly (the exponent is the difference of vertex counts (m+a+p+1)(n+c+s+1) - (m+1)(n+1)); (2) if every mass is nonzero, ev (m+a+p) (n+c+s) w (wo a c O) = ev m n (wd a c w) O: the big lattice's window marginal is the window's own law, whatever the volume and the position of the window; (3) Wilson loop inside a larger lattice: if moreover every w r i is a class function (pr-124's Cl) and Sph phi (pr-124's spherical-function equation), ev of phi of the boundary holonomy hb of the window (based at its corner (a, c)) equals prod_{r<m, i<n} rt (w (r+a) (i+c)) phi, pr-124's exact character-ratio law, from pr-124's clause 2; (4) with one class weight u of nonzero mass on every plaquette it equals rt u phi ^ (m n) (pr-124's clause 3) for every a, p, c, s: an exact area law with string tension -log|rt u phi| that does not depend on the volume or the window's position, so any infinite-volume limit of it equals its finite-volume value.",
+  "novelty": "New argument: an integration-out lemma for an arbitrary window position with arbitrary outer weights. Each boundary row of the open lattice owns its top (or bottom) links, and pl b v t i depends on t i only through one factor, so the row sums to the product of its masses by a per-link translation (no class condition, no pr-104 bijection), and the freed vertical links give |G|^(N+1). Peeling the rows above and below the window reduces the lattice to the window's rows. The columns are reduced to rows by a transposition duality: swapping horizontal and vertical links maps every plaquette to its inverse, so ls M N w O = ls N M w' O' with w' r i g = w i r g^-1; peeling the transposed rows and transposing back leaves the window's own lattice. Gaps addressed: pr-118's limitation says 'The Wilson loop is the boundary holonomy of the whole rectangle, based at its corner, not a loop inside a larger lattice'; pr-104's says 'no continuum or infinite-volume limit' and pr-124's 'no continuum, infinite-volume or mass-gap claim'. Here the boundary loop of every m x n sub-rectangle of any larger open lattice, at any position, has pr-124's exact law, and every observable of the window's links has a volume- and position-independent expectation (free boundary conditions); no infinite-volume measure is constructed. Credited #47 proves an infinite-volume limit only for finite abelian groups on the torus, as an asymptotic with a rate; #56, #58 and #66 treat plaquette windows of cyclic groups on the torus. No PR states a nonabelian link-level window marginal (search of all 134 PRs, 2026-12-23). The mathematics is classical (Migdal 1975; Witten 1991, 1992); priority is claimed only for this Lean-checked version.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Credited sharp character-ratio law (pr-124, ours). Imported dependency: Sph, Cl, rt and Chr.result's rectangle and uniform-weight clauses give clauses 3 and 4. Its limitation names the infinite-volume gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+      "relationship": "Credited corner-anchored m x n rectangle law (pr-118, ours), in pr-124's closure: its link arrays e2, holonomy hb and bp_congr, split_w and e2_snoc_lt are used. Its limitation names the 'not a loop inside a larger lattice' gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Credited nonabelian strip law (pr-104), in pr-124's closure: plaquette pl, ex, am. Its limitation names the missing infinite-volume limit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Credited infinite-volume limit of normalised Wilson loops for finite abelian groups on the torus, as L -> infinity with a rate. Abelian and periodic; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/58",
+      "relationship": "Credited plaquette-window total-variation bound for cyclic groups on the torus (with #56's joint window law and #66). Abelian plaquette-label windows; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/95",
+      "relationship": "Open, not credited: Z/2 decimation on a cell complex, where integrating out a link set keeps the Gibbs numerators of Wilson loops disjoint from it. Abelian Z/2 blocking, not a nonabelian window marginal; not used."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited (1992), after Migdal (1975): exact 2D lattice gauge theory and the gluing of surfaces along their boundaries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/108",
+      "relationship": "Credited exact S3 2D spectrum with torus wrap-around (another author): its limitation names no infinite-volume claim; periodic and reduced (cycle holonomies), not a window marginal; not used."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: volume independence and infinite-volume limit of nonabelian finite-group lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+        "title": "Sharp character-ratio Wilson-loop law for every finite group",
+        "authors": [
+          "filipmm (pr-124)"
+        ],
+        "relationship": "Character-ratio law used for clauses 3 and 4; names the infinite-volume gap.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #124), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+        "title": "Exact nonabelian m x n rectangle Wilson-loop law",
+        "authors": [
+          "filipmm (pr-118)"
+        ],
+        "relationship": "Rectangle link arrays and holonomy; names the larger-lattice gap.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #118), December 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two dimensional gauge theories revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact 2D lattice gauge theory.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992); Migdal 1975 earlier."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the gaps named by pr-118, pr-104 and pr-124 were open, with no PR on nonabelian window marginals or loops inside a larger lattice. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-embedded-2d-law.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-embedded-2d-law.json --lean (dependency pr-124 fetched by exact bundle hash). Theorem Emb.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-124-471d3c2a780a-2469daf75f5e",
+      "use": "Chr.result, cited first in the root proof: its rectangle clause (er m n w phi = prod rt (w r i) phi for class weights and Sph phi) applied to the window weights gives clause 3, and its uniform-weight clause gives clause 4. Sph, Cl and rt are pr-124's; pr-118's e2, hb and pr-104's pl, am come through its closure.",
+      "importance": "Essential: the window's exact Wilson-loop law in every volume is pr-124's law transported by the integration-out lemma, closing the larger-lattice gap and giving the volume independence behind the infinite-volume gap (no infinite-volume measure is constructed)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the free-link row peeling, the transposition duality, the window marginal law and its corollaries, the Lean proofs and this record. The mathematics is classical, as attributed above. No third-party code was copied."
+  },
+  "limitations": "Open (free) boundary conditions only: no torus or periodic lattice, where the outer plaquettes do not integrate out because every link lies in two plaquettes. The infinite-volume statement is that window expectations do not depend on the volume or on the window's position; no infinite-volume measure (Kolmogorov extension) is constructed and no limit along a sequence is stated as a Lean Filter clause. Clauses 2 to 4 need every plaquette mass to be nonzero; clause 3 needs class weights and takes Sph as a hypothesis (that its solutions are the normalised irreducible characters is not formalised, as in pr-124). Rational weights and observables, finite groups with counting measure, two dimensions only: no Haar measure on SU(N), no continuum limit, no mass gap or Clay claim. In d >= 3 plaquettes are not independent and no such law holds."
+}
