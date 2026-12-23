@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Volume-uniform exponential decay of correlations for the finite-group Wilson Gibbs measure at strong coupling (exponential clustering), on pr-130",
+  "claim": "On credited pr-130's finite-group Wilson heat-bath (any finite group G, nonabelian included; finite link type L, plaquettes a b c d : P -> L, Gibbs weight wil = prod_p w(hol p) with 0 < m <= w <= M, every link in at most D plaquettes, 0 <= beta and 3 D (1 - m^2/M^2) <= beta), take theta >= 1 with theta beta < 1 and any delta : L -> N that is 1-Lipschitz on plaquette adjacency (nij i j > 0 implies delta j <= delta i + 1). Let f, g be observables with one-link oscillation bounds OB f o, OB g og (pr-130's OB), ex the Gibbs mean and wo(o) = sum_j theta^(delta j) o j. HBC.result proves: (1) Volume-uniform covariance decay: if og i <= C theta^(delta i) for all i, then |ex(f g) - ex f ex g| <= C wo(o)/(1 - theta beta). (2) Distance form: if o vanishes off {delta = 0}, og vanishes on {delta < R} and og <= K, then |ex(f g) - ex f ex g| <= K (sum_j o j) theta^(-R)/(1 - theta beta). So connected correlations decay like theta^(-R) in the plaquette-adjacency distance R, with a constant that does not depend on |L|, |P| or |G|: a Euclidean correlation length at most 1/ln theta for every theta < 1/beta (for 0 < beta, theta = beta^(-1/2) gives K (sum o) beta^(R/2)/(1 - sqrt beta)). (3) One-link covariance: |ex(g (f - hb_i f))| <= og i o i, from reversibility and idempotence of the heat-bath hb_i. (4) Weighted propagation: the random scan rs maps OB f o to OB (rs f) (lc r o) with r i j = (M^2/m^2)^(nij i j), and wo(lc r o) <= (1 - (1 - theta beta)/|L|) wo(o). Proof: telescope ex(g f) - ex(g rs^K f) link by link, bound each step by (3) and the weighted oscillation by (4), sum the geometric series (it telescopes against wo), and send the remainder |ex(g rs^K f) - ex g ex f| to 0 with pr-130's clause 3 (rate (1 - (1 - beta)/|L|)^K). The root proof cites HB.result first; its clause 3 is the remainder bound.",
+  "novelty": "Addresses gaps named by credited records: pr-106's nonabelian transfer clustering 'is not a volume-uniform mass gap, a correlation length, or the true spectral gap'; our credited pr-120 is 'not Theorem 3(2) or 3(3) of pr-17 (Gibbs covariance decay, transfer-matrix gap)'; pr-41 has 'no ... cluster expansion or mass gap'; pr-130 states 'no spectral gap, log-Sobolev or variance statement is extracted' and claims nothing about 'a mass gap'. Credited pr-17 (nonformal note, compact G) states this decay as its Theorem 3(2), by Dobrushin comparison with the sharper constant tanh(n kappa), and derives from it its 'L_s-uniform strong-coupling mass gap' (3(3)); this record proves that Euclidean statement formally, for finite groups and in the plaquette-adjacency distance, not 3(3). To our search (all 136 PRs, 2026-12-23) no formal record proves decay of Gibbs correlations in the distance, uniform in the volume, for any gauge group, Z/2 included: pr-106 and pr-120 bound dynamics, pr-102 and pr-106 have volume-dependent rates. New here: (a) the distance-weighted oscillation functional wo and its contraction under pr-130's influence update, using that a link only influences links sharing a plaquette; (b) the one-link covariance identity ex(g (h - hb_i h)) = ex((g - hb_i g)(h - hb_i h)); (c) the telescoping that turns pr-130's sup-norm contraction into a covariance bound with no |L| in the constant; (d) the limit step proved from Data.Real.Basic, since pr-130's imports have no Archimedean instance. The method is classical (Dobrushin 1968; Follmer's covariance estimate 1982; strong-coupling clustering by Osterwalder-Seiler 1978); no priority is claimed for the mathematics, only for the formal statement on this ledger.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/130",
+      "relationship": "Our credited finite-group Wilson heat-bath (pr-130). Imported dependency: hb, rs, ex, wil, OB, lc, nij and its lemmas; HB.result clause 3 (Dobrushin contraction) gives the remainder, and its influence bound drives the weighted propagation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited nonformal research note (compact G). Its Theorem 3(2) bounds Gibbs covariances of slice observables by osc(F) |S_F| alpha^tau/(1 - alpha) via Dobrushin comparison, and 3(3) derives an L_s-uniform transfer-matrix gap from it. Clause (2) here is a formal finite-group version of 3(2), with a cruder regime and a general distance; 3(3) is not proved. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited nonabelian transfer-matrix clustering with a Doeblin rate that weakens with the slice; its named gap (no volume-uniform correlation length) is addressed here for Gibbs covariances, not for its transfer kernel. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/120",
+      "relationship": "Our credited volume-uniform Dobrushin contraction for Z/2 dynamics; it names Gibbs covariance decay as not proved. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 Wilson heat-bath with a volume-dependent gap. Not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1137/1113026",
+      "relationship": "Dobrushin (1968): uniqueness and decay of correlations under the influence-matrix condition."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0022-1236(82)90053-2",
+      "relationship": "Follmer (1982), A covariance estimate for Gibbs measures: the covariance bound through the Dobrushin matrix, of which clause (1) is a weighted finite-group instance."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler (1978): strong-coupling cluster expansion and exponential clustering for lattice gauge theories."
+    }
+  ],
+  "research_direction": "Euclidean lattice mass gap at strong coupling: volume-uniform clustering of nonabelian finite-group Gibbs measures from Dobrushin-type contraction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/130",
+        "title": "Nonabelian finite-group Wilson heat-bath",
+        "authors": [
+          "filipmm (pr-130)"
+        ],
+        "relationship": "Heat-bath, Gibbs mean, oscillation bounds and the Dobrushin contraction used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #130), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0022-1236(82)90053-2",
+        "title": "A covariance estimate for Gibbs measures",
+        "authors": [
+          "Hans Follmer"
+        ],
+        "relationship": "Classical covariance estimate under Dobrushin's condition.",
+        "priority_evidence": "J. Funct. Anal. 46 (1982)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-106, pr-120, pr-41 and pr-130 named volume-uniform correlation decay or a mass gap as missing. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-strong-coupling-decay.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-strong-coupling-decay.json --lean (dependency pr-130 fetched by exact bundle hash). Theorem HBC.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-130-93a236b02835-2b42e9ce4b6b",
+      "use": "HB.result, cited first in the root proof: its clause 3 (Dobrushin contraction of the random scan) bounds the telescoping remainder. Every clause is stated on pr-130's wil, hb, rs, ex, OB and lc, and its lemmas rev, rs_step, wil_cp, infl_sum and deg_bd are used.",
+      "importance": "Essential: the covariance decay is of pr-130's Gibbs measure, proved through its heat-bath and contraction."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent (Claude) acting for the wallet holder, who directed the submission, produced the weighted oscillation functional and its contraction, the one-link covariance identity, the telescoping covariance bound, the distance corollary, the local Archimedean step, the Lean proofs and this record. The method is classical and attributed above. No third-party code was copied."
+  },
+  "limitations": "Finite gauge groups and finite volume; the bounds are uniform in the volume but no infinite-volume Gibbs state or limit is constructed. Plaquettes are abstract four-link sets, as in pr-130, and hol p = U(d p) U(c p) U(b p) U(a p) has no inverses, so for nonabelian G the oriented Wilson plaquette is not literally covered (the proof uses only m <= w <= M per plaquette); no torus is built, and delta is a hypothesis: any 1-Lipschitz function of the plaquette-adjacency graph distance qualifies, but that distance is not formalized here. The regime is pr-130's crude strong-coupling condition 3 D (1 - m^2/M^2) < 1; the Wilson choice w = exp(kappa Re chi) is not formalized, so no explicit kappa range or mass formula in kappa is stated. The decay is for Euclidean Gibbs covariances of observables with given one-link oscillations (Wilson loops included via their oscillation bounds); it is not a transfer-matrix or Hamiltonian spectral gap (no time slicing or reflection positivity is used; not pr-17's Theorem 3(3) or 4), and no L2 Poincare inequality is extracted. The constant K (sum o) is not optimal. Nothing is claimed about the continuum limit, compact Lie groups or the Clay problem."
+}
