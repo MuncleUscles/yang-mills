@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Gauge-invariant Wilson-loop states of pr-86's Kogut-Susskind Hamiltonian, every finite group: Casimir x length law (eigenstates at beta = 0), S3 anchors",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-128-c9b7653287bc-f9e0e047c5a9.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51314599012",
-      "updatedAt": "2026-12-23T11:12:44.774Z",
+      "updatedAt": "2026-12-23T11:12:51.713Z",
       "commentId": 7989822532,
       "needsResume": true
     },
