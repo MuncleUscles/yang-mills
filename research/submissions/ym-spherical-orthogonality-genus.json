@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Spherical functions are orthogonal for every finite group, from their equation alone: torus and genus-g sums on their span, and #108's S3 torus law",
+  "claim": "Orth.result holds for every finite group G, in particular nonabelian. Sph phi (pr-124's equation): phi 1 = 1 and sum_g phi(x g y g^-1) = |G| phi(x) phi(y). pr phi psi = sum_g phi(g) psi(g^-1); cm a b = a b a^-1 b^-1; hd f X = sum_{a,b} f(X cm a b), one handle; tg g f = (hd^g f)(1), the reduced genus-g sum; sp phi c = sum_j c_j phi_j; cp w n is the (n+1)-fold convolution power of w, so N = n + 1 plaquettes. Over every field K of characteristic 0: (1) for Sph phi and psi, sum_b psi(b) phi(b^-1 X) = pr phi psi * phi(X), and phi != psi gives pr phi psi = 0: distinct solutions are orthogonal and convolve as orthogonal idempotents up to the factor pr phi phi; (2) for Sph phi, hd phi X = |G| pr phi phi phi(X); (3) for pairwise distinct Sph functions phi_1..phi_k, any coefficients c, w = sp phi c and lambda_j = pr w phi_j: lambda_j = c_j pr_jj (pr_jj = pr phi_j phi_j); cp w n = sp phi (c_j^N pr_jj^(N-1)); the reduced torus sum hd (cp w n) 1 = sum_{a,b} w^{*N}([a,b]) = |G| sum_j lambda_j^N; and the genus-g sum tg g (cp w n) = sum_j c_j^N pr_jj^(N-1) (|G| pr_jj)^g. (4) On pr-124's S3 = Fin 3 x Bool, under every group structure with product gm (pr-124 proves one exists), for pr-108's weight wt a b c and every N >= 1: (1/6) sum_{x,y} (wt a b c)^{*N}([x,y]) = (a+3b+2c)^N + (a-3b+2c)^N + (a-c)^N, pr-108's torus formula, derived from (3) with the trivial, sign and trace/2 solutions.",
+  "novelty": "New argument, from the functional equation Sph alone, with no representation theory, Schur lemma or measure theory; none of (a)-(c) is stated in pr-124. (a) Orthogonality: pr-124's convolution lemma with the class weight b -> psi(b^-1) gives psi * phi = (pr phi psi) phi. Two class functions commute under convolution and pr is symmetric, so also psi * phi = (pr phi psi) psi, hence pr phi psi (phi - psi) = 0: distinct solutions are orthogonal, and phi * phi = (pr phi phi) phi. (b) Commutator sum: Sph at (X a, a^-1) gives sum_{a,b} phi(X [a,b]) = |G| pr phi phi phi(X), so one handle multiplies phi by |G| pr phi phi. (c) By (a) and (b), convolution by w and the handle operator act diagonally on the span of distinct solutions, which gives the torus sum |G| sum lambda_j^N and, by induction on the genus, the genus-g sum. Taken from pr-124: Sph, the class-function property and convolution lemma (its clause 4), and the S3 encoding. Gaps: pr-124's limitation says 'neither is the completeness of characters. So there is no torus or general partition-function expansion'. Here the torus and genus-g expansions hold for every finite group and every weight in the span of distinct solutions; completeness itself is still not proved. pr-108's torus clause (5) is S3 only (its limitation: it 'does not state the general finite-group character formula'); pr-124 generalised pr-108's string tensions but not its torus sum, which is recovered here as clause 4. For characters pr_jj = |G|/d_j^2, which turns the genus-g sum into the classical |G|^(2g-1) sum_j d_j^(2-2g) lambda_j^N (Frobenius; Mednykh 1978; Witten 1991); no priority is claimed for that formula, and Mathlib's Schur-based character orthogonality is not used. No PR mentions genus, Mednykh, idempotents or orthogonality of spherical functions (search of all 125 PRs, 2026-12-23).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Credited spherical-function convolution lemma (pr-124, ours). Imported dependency: Sph, Cl, wh, the convolution clause 4 of Chr.result, sph_hom and the S3 objects. Its limitation names the no-torus gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/108",
+      "relationship": "Credited S3 convolution spectrum and reduced torus sum (pr-108), S3 only. Cited, not imported. Its torus formula is recovered as clause 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Credited nonabelian strip law (pr-104); its limitation leaves the torus wrap-around open. Not used here beyond pr-124's closure."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited (1992), and On quantum gauge theories in two dimensions (1991): genus-g partition function of 2D Yang-Mills by characters."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0370-1573(83)90034-0",
+      "relationship": "Drouffe and Zuber (1983): character expansion of lattice plaquette weights."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: character expansion of nonabelian finite-group lattice gauge theory on closed surfaces",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+        "title": "Sharp character-ratio Wilson-loop law for every finite group",
+        "authors": [
+          "filipmm (pr-124)"
+        ],
+        "relationship": "Sph equation and convolution lemma used here; names the no-torus gap.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #124), December 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two dimensional gauge theories revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical genus-g character formula.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992); Mednykh 1978 and Frobenius earlier for finite groups."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the gaps named by pr-124 and pr-108 were open, with no PR on genus-g sums or orthogonality of spherical functions. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-spherical-orthogonality-genus.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-spherical-orthogonality-genus.json --lean (dependency pr-124 fetched by exact bundle hash). Theorem Orth.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-124-471d3c2a780a-2469daf75f5e",
+      "use": "Chr.result clause 4 (Sph makes phi a class function, and sum_b u(b) phi(bX) = wh u phi * phi X for class u), reached first in the root proof through its first conjunct (k1, k2, cl_conv), gives the convolution of two solutions and their orthogonality, clause 1. Sph, Cl, wh, sph_hom and the S3 objects S3, gm, wt, ch, sg are pr-124's.",
+      "importance": "Essential: every clause rests on pr-124's convolution lemma, and the expansion closes the no-torus gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the orthogonality and idempotent argument from Sph, the commutator and handle lemmas, the span, torus and genus-g laws, the S3 corollary, the Lean proofs and this record. The genus-g character formula is classical, as attributed above. No third-party code was copied."
+  },
+  "limitations": "The span hypothesis is assumed: w must be a combination of pairwise distinct Sph solutions. Completeness (that the solutions span the class functions) is not proved, so the expansion is not shown for an arbitrary class weight, except on S3, where the three solutions are exhibited and pr-108's weight is decomposed inside the proof. That Sph solutions are the normalised irreducible characters, and pr_jj = |G|/d_j^2, are not formalised, so the d-form is a remark. pr phi phi != 0 is not proved for a general solution (it is 6, 6 and 3/2 on S3), so phi / pr phi phi is an idempotent only where pr phi phi != 0. Area N >= 1 only: N = 0 (counting commuting pairs) needs completeness. The sums are reduced torus and genus-g sums over the cycle holonomies, as in pr-108: the link-level gauge fixing of a lattice surface and its free-link and gauge-volume prefactors are not formalised. Finite groups with counting measure, two dimensions only: no Haar measure, continuum, infinite-volume or mass-gap claim. pr-108 is cited, not imported: its closure clashes with pr-104's, which pr-124 contains; its formula is reproduced on pr-124's S3 encoding."
+}
