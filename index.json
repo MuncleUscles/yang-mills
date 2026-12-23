@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Outer plaquettes integrate out of the open nonabelian 2D lattice: every window keeps its own law, so #124's Wilson-loop law holds in every volume",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-135-1e29eb5850ed-96794febd031.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51355641700",
-      "updatedAt": "2026-12-23T14:44:03.847Z",
+      "updatedAt": "2026-12-23T14:44:09.310Z",
       "commentId": 7996201864,
       "needsResume": true
     },
