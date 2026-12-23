@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-134-6344511fd870-ed16d12087a6",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-127-f1f80a253841-e92a37cb64ca",
+            "points": "80",
+            "reason": "The downstream proof specializes clause 5 to obtain the mean-zero coercivity bound and passes it into its min-max argument, yielding the quantitative bound E >= alpha * lam for nonground eigenvalues. This reuses the earlier artifact's substantive tensorized Hamiltonian inequality, not merely its nq/P1 definitions or an import. Replacing it would require supplying the corresponding quantitative coercivity theorem. This supports band2 formal-reuse impact, not discovery credit for classical mathematics."
+          }
+        ],
+        "reason": "The earlier general-group electric bound and the downstream conditional ground-state/min-max theorem have distinct mathematical content; the supplied evidence does not establish artificial splitting, circular attribution or duplicate awards. The reused bound materially supports the spectral conclusion, but does not supply the downstream positivity, simplicity or gauge-invariance arguments. That focused impact warrants two bands, not band3. Allocate 80 points from the existing 120-point reserve and return the remaining 40 to the downstream contributor. The 480-point upfront payout and fixed 600-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-127-f1f80a253841-e92a37cb64ca"
       ],
       "report": "reports/pr-134-6344511fd870-ed16d12087a6.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51350327886",
-      "updatedAt": "2026-12-23T14:27:02.684Z",
+      "updatedAt": "2026-12-23T14:27:10.074Z",
       "commentId": 7995377570,
       "needsResume": true
     },
