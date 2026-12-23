@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Glueball versus torelon on the periodic d-torus, every finite group: gauge girth min(4, N), physical gap alpha |G| min(4, N), exact at beta = 0",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-132-01fef5c9a7e1-5d6f82bb022b"
       ],
       "report": "reports/pr-138-958bab928ae9-bd5637e31c84.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51379405770",
-      "updatedAt": "2026-12-23T16:36:30.570Z",
+      "updatedAt": "2026-12-23T16:36:37.385Z",
       "commentId": 7999874198,
       "needsResume": true
     },
