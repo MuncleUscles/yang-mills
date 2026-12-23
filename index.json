@@ -20,13 +20,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-137-65b012ce95ec-c881a42b4437",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-130-93a236b02835-2b42e9ce4b6b",
+            "points": "26",
+            "reason": "Concrete proof-body reuse goes beyond an import: the earlier contraction estimate bounds the telescoping remainder, reversibility supports the one-link covariance identity, and the conditional-ratio, oscillation-update and degree bounds drive weighted propagation. These are useful, replaceable formalizations of classical heat-bath and Dobrushin infrastructure, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, totaling 26 points from the existing 80-point reserve; return 54 points to the downstream contributor, leaving the upfront payout unchanged. The downstream weighted covariance argument and spatial-decay conclusion are distinct from the earlier dynamical contraction, supporting meaningful reuse rather than artificial splitting. Repeated definitions and the restated propagation clause receive no separate credit. The supplied dependency evidence shows no circular attribution; it does not demonstrate unusually strong impact warranting additional bands. No recursive propagation or extra points are authorized."
+      },
       "dependencies": [
         "pr-130-93a236b02835-2b42e9ce4b6b"
       ],
       "report": "reports/pr-137-65b012ce95ec-c881a42b4437.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51368538126",
-      "updatedAt": "2026-12-23T15:49:53.211Z",
+      "updatedAt": "2026-12-23T15:49:58.780Z",
       "commentId": 7998197706,
       "needsResume": true
     },
