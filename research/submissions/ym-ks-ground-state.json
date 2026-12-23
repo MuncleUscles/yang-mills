@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Perron-Frobenius ground state of pr-86's Kogut-Susskind H, every finite group: any ground state is simple, positive and gauge invariant; min-max gap alpha lam",
+  "claim": "For every finite group G, nonabelian included, on credited pr-86's own Kogut-Susskind Hamiltonian H = ham a b c d S w alpha beta (wavefunctions of link configurations U : L -> G), under pr-86's hypotheses plus S generating G and alpha > 0, beta >= 0, KSPF.result proves the following. Definitions: qf psi = Re <psi, H psi> (pr-86's inner); nq psi = sum_U |psi U|^2 (pr-127's nq); en Omega = qf Omega / nq Omega; Gd Omega: Omega != 0 and en Omega * nq phi <= qf phi for every phi, i.e. Omega minimises the Rayleigh quotient. Existence of such an Omega for beta > 0 is not proved here (classical in finite dimension, but it needs completeness of R, which pr-86's imports lack); it is a hypothesis, discharged at beta = 0 by clause 6. For every Omega with Gd Omega: (1) Min-max step to the first two eigenvalues, with pr-127's gap: for every lam with pr-127's P1 S lam and every eigenpair H psi = E psi (psi != 0, E real), en Omega <= E; if E = en Omega then psi is a scalar multiple of Omega (the ground state is nondegenerate); if E != en Omega then E >= alpha lam. (2) Euler-Lagrange: H Omega = en Omega * Omega, so E0 = en Omega is an eigenvalue, by (1) the lowest. (3) Perron-Frobenius positivity: for some complex z, z * Omega U is real and strictly positive for every U. (4) The vacuum is physical: Omega is gauge invariant (pr-86's Inv). (5) E0 * |G|^|L| <= beta * sum_U pot U: E0 is at most beta times the average magnetic energy, so by (1) every other eigenvalue exceeds E0 by at least alpha lam - beta avg pot. (6) At beta = 0 the constant state satisfies Gd. Proof: H is real, so the real and imaginary parts of a minimiser are real minimisers; an Euler-Lagrange argument makes them eigenvectors; |f| is again a minimiser by the Dirichlet form, and the zero set of (|f| + f)/2 is invariant under the S-moves, hence empty or everything since S generates G; two ground states are proportional because a combination vanishing at one point has a zero; gauge invariance follows from uniqueness and positivity; the min-max step uses the trial a Omega + b psi orthogonal to the constant state.",
+  "novelty": "Closes the gap named in our credited pr-127: 'The min-max step to the first two eigenvalues of H is not formalised, so no eigenvalue is claimed' (its judge: 'no eigenvalue is claimed since min-max is not formalized'). Here, for any ground state Omega of pr-86's H, E0 is an eigenvalue and every other eigenvalue is at least alpha lam (pr-127's constant, used through its clause 5), so the bound is a gap between true eigenvalues. It also answers, for every finite group, the variational form of credited pr-100's 'gap stated variationally for unit near-ground f0' and pr-109's 'the gap is stated variationally for a unit near-ground state': for a true ground state the gap is between eigenvalues. pr-100's 'eigenvalue existence not formalized' stays open here: existence is a hypothesis. New for pr-86's Hamiltonian: the Euler-Lagrange step, Perron-Frobenius positivity and nondegeneracy of the ground state (via the Dirichlet form and the generation of G by S), its gauge invariance (so the vacuum lies in the physical subspace), and the min-max step. Perron-Frobenius uniqueness was formalised for the Euclidean transfer matrix in credited pr-106 (harmonic form, not an eigenvector of H); none of pr-86, pr-100, pr-109, pr-127, pr-128 or pr-132 proves that a ground state of the Hamiltonian is an eigenvector, positive, simple or gauge invariant (pr-100 and pr-109 bound the variance of near-ground states); open pr-93/pr-94 treat ground states of other Z/2 Hamiltonians (toric code, Rokhsar-Kivelson), not pr-86's. Perron-Frobenius theory and the min-max principle are classical; no priority is claimed for them. Search of all 133 PRs (2026-12-23): 'Perron' only in pr-91 and pr-106 (transfer matrix), 'nondegenerate' nowhere, 'min-max' only in pr-127, pr-128 and our open pr-132, none of which proves a min-max step.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86). In the dependency closure through pr-127 (the root proof cites its definitions and lemmas, not KSHam.result): ham, pot, inner, shift, act, Inv and the shift, sum_conj and pot_act lemmas. Its clause 5 (trivial kernel) is not a ground-state statement; this record gives the ground state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap on pr-86 (pr-127). Imported dependency: clause 5 (alpha lam nq psi <= qf psi for mean-zero psi under P1 S lam) feeds clause 1, and nq and P1 are its definitions. Its limitation 'the min-max step ... is not formalised' is closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/100",
+      "relationship": "Credited Z/2 Kogut-Susskind strong-coupling gap (pr-100): gap stated variationally, eigenvalue existence not formalized. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/109",
+      "relationship": "Credited S3 Kogut-Susskind gap (pr-109): exact electric splitting, gap stated variationally for a near-ground state. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited nonabelian transfer-matrix vacuum uniqueness and clustering (pr-106), in harmonic form for the Euclidean kernel; this record is the Hamiltonian analogue, for eigenvectors of H. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+      "relationship": "Our open physical-gap record on pr-86's H (pr-132, not credited): a lower bound on gauge-invariant mean-zero states, exact at beta = 0. It has no ground-state or eigenvalue statement for beta > 0. Because the vacuum here is gauge invariant, the same min-max argument would turn its bound into a physical second-eigenvalue bound (not formalised here). Not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): Hamiltonian lattice gauge theory."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+      "relationship": "Perron-Frobenius theorem (Perron 1907, Frobenius 1912): classical background for the positivity and simplicity of the ground state."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: ground state and spectral gap of the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills",
+        "authors": [
+          "PASdeco (pr-86)"
+        ],
+        "relationship": "Hamiltonian, inner product, gauge action and physical subspace used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #86), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+        "title": "Kogut-Susskind electric gap for every finite group on pr-86",
+        "authors": [
+          "filipmm (pr-127)"
+        ],
+        "relationship": "Mean-zero electric bound used in clause 1.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #127), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-127's limitation named the missing min-max step for pr-86's H. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-ks-ground-state.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-ks-ground-state.json --lean (dependency pr-127, with its dependency pr-86, fetched by exact bundle hash). Theorem KSPF.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-127-f1f80a253841-e92a37cb64ca",
+      "use": "KSGap.result clause 5, cited first in the root proof, gives the mean-zero bound alpha lam nq psi <= qf psi used in clause 1; nq and P1 are pr-127's; pr-86's ham, pot, inner, act, Inv and lemmas enter through pr-127's own dependency closure.",
+      "importance": "Essential for clause 1: the second eigenvalue bound alpha lam is pr-127's constant."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the real-part reduction, the Euler-Lagrange, Perron-Frobenius positivity, nondegeneracy, gauge-invariance and min-max arguments, the Lean proofs and this record. No third-party code was copied."
+  },
+  "limitations": "The existence of a minimiser is a hypothesis (Gd Omega), discharged only at beta = 0 (clause 6). It needs compactness or the spectral theorem, which pr-86's eight imports do not provide. Adding a topology import changes the elaborated proof term of pr-86's own KSHam.result (a CharZero instance path through Real's FloorRing), so the verifier would reject the bundle. A self-contained version restating pr-86 with a compactness proof compiles, but exceeds the evidence size limit. All clauses are stated for every minimiser, so they apply to any ground state constructed elsewhere. P1 S lam is pr-127's hypothesis (discharged there by 1/D^2, and by |G| for S = G \\ {1}). The gap is positive only at strong coupling, when beta avg pot is below the electric constant, as in pr-100, pr-109 and pr-127. S must generate G; otherwise the ground state can be degenerate. Finite groups, finite volume, abstract link graph. Cayley Laplacian of a finite group, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
