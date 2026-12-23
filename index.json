@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Perron-Frobenius ground state of pr-86's Kogut-Susskind H, every finite group: any ground state is simple, positive and gauge invariant; min-max gap alpha lam",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-127-f1f80a253841-e92a37cb64ca"
+      ],
       "report": "reports/pr-134-6344511fd870-ed16d12087a6.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51350327886",
-      "updatedAt": "2026-12-23T14:11:32.414Z",
+      "updatedAt": "2026-12-23T14:11:37.469Z",
       "commentId": 7995377570,
       "needsResume": true
     },
