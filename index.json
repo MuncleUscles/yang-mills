@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-136-a5a39a1178aa-63106e71c743",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+            "points": "66",
+            "reason": "Verified proof-body use is substantive, not citation-only: pr-136 uses pr-132's KSPhys.pj, pj_sh, onT, low, Fx, and Gir to prove the charged forest vanishing lemma, the charged number-operator bound, the distance/central-charge discharge, and the square anchor. This is essential nonroutine reuse of Hoeffding/forest gauge-fixing machinery. Band2 rather than band3 because the reuse, while central, is of a specific prior formal component and the downstream result remains a limited conditional extension; no unusually strong demonstrated impact beyond that is shown."
+          }
+        ],
+        "reason": "Only eligible ID is pr-132. The dependency is verified with proof_body_use true and is meaningfully reused in the downstream proof. It is not merely replaceable routine infrastructure, but the evidence does not support band3. No other positive allocations are warranted."
+      },
       "dependencies": [
         "pr-132-01fef5c9a7e1-5d6f82bb022b"
       ],
       "report": "reports/pr-136-a5a39a1178aa-63106e71c743.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51362233792",
-      "updatedAt": "2026-12-23T15:24:22.480Z",
+      "updatedAt": "2026-12-23T15:24:30.025Z",
       "commentId": 7997219105,
       "needsResume": true
     },
