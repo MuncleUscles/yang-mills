@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Nonabelian gauge-Higgs screening at beta = 0 for every finite group: unitary gauge and exact perimeter law for Wilson loops and Higgs-dressed lines",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-128-c9b7653287bc-f9e0e047c5a9"
+      ],
       "report": "reports/pr-133-758fc3b9604a-98181d155961.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51334041632",
-      "updatedAt": "2026-12-23T12:51:55.819Z",
+      "updatedAt": "2026-12-23T12:52:01.215Z",
       "commentId": 7992836914,
       "needsResume": true
     },
