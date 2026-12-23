@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Static-charge confinement on pr-86's Kogut-Susskind H, every finite group: energy >= alpha lam min(d, g), linear in d for central charges, exact at beta = 0",
+  "claim": "For every finite group G, nonabelian included, on credited pr-86's Kogut-Susskind Hamiltonian H under pr-86's hypotheses, with a static charge given by a nontrivial one-dimensional character chi : G -> C (chi (a b) = chi a chi b, chi 1 = 1, chi z != 1 for some z), KSConf.result proves, with credited pr-132's Hoeffding components pj, Fx and Gir, and credited pr-127's nq and P1: Definitions: Q chi x y psi, the charged Gauss law psi (act h U) = chi (h x (h y)^-1) psi U (charge at x, anticharge at y); Op T, every U is fixed on the links of T by some gauge map h with chi (h x) != chi (h y); Ok k, every set of fewer than k links satisfies Op; Dst x y k, no set of fewer than k links joins x to y (some vertex set holds x, not y, and none of those links crosses it); Ch y x t, t is a path of links from y to x along their orientation; wl chi t U = prod over l in t of chi (U l), the open Wilson line. (1) Dst x y k implies Ok k if Gir k holds, or if chi z != 1 for a central z (then no girth is needed). (2) Charged forest lemma: if Op T, every charged state has zero Hoeffding component on T; no centrality is used. (3) Confinement bound: if P1 S lam and Ok k, every psi with Q chi x y psi has alpha lam k nq psi <= Re <psi, H psi>, for every beta >= 0. On a graph of girth g this applies with k = min(d(x, y), g), and with k = d(x, y) for a central charge. Charged states are orthogonal to the vacuum, so no mean-zero condition is needed. (4) Exact string tension at beta = 0, S = G \\ {1}: if Ok k and t is a duplicate-free path from y to x with k links, then alpha |G| k nq psi <= Re <psi, H psi> on Q, wl chi t satisfies Q, wl chi t 1 = 1, and H (wl chi t) = alpha |G| k wl chi t. So whenever Ok d(x, y) holds (a central charge, or d(x, y) <= g) and an oriented path of d(x, y) links joins y to x, the charged-sector minimum is exactly alpha |G| d(x, y): string tension alpha |G| per link. (5) Anchor: on pr-132's single square (link i from i to i + 1), Ok 2 holds for the opposite corners x = 2, y = 0, and [0, 1] is a path from 0 to 2, so the minimum there is exactly 2 alpha |G|, for every G and chi.",
+  "novelty": "Addresses, for every finite group with a nontrivial one-dimensional character, the gaps named in credited pr-110 ('no string-tension, confinement, volume-uniform ... claim is made', Z/2 only) and in credited pr-80 ('No Hamiltonian, transfer matrix, area law, disorder-parameter expectation or confinement consequence is claimed', abelian character): here the static charge-anticharge sector of pr-86's Hamiltonian has a linear lower bound alpha lam min(d, g), exact alpha |G| d at beta = 0 when Ok d holds, attained by the open Wilson line. New arguments: (a) the charged Gauss law and the charged forest lemma: a gauge map that fixes U on T and sees the charge, built from a gauge fixing of T and a constant twist on the component of x, kills the charged Hoeffding component on T, with no centrality; (b) the distance condition Dst replaces the girth of our credited pr-132 for paths from x to y; for a central charge (every abelian G) the girth is not needed at all; (c) the open Wilson line lies in the charged sector, so the bound is attained; its eigenvalue alpha |G| |t| is the open-walk case of our credited pr-128's Casimir x length law (re-derived here for one-dimensional characters). The Hoeffding components and forest gauge fixing are pr-132's (neutral sector, closed loops, girth); this record adds the charged sectors, open lines and distance. Strong-coupling confinement of static charges (Kogut-Susskind 1975) is classical physics. Search of all PRs and credited records (2026-12-23): 'string tension' and 'confinement' appear only for Euclidean Wilson- and Polyakov-loop laws (e.g. pr-42, pr-89, pr-108, pr-118, pr-124) and as open items; 'charged sector', 'static charge' and 'open Wilson line' with a Hamiltonian appear nowhere.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+      "relationship": "Our credited physical electric gap (pr-132). Imported dependency: pj (Hoeffding components), pj_sh, onT, low, Fx, Gir and its root theorem (clause 4, the square has Gir 4). Its neutral, closed-loop, girth argument is extended here to charged sectors, open lines and distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap for every finite group on pr-86 (pr-127): av, nq, P1, link and its clause 3 (P1 (G \\ {1}) |G|) are used; dependency of pr-132."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86): ham, act, shift, pot and its clause 3 (the quadratic form) are used; dependency of pr-127."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/110",
+      "relationship": "Credited Z/2 torelon and glueball states (pr-110): no string-tension or confinement claim. Here the static-charge sector has a linear lower bound and an exact string tension at beta = 0, for every finite group."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Credited Wilson-'t Hooft operator algebra (pr-80): finite abelian group with a supplied character, no Hamiltonian or confinement consequence. Here a supplied one-dimensional character labels the static charge of a Hamiltonian sector. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Our credited Wilson-loop states on pr-86 (pr-128): its Casimir x length law holds for every duplicate-free link list, so the open line wl chi t (its lp chi t) is already an eigenstate there; pr-128 proves gauge invariance only for closed walks and no lower bound. Here the open line is placed in the charged Gauss sector and matched by a lower bound. Not imported (the eigenvalue is re-derived)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/133",
+      "relationship": "Our credited gauge-Higgs screening at beta = 0 (pr-133): with Higgs matter, Higgs-dressed lines obey a perimeter law. Here, without matter, the charged sector is confined (energy linear in the distance). Not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): Hamiltonian lattice gauge theory; at strong coupling static charges are joined by a string of excited links, energy proportional to its length."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: confinement of static charges (linear static potential) for the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+        "title": "Physical electric gap of pr-86's Kogut-Susskind Hamiltonian for every finite group",
+        "authors": [
+          "filipmm (pr-132)"
+        ],
+        "relationship": "Hoeffding components, forest gauge fixing and peel lists used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #132), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills",
+        "authors": [
+          "PASdeco (pr-86)"
+        ],
+        "relationship": "Hamiltonian and gauge action used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #86), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Classical strong-coupling picture of confinement.",
+        "priority_evidence": "Phys. Rev. D 11 (1975)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 no record bounded the energy of a static-charge sector of pr-86's Hamiltonian (pr-110 and pr-80 name it as open). Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-charged-confinement.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-charged-confinement.json --lean (dependency pr-132 fetched by exact bundle hash, with its closure pr-127 and pr-86). Theorem KSConf.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+      "use": "KSPhys.result is cited at the start of the root proof; its clause 4 (Gir 4 on the square, from peel lists) proves the anchor (5). The charged forest lemma (2) and the bounds (3) and (4) apply pr-132's Hoeffding components pj with pj_sh, onT and low; clause (1) uses pr-132's Fx and Gir.",
+      "importance": "Essential: the confinement bound is pr-132's Hoeffding number-operator bound applied to charged states, and the gauge fixing of forests is pr-132's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the charged Gauss law, the charged forest lemma and its discharges (gauge fixing with a twist, central charges), the distance condition, the open Wilson-line eigenstate, the confinement and exact clauses, the anchor, the Lean proofs and this record. The Hoeffding components and forest gauge fixing are from our credited pr-132. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume, abstract link graph. Only one-dimensional charges: chi is a nontrivial multiplicative character, so perfect groups (A5) have none, and higher-dimensional (matrix-valued) charges such as the SU(N) fundamental are not covered. The distance and girth enter as hypotheses (Dst, Gir), discharged on the single square only (Gir through pr-132's peel lists), not on a concrete d-dimensional torus. For a noncentral charge the bound is capped at the girth: min(d, g) comes from the proof (a set with a cycle need not be gauge-fixable), and the cap is physical: for the sign charge of S3, a loop of 2-dimensional flux through each of x and y gives a charged state of energy alpha |G| (|C_x| + |C_y|) at beta = 0, independent of d (screening by gluons; not formalised). So linear confinement at every distance is proved only for central charges (every abelian G). Exactness holds at beta = 0 and S = G \\ {1} only, for a duplicate-free path along link orientation. For beta > 0 the lower bound (3) still holds, but it bounds Re <psi, H psi> itself, not the energy above the beta > 0 ground state (which is positive and not identified), so for beta > 0 no static potential is bounded and no eigenvalue is claimed. For a general S the constant lam is a hypothesis P1 S lam, as in pr-127. Cayley-graph electric term of a finite group, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
