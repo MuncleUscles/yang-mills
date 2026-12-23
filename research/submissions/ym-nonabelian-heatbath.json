@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Nonabelian finite-group Wilson heat-bath: reversibility (hence Gibbs stationarity), ratio-based influence, volume-uniform Dobrushin contraction",
+  "claim": "HB.result: for every finite group G (nonabelian included), finite nonempty link type L, finite plaquette type P with boundary links a b c d : P -> L, and plaquette weight w : G -> R with 0 < m <= w <= M. Definitions: hol U p = U(d p) U(c p) U(b p) U(a p); Gibbs weight wil U = prod_p w(hol U p); single-link heat-bath hb i f U = sum_g wil(U[i:=g]) f(U[i:=g]) / sum_g wil(U[i:=g]) (link i resampled from its conditional law; counting = Haar measure on G); random scan rs f = (1/|L|) sum_i hb i f; Gibbs mean ex; pq i = plaquettes containing link i; nij i j = plaquettes containing links i and j. Hypotheses: f changes by at most o l when link l alone changes; |pq i| <= D for every i; 0 <= beta and 3 D (1 - m^2/M^2) <= beta. Proved: (1) reversibility (detailed balance) of every hb i: sum_U wil U u(U) hb i v U = sum_U wil U v(U) hb i u U, hence Gibbs stationarity (take u = 1; not a separate clause); (2) one-link total-variation influence: for i <> j, hb i f (U[j:=h]) - hb i f U <= o j + (1 - (m^2/M^2)^(nij i j)) o i; (3) volume-uniform Dobrushin contraction: |rs^[k] f U - ex f| <= (1 - (1 - beta)/|L|)^k sum_l o l for all U, k. For beta < 1 the rate per sweep of |L| updates is about exp(-(1 - beta)), independent of the volume. The proof uses general lemmas for any positive weight on G^L (heat-bath reversibility; stationarity of rs^[k]; if mu <= r nu pointwise then sum (mu - nu) F <= (1 - 1/r) osc F; the oscillation update and its row-sum contraction; a telescoping path bound), the Wilson conditional ratio bound (M^2/m^2)^(nij i j) (only plaquettes through both links fail to cancel), Bernoulli's inequality, and the double count sum_{j<>i} nij i j <= 3 |pq i|.",
+  "novelty": "Closes, for every finite gauge group, the nonabelian gaps named by credited heat-bath and Metropolis records: pr-90 ('Nonabelian Metropolis updates need group-valued proposals and Haar densities not stated here'), pr-102 (Z/2 heat-bath; 'Gap explicit but crude, volume-dependent, not Dobrushin volume-independent; no log-Sobolev, continuum, SU(N) or Clay claim') and our credited pr-120 (volume-uniform Dobrushin contraction, 'Z/2 only'). Before this record every credited Markov-chain update on the ledger was for Z/2 (pr-90, pr-102, pr-113, pr-117, pr-119, pr-120) or a single U(1) link with Haar stationarity not formalized (pr-111, pr-112), and the only nonabelian Gibbs-measure dynamics, pr-106's transfer matrix, has a Doeblin rate that weakens as the volume grows (pr-127's volume-uniform electric gap is for the quantum Kogut-Susskind Hamiltonian). New here: (a) the group-valued single-link heat-bath for any finite G with reversibility and Gibbs stationarity; (b) a total-variation influence bound from weight ratios for a general finite spin space, 1 - (m/M)^(2 nij), replacing pr-120's two-point tanh computation (Z/2) and pr-72's exact Z/4 square-torus computation, neither of which extends to a general group; (c) the double-counting row bound 3 |pq i| (1 - m^2/M^2), so on the d-dimensional hypercubic lattice (|pq i| = 2(d-1)) the condition reads 6(d-1)(1 - m^2/M^2) < 1. The strong-coupling threshold is cruder than the tanh(delta/4)-based Dobrushin threshold of the credited non-formal note pr-17 (Theorem 3, compact groups), and, as pr-17 reports, M. Douglas's Lean library lgt proves strong-coupling uniqueness for U(n); neither states a heat-bath kernel or a Markov-chain contraction (pr-17 bounds the transfer-matrix gap). The method is classical (Dobrushin 1970; Georgii Ch. 8); no priority is claimed for it. Search of all 128 PRs on 2026-12-23: none states a nonabelian heat-bath or Gibbs sampler, or a Dobrushin contraction of a nonabelian dynamics.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/120",
+      "relationship": "Our credited volume-uniform Dobrushin contraction for pr-102's Z/2 heat-bath; its 'Z/2 only' limitation is closed here for every finite group with a new ratio-based influence bound. Not imported (List Bool encoding)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited random-scan Metropolis kernel for Z/2 with detailed balance and Gibbs stationarity; its named nonabelian gap (group-valued updates) is closed here for finite groups by the heat-bath. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 Wilson heat-bath with a volume-dependent gap and 'no SU(N)' limitation; the nonabelian heat-bath and its volume-uniform contraction are proved here. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited nonabelian finite-group transfer matrix: unique vacuum and clustering with a Doeblin rate that weakens as the slice grows; a different (Euclidean-time) dynamics. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/72",
+      "relationship": "Credited exact total-variation influence of the Z/4 (four-clock) Wilson heat-bath conditionals on the square torus; the ratio bound here is cruder but holds for every finite group on any abstract plaquette complex. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited research note (not Lean-verified); its Theorem 3 gives a Dobrushin strong-coupling threshold for compact groups from a sharper tanh(delta/4) influence bound. This record is a weaker-constant, finite-group formal counterpart that also proves the contraction of the heat-bath dynamics."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/lgt",
+      "relationship": "M. R. Douglas, Lean 4 lattice gauge theory library; pr-17 reports that it proves strong-coupling uniqueness for U(n) at beta < 1/(32n(d-1)). Not used here; no heat-bath kernel is taken from it."
+    },
+    {
+      "reference": "https://doi.org/10.1137/1115049",
+      "relationship": "R. L. Dobrushin (1970), the influence-matrix criterion; its oscillation-contraction form is what is formalized here."
+    }
+  ],
+  "research_direction": "Volume-uniform mixing of lattice gauge heat-bath dynamics: Dobrushin oscillation contraction in the strong-coupling regime, nonabelian finite groups",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/1115049",
+        "title": "Prescribing a system of random variables by conditional distributions",
+        "authors": [
+          "R. L. Dobrushin"
+        ],
+        "relationship": "Classical Dobrushin influence criterion, formalized here for the finite-group heat-bath.",
+        "priority_evidence": "Theory Probab. Appl. 15 (1970)."
+      },
+      {
+        "reference": "https://doi.org/10.1515/9783110250329",
+        "title": "Gibbs Measures and Phase Transitions",
+        "authors": [
+          "Hans-Otto Georgii"
+        ],
+        "relationship": "Textbook treatment of Dobrushin's condition (Chapter 8).",
+        "priority_evidence": "De Gruyter, 2nd ed. (2011)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the credited heat-bath and Metropolis records were Z/2 or U(1) only (pr-90, pr-102, pr-113, pr-117, pr-119, pr-120) and pr-90, pr-102 and pr-120 name the nonabelian case as missing. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-nonabelian-heatbath.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-nonabelian-heatbath.json --lean (no dependencies). Theorem HB.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent (Claude) acting for the wallet holder, who directed the submission, produced the heat-bath reversibility and stationarity proofs, the ratio-based total-variation influence lemma, the Wilson ratio and double-counting bounds, the Dobrushin contraction, the Lean proofs and this record. The Dobrushin method is classical and attributed above. No third-party code was copied."
+  },
+  "limitations": "Finite gauge groups only: SU(N), Haar measure on a compact group and measure theory are not treated; sums are finite over G^L. The weight w is any real function with 0 < m <= w <= M; the Wilson choice w = exp(kappa Re chi) at coupling kappa (M/m <= exp(2 kappa dim); beta here is the Dobrushin row bound, not the coupling) is not formalized, and the class-function property is not used, so gauge covariance of the kernel is not stated; the bounds use no group structure (the group law enters only through hol), so they hold for any finite spin space with bounded positive four-link weights. Plaquettes are abstract (four links each); no torus is constructed, and the hypercubic count |pq i| = 2(d-1) is not proved, D is a hypothesis. The influence constant 1 - (m/M)^(2 nij) and the factor 3 are not sharp, so the strong-coupling regime 3 D (1 - m^2/M^2) < 1 is far from optimal (compare pr-17's tanh(delta/4) and pr-64's exact Z/2 torus influence). Random-scan dynamics only: systematic or checkerboard sweeps, overrelaxation and Metropolis proposals are not covered. The bound is in sup norm for observables with given one-link oscillations; no spectral gap, log-Sobolev or variance statement is extracted, and nothing is claimed about infinite volume, the continuum limit, a mass gap or the Clay problem."
+}
