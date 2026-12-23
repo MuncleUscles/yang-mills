@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Physical electric gap of pr-86's Kogut-Susskind Hamiltonian for every finite group: girth x one-link gap, exact 4 alpha |G| at beta = 0 by a plaquette state",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-127-f1f80a253841-e92a37cb64ca"
       ],
       "report": "reports/pr-132-01fef5c9a7e1-5d6f82bb022b.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51328132824",
-      "updatedAt": "2026-12-23T12:35:40.448Z",
+      "updatedAt": "2026-12-23T12:35:47.434Z",
       "commentId": 7991911367,
       "needsResume": true
     },
