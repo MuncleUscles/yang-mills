@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "'t Hooft flux sectors of pr-86's Kogut-Susskind H on the periodic torus, every finite group: flux in k directions costs alpha |G| k L, exact at beta = 0",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-132-01fef5c9a7e1-5d6f82bb022b"
       ],
       "report": "reports/pr-139-7f00936e4dd8-6ccc18d92fa0.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51385404270",
-      "updatedAt": "2026-12-23T17:09:02.571Z",
+      "updatedAt": "2026-12-23T17:09:09.412Z",
       "commentId": 8000754495,
       "needsResume": true
     },
