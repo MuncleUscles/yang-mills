@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Elitzur's theorem for arbitrary open paths on pr-41's finite-group Gibbs state: Haar-uniform open-path holonomy, gauge-orbit averaging, sharpness",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-129-c6a15d1c01b5-ca0df3934eec.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51323187137",
-      "updatedAt": "2026-12-23T11:56:47.083Z",
+      "updatedAt": "2026-12-23T11:56:52.688Z",
       "commentId": 7991138012,
       "needsResume": true
     },
