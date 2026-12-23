@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Nonabelian gauge-Higgs screening at beta = 0 for every finite group: unitary gauge and exact perimeter law for Wilson loops and Higgs-dressed lines",
+  "claim": "For every finite group G, finite link graph src, tgt : L -> V, G-valued Higgs field phi : V -> G and complex hopping weights k_l : G -> C, YMH.result proves, at beta = 0, with pr-86's gauge action act and credited pr-128's walks Wk, holonomy hc and loops lp: bw k phi U = prod_l k_l(phi(tgt l)^-1 U_l phi(src l)); ex k F = sum_{phi,U} bw * F; av k F = ex k F / ex k 1; dressed line dl psi C x y phi U = psi(phi(y)^-1 hc U C phi(x)); kh k psi = sum_g k(g) psi(g); kz k = sum_g k(g); wl k psi C = prod_m (m in C ? kh(k_m, psi) : kz(k_m)). For every psi with Sph psi: (1) closed-walk loops lp psi C are gauge invariant (pr-128) and equal dl psi C x x; (2) unitary gauge, for all weights and observables F: sum_phi sum_U bw * F(act phi^-1 U) = |G|^|V| sum_U prod_l k_l(U_l) F(U); (3) for class-function weights, ex k 1 = |G|^|V| prod_l kz(k_l); (4) for every walk C from x to y: dl is invariant under phi -> h phi, U -> act h U; if C has no repeated link and the weights are class functions, ex k (dl psi C x y) = |G|^|V| wl k psi C, and if every kz(k_l) != 0, av = prod_{l in C} kh(k_l, psi)/kz(k_l): an exact perimeter law for Wilson loops (x = y) and Higgs-dressed open lines; with one class weight k0 (kz k0 != 0) it is (kh k0 psi / kz k0)^|C|; for every sign sigma (Sph sigma, sigma^2 = 1, nontrivial) and weights 1 + t_l sigma, av = prod_{l in C} t_l, credited pr-105's zero-plaquette value for G = Z/2; (5) pure gauge (k = 1): kh = 0 for nontrivial psi; (6) center-blind (adjoint-type) matter (k(zg) = k(g), psi(zg) = c psi(g), c != 1): kh = 0, so such loops are not screened; (7) S3 (pr-128's Fin 6 model): kS a b = 1 + a sg + b chi_2 (chi_2 = 2 ch) is invariant under gm-conjugation, kz = 6, kh(kS, sg) = 6a, kh(kS, ch) = 3b; hence (a corollary, not a Lean clause), by (4) with pr-128's s3Group, Sph ch and Sph sg, the sign loop is a^|C| and the 2-dimensional loop (b/2)^|C|: sign-representation matter (b = 0) leaves the 2-dimensional loop at 0.",
+  "novelty": "Addresses, for every finite group but only at beta = 0 (pr-105 holds at all plaquette couplings for Z/2), the gap named in credited pr-105's limitations, 'Z/2 gauge group with Z/2 fundamental Higgs field only: no SU(N), no nonabelian or adjoint matter, where screening is subtler and the subset expansion does not apply'. pr-105 already gave credited pr-87's coupling ('no Gibbs measure, phase diagram, screening or confinement statement') its Z/2 measure and screening law; here it holds for G-valued matter and every finite group. New here: (a) the nonabelian unitary gauge for every weight and observable; (b) the exact gauge-Higgs expectation of every Sph Wilson loop and of every Higgs-dressed open line (whose undressed counterpart vanishes in pure gauge by Elitzur's theorem: credited pr-41, and credited pr-129 for open paths), with per-link weights; (c) the center-blind (adjoint-type) selection rule and the representation dependence of screening (S3 anchor); (d) the sign-character anchor reproducing pr-105's zero-plaquette law for every group with a sign. The link integration uses the weighted convolution identity sum_g k(g) psi(gX) = kh * psi(X), which is clause (4) of our credited pr-124, re-proved here over C (pr-124 is not imported: its closure and pr-128's exceed the import limit). The ratio kh/kz is pr-124's rt (applied there to the plaquette weight): in pure gauge it decays with the area (pr-124: rt^(mn)), with Higgs matter at beta = 0 with the perimeter. Search of all 132 PRs (2026-12-23; #129-#132 are ours, none on Higgs): 'Higgs' appears only in pr-87 and pr-105, 'screening' and 'unitary gauge' only in pr-105.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Our credited Wilson-loop states (pr-128). Imported dependency: walks Wk, holonomy hc, loops lp, its root theorem KSW.result (clause 1 proves the first conjunct), hc_act, the Sph lemmas and the Fin 6 S3 model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/105",
+      "relationship": "Credited Z/2 gauge-Higgs screening (pr-105, QdanF): its limitation names the nonabelian case; its zero-plaquette value prod t_e is the sign clause of (4) here for G = Z/2. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/87",
+      "relationship": "Credited gauge-Higgs action and covariant hopping (pr-87): no Gibbs measure or screening statement (supplied for Z/2 by pr-105). For G-valued matter its hopping term ||phi(tgt) - rho(U) phi(src)||^2 is a function of phi(tgt)^-1 U phi(src), the argument of the weights here. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Our credited character-ratio area law (pr-124): source of the weighted convolution lemma (its clause 4), re-proved here, and of the ratio rt whose area law contrasts with the perimeter law here. Our credited pr-126 proves Sph functions orthogonal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86): gauge action act and shift, in pr-128's closure."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.19.3682",
+      "relationship": "Fradkin and Shenker (1979): phase diagrams of lattice gauge theories with Higgs fields; unitary gauge and the absence of a sharp confinement-Higgs transition for fundamental matter."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler, Gauge field theories on a lattice, Ann. Phys. 110 (1978) 440-471: rigorous lattice gauge-Higgs theory, including the beta = 0 line and the perimeter law in the Higgs region."
+    }
+  ],
+  "research_direction": "Matter fields: exact screening of Wilson loops by Higgs matter in finite-group lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/105",
+        "title": "Exact gauge-Higgs screening: plaquette independence and area decay",
+        "authors": [
+          "QdanF (pr-105)"
+        ],
+        "relationship": "Its Z/2 gauge-Higgs screening law is generalised here to every finite group.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #105), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-105's nonabelian-matter limitation was open. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-higgs-screening.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-higgs-screening.json --lean (dependency pr-128 fetched by exact bundle hash). Theorem YMH.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-128-c9b7653287bc-f9e0e047c5a9",
+      "use": "KSW.result clause 1 (closed-walk Wilson loops are gauge invariant), instantiated with trivial pr-86 data (no plaquettes, S empty, alpha = beta = 0), proves the first conjunct; hc, Wk, lp, hc_act, Sph and its lemmas, and the S3 model are pr-128's.",
+      "importance": "Essential: the screened observables are pr-128's Wilson loops, and unitary gauge runs through its holonomy covariance."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the unitary-gauge reduction, the link integration, the perimeter-law and selection clauses, the anchors, the Lean proofs and this record. The convolution lemma follows our credited pr-124. No third-party code was copied."
+  },
+  "limitations": "beta = 0 only: there is no plaquette term, so links decouple in unitary gauge; with beta > 0 the loop expectation is not computed and no phase diagram (Fradkin-Shenker) is claimed. The Higgs field is G-valued (frozen radial mode, as for SU(2) fundamental matter); a general representation-valued Higgs field is not covered. The perimeter law needs class-function weights, a walk without repeated links, and nonzero kz on every link. Clause (2) holds for every weight, but (4) needs class weights: pr-87's hopping with a fixed matter vector is in general not a class function; the trace hopping Re tr rho(phi(tgt)^-1 U phi(src)) is. Sph is a hypothesis; pr-124 and pr-128 discharge it for multiplicative characters and for S3's two nontrivial characters (not restated here). Finite groups, finite volume, abstract link graph, counting measure: no SU(N), Haar measure, continuum, infinite-volume or mass-gap claim. Unitary gauge and the strong-coupling Higgs expansion are classical (Fradkin-Shenker 1979); the contribution is the exact formal statement for every finite group."
+}
