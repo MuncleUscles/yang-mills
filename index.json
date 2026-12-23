@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Static-charge confinement on pr-86's Kogut-Susskind H, every finite group: energy >= alpha lam min(d, g), linear in d for central charges, exact at beta = 0",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-136-a5a39a1178aa-63106e71c743.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51362233792",
-      "updatedAt": "2026-12-23T15:15:34.237Z",
+      "updatedAt": "2026-12-23T15:15:42.869Z",
       "commentId": 7997219105,
       "needsResume": true
     },
