@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "'t Hooft flux sectors of pr-86's Kogut-Susskind H on the periodic torus, every finite group: flux in k directions costs alpha |G| k L, exact at beta = 0",
+  "claim": "For every finite group G, on credited pr-86's Hamiltonian H = ham a b c d (G \\ {1}) w alpha beta over the periodic torus (Z/L)^n (links (x, mu) from x to x + e_mu, plaquettes any directed 4-cycles as pr-86 requires, alpha, beta >= 0), KSFlux.result proves: Definitions: tw mu c z, the twist U_l -> U_l z on the cut {(x, mu) : x_mu = c}; Fl mu z zeta psi (the 't Hooft flux sector): z central, zeta != 1, psi (tw mu 0 z U) = zeta psi U; Ph, gauge invariance; pl chi D x, the product of the Polyakov loops chi (U_(x, mu) ... U_(x + (L-1) e_mu, mu)), mu in D; en psi = Re <psi, H psi>. (1) Flux bound with sector splitting, for every beta >= 0: let D be a set of k directions, psi gauge invariant with Fl nu (z nu) (zeta nu) psi for every nu in D, and phi gauge invariant, mean zero and invariant under tw mu 0 (z mu) for some mu in D. If Gir g (credited pr-132's girth condition), then alpha |G| (g ||phi||^2 + k L ||psi||^2) <= en (phi + psi). (phi = 0, g = 0: flux in k directions costs alpha |G| k L.) (2) Exactness at beta = 0: if chi : G -> C is multiplicative, chi 1 = 1 and chi z != 1 for a central z, then pl chi D x is gauge invariant, lies in Fl mu z (chi z) for every mu in D, and satisfies H pl = alpha |G| k L pl at beta = 0 (pl is 1 at U = 1 by its definition, so it is nonzero). So at beta = 0 the sector minimum is exactly alpha |G| k L, attained by Polyakov loops (torelons): string tension alpha |G|.",
+  "novelty": "Gaps named by credited records: pr-116 (A4bailout, abelian transfer kernel): 'a full orthogonal decomposition of the wavefunction space into sectors, Polyakov-loop correlators and string tension are not formalized'; pr-51: it does not 'relate sector eigenvalues to Polyakov-loop correlators or a string tension', and pr-116 closed its other gap (sharpness for every k ≥ 2) for abelian modes; pr-17 (note, Theorem 2(3)) states, nonformally, 'an orthogonal center-symmetry decomposition into electric-flux sectors'. Here, for every finite group, the flux sectors of the Hamiltonian get the bound alpha |G| k L, sharp for every k. New argument (cut pigeonhole and slice gauge): the gauge map equal to z on the slice x_mu = c + 1 turns tw c z into tw (c + 1) z on gauge-invariant states, so the flux through every cut equals that through cut 0; the L cuts of a direction are disjoint, so a set of fewer than k L links misses some cut in a flux direction; the Hoeffding component of credited pr-132 on that set is invariant under that cut's twist and also zeta-covariant, so it vanishes, and pr-132's lemma low gives k L ||psi||^2 <= sum_l ||psi - A_l psi||^2. The splitting uses that the electric form is block diagonal between twist-invariant and zeta-covariant states, with pr-132's clause 1 on the neutral part. Not new: the cut twist and Polyakov covariance P -> z P are pr-15's (Euclidean); the Polyakov product is a closed walk of kL links, so its eigenvalue is our credited pr-128's Casimir x length law; our credited pr-136 kills charged Hoeffding components by a centre twist on a vertex set (open lines), while here the twist sits on a cut winding the torus, with no charges. pr-51 proves the analogous weight bound kL for abelian divergence-free character fields (transfer-kernel modes); here the statement is for wavefunctions of every finite group. Electric flux sectors and confinement at strong coupling are classical physics ('t Hooft 1979; Kogut-Susskind 1975).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+      "relationship": "Our credited physical electric gap (pr-132). Imported dependency: pj (Hoeffding components), pj_sh, pj_inv, onT, low, Gir and its root theorem (clause 1, the girth bound, used on the neutral part). Its neutral, girth argument is extended here to centre-flux sectors on the torus."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap for every finite group (pr-127): av, nq, ed, pyth, link and its clause 3 (P1 (G \\ {1}) |G|) are used. From its dependency, credited pr-86 (finite-group Kogut-Susskind Hamiltonian): ham, act, shift, pot, Inv and its clause 3 (the quadratic form). Both are in pr-132's closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/136",
+      "relationship": "Our credited charged sectors (pr-136): a centre twist on a vertex set kills charged Hoeffding components, so static charges cost alpha |G| per link at beta = 0 (open Wilson lines). Here there are no charges: the twist acts on a cut winding the torus, and the cut pigeonhole gives k L for flux in k directions. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Our credited Casimir x length law (pr-128): a loop state on a duplicate-free closed walk C has energy alpha |C| |G| at beta = 0. The Polyakov product in (2) is such a walk with kL links, so its eigenvalue is that law (re-derived here for one-dimensional characters); new is its flux-sector membership and the matching sector bound. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/116",
+      "relationship": "Credited block-diagonal transfer operator in electric-flux sectors (pr-116, A4bailout): abelian, transfer kernel, joint eigenfunctions of cut shifts; names string tension and the sector decomposition as not formalized. Here: the Hamiltonian, every finite group, exact string tension alpha |G|. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+      "relationship": "Credited flux conservation for abelian divergence-free character fields (pr-51): weight >= kL for k flux directions, sharp for one direction there and for every k in pr-116. Here the energy analogue for wavefunctions of every finite group, sharp for every k. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited research note (pr-17): Theorem 2(3) states, without formal proof, an orthogonal center-symmetry decomposition of the transfer matrix into electric-flux sectors. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/110",
+      "relationship": "Credited Z/2 torelon and glueball states (pr-110): exact trial energies, 'not a proof that the torelon or glueball is the lowest physical excitation'. Here the torelon is the lowest state of its flux sector at beta = 0, for every finite group with such a character."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: electric-flux (centre) sectors and the string tension for the finite-group Kogut-Susskind Hamiltonian on the torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+        "title": "Physical electric gap of pr-86's Kogut-Susskind Hamiltonian for every finite group",
+        "authors": [
+          "filipmm (pr-132)"
+        ],
+        "relationship": "Hoeffding components and the girth bound used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #132), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 no record bounded the energy of a centre-flux sector; pr-116 and pr-51 name its string tension as not formalized. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-electric-flux-torus.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-electric-flux-torus.json --lean (dependency pr-132 fetched by exact bundle hash, with its closure pr-127 and pr-86). Theorem KSFlux.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+      "use": "KSPhys.result is cited at the start of the root proof; its clause 1 (girth bound on gauge-invariant mean-zero states) bounds the neutral part in clause (1). The flux bound applies pr-132's Hoeffding components pj with pj_sh, pj_inv, onT and low.",
+      "importance": "Essential: the flux bound is pr-132's Hoeffding number-operator bound with the forest step replaced by the cut pigeonhole, and the neutral part uses its root theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the torus encoding, the centre twists, the slice-gauge and cut-pigeonhole arguments, the flux bound and sector splitting, the Polyakov-loop eigenstates, the Lean proofs and this record. The Hoeffding components are from our credited pr-132. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume, the periodic torus with one orientation per link. A nontrivial flux sector needs a nontrivial centre (S3 and A5 have none, so for them the statement is empty). Exactness needs a one-dimensional character that is nontrivial on z; for some groups (the quaternion group Q8 and z = -1) none exists, and the minimum over the sector is then not identified; the lower bound still holds. Only S = G \\ {1} (credited pr-127's sharp one-link constant |G|), not a general S. Plaquettes are pr-86's directed 4-cycles (hcyc) on the torus links. These are standard plaquettes only for L <= 2; for L = 4 they are straight winding loops, and for L = 3 or L >= 5 none exist, so P is empty and beta drops out. The proof uses only pot >= 0, so the bound would survive any nonnegative magnetic term (not formalised). For beta > 0 the bound is on Re <psi, H psi> itself, not above the beta > 0 ground state, H is not shown to preserve a flux sector, and no eigenvalue is claimed. The splitting (1) treats one neutral part and one flux part, not the full decomposition into all centre characters; the girth hypothesis Gir g is not discharged here (PR #138 proves Gir min(4, N) on its own torus encoding; not imported). No continuum, infinite-volume or Clay mass-gap claim."
+}
