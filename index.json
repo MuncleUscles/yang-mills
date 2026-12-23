@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Kogut-Susskind electric gap for every finite group on pr-86: Efron-Stein tensorization, canonical-path constant 1/D^2, exact |G| for S = G minus 1",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-127-f1f80a253841-e92a37cb64ca.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51296566743",
-      "updatedAt": "2026-12-23T09:41:33.670Z",
+      "updatedAt": "2026-12-23T09:41:41.008Z",
       "commentId": 7987286615,
       "needsResume": true
     },
