@@ -20,13 +20,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-129-c6a15d1c01b5-ca0df3934eec",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-41-fd0de4ae5015-5be985175796",
+            "points": "20",
+            "reason": "Concrete mathematical reuse is demonstrated: the downstream root proof obtains Gibbs gauge invariance from this artifact's result clause 3.1 and applies it to the open-path uniform law. Its expectL, expect_one, expect_comp_equiv and gaugeEquiv also supply the normalized expectation and invariance infrastructure used for general gauge-invariant energies and orbit averaging. This is useful reuse, not merely an import or citation. However, these are classical finite-sum constructions and reindexing arguments with straightforward replacements; the general-path covariance and joint-law arguments are supplied downstream. One infrastructure band is justified, without discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence supports meaningful but replaceable known infrastructure, not impact beyond routine infrastructure warranting band2 or band3. No artificial splitting, circular attribution or duplicate allocation is established by the supplied record. Multiple reused components are assessed together rather than rewarded separately. The remaining 40 points return to the downstream contributor; the existing 240-point upfront payout and fixed 300-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-41-fd0de4ae5015-5be985175796"
       ],
       "report": "reports/pr-129-c6a15d1c01b5-ca0df3934eec.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51323187137",
-      "updatedAt": "2026-12-23T12:11:04.009Z",
+      "updatedAt": "2026-12-23T12:11:11.755Z",
       "commentId": 7991138012,
       "needsResume": true
     },
