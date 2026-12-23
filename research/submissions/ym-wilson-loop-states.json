@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Gauge-invariant Wilson-loop states of pr-86's Kogut-Susskind Hamiltonian, every finite group: Casimir x length law (eigenstates at beta = 0), S3 anchors",
+  "claim": "For every finite group G, nonabelian included, on credited pr-86's own Kogut-Susskind Hamiltonian H = ham a b c d S w alpha beta on wavefunctions of link configurations U : L -> G, under pr-86's hypotheses, KSW.result proves the following. Definitions: Wk x C y, C = [l1, ..., lk] is a walk of links from x to y; holonomy hc U C = U lk * ... * U l1 (pr-86's order); Sph phi: phi 1 = 1 and sum_g phi (x g y g^-1) = |G| phi x phi y (normalized characters); Wilson-loop state lp phi C U = phi (hc U C); Casimir en S phi = sum_{s in S} (1 - phi s). (1) Gauss law: for every closed walk C, lp phi C is gauge invariant (pr-86's Inv), and so is H (lp phi C), by pr-86's clause 1. (2) One-link law: if C has no repeated link and l is on C, sum_{s in S} lp phi C (shift l s U) = (sum_{s in S} phi s) lp phi C U; (3) if l is not on C, shift l s leaves lp phi C unchanged. (4) Casimir x length law: for C without repeated links, H (lp phi C) U = (alpha |C| en S phi + beta pot U) lp phi C U pointwise. At beta = 0 it is an exact eigenstate, energy alpha |C| en S phi. (5) lp phi C is nonzero (value 1 at U = 1), and for nonempty duplicate-free C and nontrivial phi it has mean zero, so it is orthogonal to the constant state. (6) Each plaquette [a p, b p, c p, d p] is a closed walk with lp phi = phi (hol . p), so with distinct links its state has energy 4 alpha en S phi + beta pot. (7) Anchor for every group: for nontrivial phi and S = G \\ {1}, en S phi = |G|, so the loop energy is alpha |C| |G|. (8) S3 = Fin 6 with dihedral product gm (a group structure exists; under any with product gm, the normalized 2-dimensional character ch and the sign sg satisfy Sph): the transpositions T3 are closed under inverse and conjugation, en T3 ch = 3 and en T3 sg = 6: pr-109's eigenvalues 3 and 6, now on gauge-invariant loop states (energies 3 alpha |C|, 6 alpha |C|, by clause 4).",
+  "novelty": "Closes the gap named in credited pr-109's limitations, 'no Gauss-law physical-subspace restriction is formalised (the two sector trials are electric eigenfunctions, not claimed gauge invariant)', for every finite group, and the limitation of our credited pr-127, 'No gauge-invariant excited state (Wilson loop) is exhibited'. It gives pr-86's Hamiltonian its first exact gauge-invariant excitations (eigenstates of the electric part, beta = 0). Before this record, gauge-invariant loop eigenstates with exact energies existed only for Z/2 (pr-110, 'Z/2 only'). New here: (a) gauge invariance of lp phi C for every finite group and every Sph phi, in pr-86's gauge action (holonomy covariance itself is classical, and was formalised for SL(2,C) traces in credited pr-88); (b) the one-link shift law on a loop of any length, by moving the shifted link to the front with cyclicity; (c) the exact Casimir x length law H psi_C = (alpha |C| en S phi + beta pot) psi_C for every finite group and every conjugation-closed S, with mean zero and the plaquette case; (d) the complete-graph anchor alpha |C| |G| and the S3 anchor matching pr-109's 3 and 6. The convolution identity sum_{s in S} phi (s X) = (sum_S phi) phi X for a spherical function is the lemma of credited pr-124 (re-proved here in about 20 lines, as our open pr-125 also did, because importing pr-124 next to pr-86 would exceed the import limit); it is a tool here, not the result. Wilson loops (1974) and the Kogut-Susskind strong-coupling loop states (1975) are classical; no priority is claimed for the physics. Search of all 127 PRs (2026-12-23): the exact phrase 'loop state' appears only in pr-110 (Z/2), pr-127 names its absence as a limitation, and 'eigenstate' and 'length law' appear nowhere.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86). Imported dependency: ham, pot, hol, shift, act, Inv and sum_conj, and its clause 1 (H preserves the physical subspace). The loop states here are its first exact gauge-invariant excitations (eigenstates at beta = 0)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/109",
+      "relationship": "Credited S3 Kogut-Susskind gap (pr-109): electric eigenvalues 3 and 6 on trials not claimed gauge invariant. Reproduced here on gauge-invariant loop states; not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/110",
+      "relationship": "Credited Z/2 gauge-invariant torelon and glueball states with exact energies (pr-110), Z/2 only. Generalised here to every finite group; not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Our credited sharp character-ratio Wilson-loop law (pr-124): source of the spherical-function equation Sph and the convolution lemma, re-proved here. Our credited pr-126 proves these Sph functions orthogonal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/125",
+      "relationship": "Our exact eigenvalues of pr-106's transfer kernel on Wilson loops (pr-125, open, not credited): Euclidean transfer matrix, which re-proved the same convolution lemma, on a Fin 3 x Bool encoding of S3; this record is the Hamiltonian counterpart."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric Poincare gap for every finite group on pr-86 (pr-127): its limitation 'No gauge-invariant excited state (Wilson loop) is exhibited' is closed here; the loop energies alpha |C| en S phi are consistent with its lower bound, and clause 7's |G| is the eigenvalue counterpart of its complete-graph constant |G|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/88",
+      "relationship": "Credited Mandelstam identities for SU(2) Wilson loops (pr-88): based-loop holonomy gauge covariance and Wilson-loop gauge invariance for SL(2,C) traces. Not imported; the finite-group character version is proved here."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): Hamiltonian lattice gauge theory and its strong-coupling loop excitations with energy proportional to length times the Casimir."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: exact gauge-invariant excitations of the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills",
+        "authors": [
+          "PASdeco (pr-86)"
+        ],
+        "relationship": "Hamiltonian, gauge action and physical subspace used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #86), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Classical strong-coupling loop states.",
+        "priority_evidence": "Phys. Rev. D 11 (1975)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 pr-109's gauge-invariance limitation was open for every group except Z/2 (pr-110). Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-wilson-loop-states.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-wilson-loop-states.json --lean (dependency pr-86 fetched by exact bundle hash). Theorem KSW.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-86-bacbec45a2b0-a217d5799947",
+      "use": "KSHam.result clause 1 (H maps gauge-invariant wavefunctions to gauge-invariant ones), cited first in the root proof, gives the physical-subspace half of clause 1. Every clause is stated on pr-86's ham, pot, hol, shift, act and Inv, and sum_conj is pr-86's.",
+      "importance": "Essential: the eigenstates are of pr-86's Hamiltonian on its physical subspace, and the Gauss law is in its gauge action."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the walk holonomy and Gauss-law argument, the one-link shift law, the Casimir x length law, the plaquette and anchor clauses, the Lean proofs and this record. The spherical-function lemmas follow credited pr-124 (ours); pr-125 (ours, open) re-proved the same lemma. The S3 group is re-encoded on Fin 6 because pr-86's imports lack Fintype on products. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume, abstract link graph. The loop states are exact eigenstates only at beta = 0: for beta > 0, H psi_C = (alpha |C| en + beta pot) psi_C holds pointwise, but pot varies with U, so psi_C is not an eigenstate of the full H and no eigenvalue is claimed. Sph is a hypothesis (it characterizes the normalized irreducible characters; their existence for a general G is not formalised); it is discharged for S3's ch and sg. Clauses 2, 4 and 5 need a walk without repeated links; a walk that reuses a link is not covered. Walks follow link orientation (src to tgt); loops traversing a link backwards (U^-1) are not covered. No min-max or gap statement: these are trial excitations whose energies alpha |C| en S phi bound the physical gap from above only once a variational argument is added. Cayley-Laplacian Casimir of a finite group, not the SU(N) Lie-algebra Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
