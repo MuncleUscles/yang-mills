@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Spherical functions are orthogonal for every finite group, from their equation alone: torus and genus-g sums on their span, and #108's S3 torus law",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-126-87d14aeb8bc4-cc633f62be38.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51293553592",
-      "updatedAt": "2026-12-23T09:16:01.899Z",
+      "updatedAt": "2026-12-23T09:16:07.411Z",
       "commentId": 7986553457,
       "needsResume": true
     },
