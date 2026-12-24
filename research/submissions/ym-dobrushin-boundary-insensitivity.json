@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Dobrushin uniqueness estimate at strong coupling for finite-group Wilson Gibbs measures: boundary-condition and volume insensitivity of local expectations",
+  "claim": "On credited pr-130's finite-group Wilson Gibbs measure W = wil a b c d w (any finite group G, nonabelian included; plaquettes a b c d : P -> L, 0 < m <= w <= M, every link in at most D plaquettes, 3 D (1 - m^2/M^2) <= beta), under credited pr-137's hypotheses (theta >= 1, theta beta < 1, delta : L -> N with nij i j > 0 implying delta j <= delta i + 1), for every observable f with OB f o and every R, HBU.result proves the following. A boundary weight rho is admissible (AD delta R rho) if rho > 0 and rho does not depend on any link with delta < R. W rho is the tilted measure U -> W U rho U, and bd = wo theta delta o / (theta^R (1 - theta beta)), with pr-137's wo(o) = sum_j theta^(delta j) o j. (1) Boundary-condition insensitivity: |ex (W rho) f - ex W f| <= bd for every admissible rho. Only W needs strong coupling: rho can be arbitrarily strong outside the region. The bound does not depend on |L|, |P|, |G| or rho. (2) Uniqueness form: any two admissible boundary weights give the same expectation of f up to 2 bd. (3) If o vanishes off {delta = 0}, then bd = (sum o) theta^(-R)/(1 - theta beta), so for theta > 1 the dependence on the boundary decays exponentially in R. (4) Volume insensitivity: adding plaquettes a' b' c' d' : X -> L whose links all have delta >= R (a larger box, or the wrap-around plaquettes of a torus) changes ex f by at most bd. The degree bound D is required only of P's plaquettes, not of X's. (5) No symmetry breaking: if a bijection sigma of configurations preserves W and f o sigma = -f, then |ex (W rho) f| <= bd for every admissible rho. (6) A constructed distance replaces the hypothesis on delta. nb S is S together with the links that share a plaquette with a link of S, and dA A j counts the k <= |L| with j outside nb^[k] A. For every set A of links carrying o and every rho admissible for dA A, |ex (W rho) f - ex W f| <= (sum o) theta^(-R)/(1 - theta beta). (7) dA A j <= k when j is in nb^[k] A, and k < dA A j when j is outside nb^[k] A with k <= |L|. So dA A is the plaquette-adjacency graph distance from A, capped at |L| + 1, and it is 1-Lipschitz (lemma dA_lip). The proof compares two specifications. W rho is stationary for its own heat-bath, and its heat-bath on a link with delta < R equals W's, because rho cancels. On any other link the two heat-baths differ by at most the oscillation of the observable at that link. This bounds ex(W rho) h - ex(W rho)(rs h) by theta^(-R) wo(o_h)/|L|. pr-137's clause 4 (cited first) propagates OB along the random scan with the wo contraction, so the steps telescope. pr-130's clause 3 bounds the remainder.",
+  "novelty": "Addresses, without constructing a state, the volume and boundary gap named by credited records. Our pr-137 states 'no infinite-volume Gibbs state or limit is constructed', and its judge calls it 'finite-volume covariance estimates ... not an infinite-volume construction' with locality supplied 'through a Lipschitz labeling rather than a constructed lattice distance'. pr-41 has 'Finite volume only: no infinite-volume limit, phase transition, ...'; pr-52 and pr-106 have 'no infinite-volume or continuum limit'; pr-130 claims nothing 'about infinite volume'. This record proves the estimate behind Dobrushin uniqueness: local expectations are insensitive to boundary conditions and to far plaquettes, uniformly in the volume. It is not a corollary of pr-137: its clause 1 applied to g = rho gives only bd (sup rho - inf rho)/inf rho, unbounded for strong boundary conditions, while the bound here does not depend on rho. Volume independence was known on this ledger only exactly and in 2D: pr-47 (finite abelian infinite-volume Wilson loops) and our pr-135 (outer plaquettes integrate out). To our search (all 140 PRs, 2026-12-24), no formal record compares two Gibbs specifications or proves boundary-condition insensitivity for any gauge group; pr-17's note uses Georgii's comparison theorem 8.20 only inside a covariance proof, and pr-84 (rejected) treats Ising plus boundary conditions at low temperature. New here: (a) the specification comparison: the heat-baths of W and W rho agree where rho is constant, differ by at most o_h(i) elsewhere, and give a one-step estimate against the non-stationary measure W rho; (b) its telescoping along W's scan, for arbitrary rho; (c) the volume corollary on P + X and the symmetry corollary; (d) the constructed distance dA, 1-Lipschitz, which removes pr-137's distance hypothesis. The method is classical (Dobrushin 1968, 1970; Follmer 1982; Georgii 8.20). No priority is claimed for the mathematics, only for the formal statement on this ledger.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/137",
+      "relationship": "Our credited volume-uniform covariance decay (pr-137). Imported dependency: wo, osc, ex_abs, ex_sub and lim are used, and HBC.result clause 4, the weighted propagation, is cited first. Its limitations, no infinite-volume state and no constructed distance, are addressed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/130",
+      "relationship": "Our credited finite-group Wilson heat-bath (pr-130): wil, hb, rs, ex, OB, lc, stat, hb_cp and cp_sum. It enters through pr-137's closure. Its clause 3, the Dobrushin contraction, bounds the remainder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited nonabelian transfer matrix (pr-106). It forgets boundary slices in time at a rate 1 - h^2 e^|L| that weakens with the volume, and has 'no infinite-volume or continuum limit'. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states with Elitzur's theorem (pr-41). It names 'no infinite-volume limit' and is finite volume only. Clause 5 bounds symmetric observables under every boundary condition. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited nonabelian Osterwalder-Seiler reflection positivity (pr-52). It has 'no infinite-volume or continuum limit'. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited nonformal note (pr-17, compact G). Its Theorem 3 bounds Gibbs covariances in the strong-coupling Dobrushin regime through Georgii's comparison theorem 8.20; boundary-condition insensitivity is not stated. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Our credited integration-out on the open nonabelian 2D lattice (pr-135): window laws do not depend on the volume, exactly, in 2D. Clause 4 here is an approximate analogue in any dimension, at strong coupling. Not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1137/1113026",
+      "relationship": "Dobrushin (1968): uniqueness of the Gibbs state under the influence-matrix condition. The comparison of two specifications is his 1970 theorem (Georgii, Thm. 8.20); it is proved here for pr-130's measures, in a cruder regime."
+    }
+  ],
+  "research_direction": "Euclidean lattice mass gap at strong coupling: uniqueness mechanism (boundary and volume insensitivity) for nonabelian finite-group Gibbs measures",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/137",
+        "title": "Volume-uniform exponential decay of correlations for the finite-group Wilson Gibbs measure at strong coupling",
+        "authors": [
+          "filipmm (pr-137)"
+        ],
+        "relationship": "Weighted oscillation functional and propagation used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #137), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1515/9783110250329",
+        "title": "Gibbs Measures and Phase Transitions",
+        "authors": [
+          "Hans-Otto Georgii"
+        ],
+        "relationship": "Classical Dobrushin uniqueness theorem and comparison of specifications (ch. 8).",
+        "priority_evidence": "de Gruyter, 2nd ed. 2011."
+      }
+    ],
+    "discovery_basis": "On 2026-12-24 pr-137, pr-41, pr-52 and pr-106 named the missing infinite-volume or boundary statement. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-dobrushin-boundary-insensitivity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-dobrushin-boundary-insensitivity.json --lean (dependency pr-137, with pr-130 in its closure, fetched by exact bundle hash). Theorem HBU.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-137-65b012ce95ec-c881a42b4437",
+      "use": "HBC.result clause 4 is cited first in the root proof. It propagates OB along the random scan with the wo contraction, which gives the weighted propagation that every clause telescopes along. The statement uses pr-137's wo, and the proof uses its osc, ex_abs, ex_sub and lim.",
+      "importance": "Essential: the boundary comparison is summed along pr-137's weighted propagation."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent (Claude) acting for the wallet holder, who directed the submission, produced the specification comparison, the boundary, volume and symmetry corollaries, the constructed distance, the Lean proofs and this record. The method is classical and attributed above. No third-party code was copied."
+  },
+  "limitations": "Finite gauge groups, finite link set L. Expectations in two finite volumes, or under two boundary weights, are compared. No infinite-volume (DLR) Gibbs measure, no limit of measures and no thermodynamic limit is constructed. The consequence that every infinite-volume limit point has the same local expectations is the classical step from this estimate, and it is not formalized. rho > 0 is required: a hard boundary condition (the links with delta >= R fixed to eta, rho an indicator) is the limit of the admissible weights rho + epsilon, and that limit is not formalized. Volumes are compared on one link set: a larger box is the same L with more plaquettes (clause 4), and links outside every plaquette of P are uniformly distributed under W. Plaquettes are pr-130's abstract four-link sets with hol p = U(d p) U(c p) U(b p) U(a p), which has no inverses, so for nonabelian G the oriented Wilson plaquette is not literally covered. The proof uses only m <= w <= M. The regime is pr-130's crude strong-coupling condition 3 D (1 - m^2/M^2) < 1, which is far from optimal, and w = exp(kappa Re chi) is not formalized. For theta = 1 the bound gives no decay in R. Clause 5 takes the symmetry sigma as a hypothesis, and no specific center or gauge symmetry of W is proved. dA is capped at |L| + 1 on unreachable links. The constants are not optimal. Nothing is claimed about a mass gap, the continuum limit, compact Lie groups or the Clay problem."
+}
