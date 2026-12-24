@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Volume-free Poincare inequality, L2 spectral gap and real spectrum of the finite-group Wilson heat-bath at strong coupling, on pr-130",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-140-2afbf9f0f3f1-9ae6af822457.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51492098023",
-      "updatedAt": "2026-12-24T02:46:50.442Z",
+      "updatedAt": "2026-12-24T02:46:56.937Z",
       "commentId": 8017666130,
       "needsResume": true
     },
