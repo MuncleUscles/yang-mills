@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Haar Gibbs states for every compact gauge group: pr-15's centre twist preserves the Haar product measure, so <chi(P_b)> = 0 at every coupling",
+  "claim": "For every second-countable topological group G with a Haar probability measure m (on a compact group: its normalized Haar measure, e.g. U(1), SU(N)), on credited pr-10's periodic lattice (Z/LZ)^d, HaarCtr.result proves the following. lnk m d L is the product of m over all links; wt Phi f U = Phi(S_f(U)) for pr-10's action S_f, any f : G -> R and any weight Phi : R -> [0, inf]; wi F = lintegral of wt F; Zl = wi 1; ex F = (Ew(Re F) + i Ew(Im F)) / Zl with Ew g = wi(g+) - wi(g-), so the Gibbs expectation uses Lebesgue integrals only, no Bochner integral. For every central z and direction tau: (1) for every slice t0, pr-15's centerTwist z tau t0 preserves lnk m d L, wi (F o twist) = wi F for every F >= 0, and ex (F o twist) = ex F for every complex observable F, with no measurability, boundedness or integrability assumption on F. (2) If Phi and f are measurable and Zl < inf: ex 1 = 1 when Zl != 0, and ex (chi(P_b)) = 0 for every base point b and every bounded measurable chi : G -> C with chi(z h) = omega chi(h), omega != 1 (P_b is pr-12's Polyakov loop), at every coupling and for every such weight, e.g. Wilson's exp(-beta S) with bounded f. (3) If m is also right invariant, gauge transformations preserve lnk m d L and, for a class function f, every Gibbs expectation. Proof: on twisted links U z = z U since z is central, so the twist is a product of left translations and identities and measurePreserving_pi gives (1); it is invertible (twist by z^-1), so lintegrals transform with no measurability, and pr-15's clause 1 gives S_f o twist = S_f. For (2), Ew is additive and real-homogeneous on bounded measurable integrands when Zl < inf (a pointwise positive/negative-part identity), so ex (omega F) = omega ex F; pr-15's clause 2 gives P_b o twist = z P_b, so ex(chi(P_b)) = omega ex(chi(P_b)) = 0.",
+  "novelty": "Closes the gap named by credited pr-15 (centre symmetry, 600) in its limitation: 'The Haar/Wilson Gibbs measure is not constructed here, and its twist invariance is not proved; that needs Haar measure invariance under multiplication by z. The rule therefore gives ⟨χ(P)⟩ = 0 only once such a measure-level invariance is supplied'. Clause (1) is exactly that measure-level invariance, for the Haar product measure of every compact group, and clause (2) is the resulting selection rule at every coupling, for every measurable weight with Zl < inf. It also answers credited pr-41's limitation for centre and gauge invariance: 'Finite gauge groups only: for compact Lie groups (U(1), SU(N)) the Haar product measure, its left/right invariance and integrability are not formalized here'. New: the Haar product measure on lattice gauge fields, its invariance under pr-15's twist, and a Gibbs expectation for every compact group. The expectation is written with Lebesgue integrals because the exported Bochner integral alone is over the verifier's node bound (the full proof exports at 1.95M of 2M nodes). Honest scope: centre symmetry of the Haar-Wilson measure and the selection rule are classical ('t Hooft 1978, Svetitsky-Yaffe 1982). The contribution is the measure-level formal statement for every compact group, which credited records name as missing. Open brilliantnodes #147 (2D area law with Haar measure) uses the same positive/negative-part device for a different theorem; no record in any state proves Haar twist invariance or a Haar Polyakov selection rule (search of all 149 PRs, 2026-12-25).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Credited centre symmetry (pr-15). Imported dependency: Contribution.result is cited first; clause 1 (action invariance under the twist) and clause 2 (P_b o twist = z P_b) are used; its named Haar gap is closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states with Elitzur and centre invariance (pr-41); its limitation names the missing Haar product measure for compact groups. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/12",
+      "relationship": "Credited axial gauge (pr-12): Polyakov loop polyakovLoop / linePath; in the closure through pr-15."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited Wilson lattice action (pr-10): lattice, LinkConfig, latticeAction, gaugeAct, class functions; in the closure through pr-15; its clause 1 gives gauge invariance of the action in (3)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/147",
+      "relationship": "Open record by brilliantnodes: 2D Wilson-loop area law with Haar measure, using Lebesgue integrals of positive and negative parts. Different theorem (no centre twist, no d-dimensional lattice); related technique."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0550-3213(78)90153-0",
+      "relationship": "'t Hooft (1978): centre symmetry and confinement in gauge theories."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0550-3213(82)90172-9",
+      "relationship": "Svetitsky and Yaffe (1982): centre symmetry and the Polyakov loop as the deconfinement order parameter."
+    }
+  ],
+  "research_direction": "Euclidean lattice route: Haar measure for compact gauge groups and centre symmetry of the Gibbs state",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+        "title": "Center symmetry on the lattice: twist invariance, Polyakov-loop covariance and selection rule",
+        "authors": [
+          "MuncleUscles (pr-15)"
+        ],
+        "relationship": "Its named gap (Haar invariance under multiplication by z) is closed here.",
+        "priority_evidence": "Credited, yang-mills PR #15."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0550-3213(82)90172-9",
+        "title": "Critical behavior at finite-temperature confinement transitions",
+        "authors": [
+          "Benjamin Svetitsky",
+          "Laurence G. Yaffe"
+        ],
+        "relationship": "Centre symmetry of the lattice Gibbs measure and the Polyakov-loop selection rule.",
+        "priority_evidence": "Nucl. Phys. B 210 (1982)."
+      }
+    ],
+    "discovery_basis": "pr-15's limitation and pr-41's limitation name the missing Haar product measure and its invariance. Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-haar-centre-symmetry-compact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-haar-centre-symmetry-compact.json --lean (dependency pr-15 fetched by exact bundle hash, with its closure pr-12 and pr-10). Theorem HaarCtr.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-15-c4fdad553730-72709631a002",
+      "use": "Contribution.result is cited first in the root proof; its clause 1 (latticeAction invariant under centerTwist) gives invariance of the Gibbs weight, its clause 2 (polyakovLoop of the twisted field is z times the original) gives the selection rule; centerTwist, IsCentral and fixed_zero are used.",
+      "importance": "Essential: the record supplies the measure-level invariance that pr-15's selection rule requires."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the measure-preservation argument, the positive/negative-part expectation and its linearity, the Lean code and this record. No third-party code was copied; writing the expectation with Lebesgue integrals of positive and negative parts follows the device of open brilliantnodes #147 (cited)."
+  },
+  "limitations": "Right invariance of m is a hypothesis in (3): it holds for every compact group by unimodularity, but Haar uniqueness exceeds the verifier's export node bound, so it is not proved here (it is automatic for abelian G). Elitzur's theorem is not included, because Fubini over the product measure does not fit the node bound. No SU(N) instance is in the bundle (its compactness proof also exceeds the bound); the theorem applies to any Haar probability measure, such as Mathlib's haarMeasure on a compact group. Zl < inf is a hypothesis of (2) (it holds for every bounded weight); positivity of Zl is not proved, and if Zl = 0 then ex is 0 by the convention x/0 = 0, so the selection rule in (2) has content only when Zl > 0. Finite volume only: nothing about spontaneous centre-symmetry breaking, deconfinement, Polyakov-loop correlators, area law, the continuum limit or a mass gap."
+}
