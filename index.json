@@ -13,15 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Matrix-valued static charges on pr-86's Kogut-Susskind H, every finite group: energy >= alpha lam min(d, g), linear in d under N-ality, exact at beta = 0",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-142-7e29aee99893-a672cb037e5b.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/51763439303",
-      "updatedAt": "2026-12-25T09:40:34.167Z",
+      "updatedAt": "2026-12-25T09:40:38.161Z",
       "commentId": 8062346151,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-153-58909430a0aa-538f36815786",
