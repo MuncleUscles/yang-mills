@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Lattice Yang-Mills in every dimension with Haar measure: Wilson loops are log-convex and decay no faster than an area law, at every coupling",
+  "claim": "YMW.result treats lattice Yang-Mills with Haar measure on the torus (Z/2M)^d, for every d (four included) and M >= 1. G is any compact second-countable topological group, mu a Haar probability measure on G, r any continuous unitary representation by n x n complex matrices, n >= 1, and beta any real number. Links are independent with law mu; the Gibbs weight is exp(beta S), S the sum of Re tr r(U_p) over all plaquettes in both orientations, so each plaquette has Wilson's weight exp(2 beta Re tr r(U_p)). W(R, T) is the Gibbs mean of Re tr r of the R x T Wilson loop with corner x in the plane (i, j), i != j, divided by n. (1) W does not depend on x, and W_ij(R, T) = W_ji(T, R). (2) Log-convexity: W(a+b, T)^2 <= W(2a, T) W(2b, T) for all a, b <= M and all T; by (1) also in the other side. (3) Area-law lower bound: |W(1, 1)|^(R T) <= W(R, T) for all even R, T <= 2M; so W >= 0 for even sides and the static potential grows at most linearly. (4) If beta > 0, n >= 2 and the image of r contains SU(n) (every A with A^* A = 1 and det A = 1), then W(1, 1) > 0 for every x and plane. With (3): for SU(n), in every dimension and volume and at every beta > 0, even-sided Wilson loops are positive and decay no faster than exp(-s R T), s = -log W(1, 1). Proof: reflect in the site hyperplanes x_i = 0 and x_i = M. Sharing the action (weight 1 inside a closed half, 1/2 on the mirrors) writes the Gibbs weight as h(U) h(Theta U), h a function of one closed half, so the mean of H(U) H(Theta U) is >= 0. Writing Re tr r(a b^-1) as a finite sum of u_q(a) u_q(b), a loop cut by the mirror gives a non-negative quadratic form in two reals, hence (2); induction gives (3). For (4): mean(S (e^(beta S) - 1)) > 0 and mean(S) = 0, since a diagonal +-1 matrix of SU(n) flips each diagonal entry; lattice symmetry spreads this to every plane.",
+  "novelty": "On 25 December 2026 no record on research (95 records) and no pull-request head up to #149 (26 further records) bounds the mean of a rectangular Wilson loop in dimension three or four for a compact gauge group that is not finite. For finite groups: the bounds of #144 and #145 (no verdict that day) are for Z/2 and use its expansion in plaquette subsets, which has no non-abelian analogue; credited #133 has an exact perimeter law with a Higgs field at beta = 0; #143 (no verdict that day) bounds a static potential linearly in the Hamiltonian model of #86. #52 proves reflection positivity only for finite groups, with sums in place of Haar integrals, and draws no Wilson-loop inequality from it. Credited #17, a note without a Lean proof, states that the Haar-Gibbs transfer matrix of a compact group has positive kernel eigenvalues, and no Wilson-loop inequality. The exact 2D laws (#104, #118, #124; our credited #153 for compact groups) integrate plaquettes one at a time, which works only in two dimensions. Our open #157 has the upper bound, at strong coupling only. New on the track as a Lean proof: reflection positivity of the d-dimensional Wilson measure with Haar measure for every compact second-countable group, log-convexity of Wilson loops, the area-law lower bound, and a strictly positive rate for SU(n) at every beta > 0. The mathematics is classical (Osterwalder-Seiler 1978, Seiler 1978, Bachas 1986); no priority is claimed. Not the first Haar-measure lattice gauge theory in Lean: mrdouglasny/LGT (U(n), strong-coupling correlation decay) has no such Wilson-loop bound at commit b8793ccf.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder-Seiler 1978: reflection positivity of Wilson's lattice measure, the tool of the proof."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.18.482",
+      "relationship": "Seiler 1978: the static potential grows at most linearly. Clause 3 is its finite-volume lattice form."
+    },
+    {
+      "reference": "https://www.osti.gov/biblio/5926348",
+      "relationship": "Bachas 1986: concavity of the static potential from reflection positivity. Clause 2 is its lattice form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited: reflection positivity of the transfer matrix for finite groups. Here Haar measure, compact groups and Wilson-loop consequences. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/144",
+      "relationship": "Pull request, no verdict on 25 Dec 2026: two-sided area law on the d-torus for Z/2, volume-uniform, all sides. Ours covers compact non-abelian groups, with even sides and a volume-dependent rate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/145",
+      "relationship": "Pull request, no verdict on 25 Dec 2026: GKS-II for Z/2, giving <W> >= t^area. Griffiths inequalities fail for non-abelian groups; reflection positivity replaces them."
+    }
+  ],
+  "research_direction": "From two dimensions to four: reflection positivity with Haar measure, and one-sided control of Wilson loops for non-abelian compact groups",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "Reflection positivity of the lattice gauge measure.",
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.18.482",
+        "title": "Upper bound on the color-confining potential",
+        "authors": [
+          "Erhard Seiler"
+        ],
+        "relationship": "At-most-linear growth of the static potential.",
+        "priority_evidence": "Phys. Rev. D 18 (1978) 482."
+      }
+    ],
+    "discovery_basis": "Reading of the records on research and of all pull-request heads up to #149 on 2026-12-25: the inequalities for Gibbs means of Wilson loops in dimension three or more were for Z/2 (#89, #105, #144, #145), and credited #133 has an exact perimeter law for finite groups with a Higgs field at beta = 0. The Lean proof was written from scratch on Mathlib with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lattice-yang-mills-wilson-loop-area-law-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/lattice-yang-mills-wilson-loop-area-law-lower-bound.json --lean. Theorem YMW.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The mathematics is classical; no priority is claimed."
+  },
+  "limitations": "A lower bound on Wilson loops only. It does not show confinement: no upper area-law bound, no positive string tension; it holds equally in deconfined phases. Finite volume: the rate W(1, 1) is the plaquette mean of the same torus and may depend on M, d and beta; no volume-uniform bound, no infinite-volume or continuum limit, no mass gap, no Clay claim. Only site-hyperplane reflections are used, so the torus has even side 2M and (3) is for even R, T; in (2) and (3) the sides are at most 2M. Loops are rectangles in a coordinate plane, in the same representation as the action; only the real part of the trace is treated. The coupling is normalised so that a plaquette has weight exp(2 beta Re tr). (4) assumes that the image of r contains SU(n); that SU(n) is a compact second-countable group is standard and not proved here, and for other representations W(1, 1) may be 0, when (3) says only W >= 0. Integrals are Lebesgue's positive part minus negative part with Mathlib's lintegral; equality with the Bochner integral is not restated, as that integral alone exceeds the verifier's node bound."
+}
