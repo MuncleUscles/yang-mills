@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Elitzur's theorem with a symmetry-breaking field for compact gauge groups (Haar measure), uniform in the volume, and centre invariance of Polyakov loops",
+  "claim": "YME.result treats lattice gauge theory on the periodic lattice (Z/L)^d, every d and L >= 1. G is any compact second-countable topological group, mu a Haar probability measure. Links are independent with law mu; the Gibbs weight is exp(beta sum_p chi(U_p) + sum_links eta(U_l)), normalised, with chi any continuous class function (Wilson's Re tr r is one), beta any real number and eta any measurable real function with |eta| <= M: a link field that breaks gauge invariance. (The Lean plaquette sum runs over sites and ordered pairs of directions: both orientations, and equal directions add a constant.) A path is a list of steps (direction, forward or backward); hol is its ordered product of link variables, endp its endpoint. (1) The Gibbs measure nu is a probability measure. (2) Elitzur with field: take m paths with pairwise different start sites, none of them an endpoint of any of the m paths. For measurable phi >= 0 on G^m and measurable F >= 0 that is invariant under gauge transformations supported on the start sites, with K = exp(4 d m M): (int phi dmu^m) nu(F) <= K nu(phi(hol) F) and nu(phi(hol) F) <= K (int phi dmu^m) nu(F). K does not depend on L, beta, chi, the paths or G; at M = 0 it is 1 and (2) is an equality. For one link (L >= 2) and F = 1: the law of every link variable lies between exp(-4dM) and exp(4dM) times Haar measure in every volume, so a one-link observable with Haar mean 0 has Gibbs mean tending to 0 with the field, uniformly in L and beta (hand remark from (2)). (3) At eta = 0 the holonomy of every open path (endp != start) has law exactly mu. (4) Centre symmetry: if z commutes with all of G and eta(z a) = eta(a) (eta = 0 included), the law of every Polyakov loop P (L forward steps in one direction) is invariant under multiplication by z: nu(phi(z P)) = nu(phi(P)) for every measurable phi >= 0. Hand corollary, not a Lean clause: for bounded measurable f: G -> C with f(z a) = omega f(a), omega != 1, the Gibbs mean of f(P) is 0; for SU(N), z = exp(2 pi i/N) and f = tr: <tr P> = 0 at every beta and L. Proof: gauge transformations and centre twists multiply each link on the left or right, so they preserve the product Haar measure; right invariance of mu is derived from Mathlib's measure_eq_div_smul. A gauge transformation conjugates plaquettes and sends hol to g(start) hol g(end)^-1; one supported on m sites changes at most 2dm field terms, each by at most 2M. Averaging over its values with Tonelli gives (2); (3) is (2) for one path at M = 0. A twist of one slice leaves every plaquette unchanged (signed crossing count 0) and multiplies P by z.",
+  "novelty": "Two credited records name the Elitzur part as open. #41 (finite-group Elitzur): 'for compact Lie groups (U(1), SU(N)) the Haar product measure, its left/right invariance and integrability are not formalized here.' #129 (open paths): 'compact Lie groups (Haar measure on U(1), SU(N)) are not covered.' Clauses (2) and (3) supply these for every compact second-countable group, and (2) adds a symmetry-breaking field: #41 and #129 work at zero field (exact gauge averaging); (2) bounds the effect of a field by exp(4 d m M), uniformly in the volume, for families of paths, jointly with observables invariant at the start sites. Clause (4) is not new: pull request #151 (no verdict on 25 Dec 2026) proves that centre twists and gauge transformations preserve the Haar product measure and Gibbs means, with the selection rule <chi(P)> = 0, the gap credited #15 names; it states that Elitzur's theorem is not included. Nearby: #133 and #105 have link weights as unitary-gauge Higgs hopping terms (exact perimeter law at beta = 0, finite groups; a lower bound for Z/2); a positive hopping weight, the same on every link, is a field eta, and (2) then holds at every beta. #141 (no verdict that day) bounds the effect of boundary weights on finite-group Gibbs means at strong coupling, with a 'No symmetry breaking' clause for weight-preserving bijections; (2) needs no strong coupling but concerns gauge-variant path observables and a bounded field. Credited #17 is a non-formal note (no Lean) on the Haar-Gibbs transfer matrix of compact groups with centre sectors. Text search that day (97 records on research, 33 more in the 159 pull-request heads): none has Elitzur's theorem for a group that is not finite, or with a field. The mathematics is classical (Elitzur 1975; De Angelis, de Falco and Guerra 1978); no priority is claimed. Outside the track, mrdouglasny/LGT (commit b8793ccf) has product Haar measure and gauge invariance of the Wilson weight, and no Elitzur, Polyakov-loop or centre statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.12.3978",
+      "relationship": "Elitzur 1975, Impossibility of spontaneously breaking local symmetries. The theorem formalised in clause (2), here with an explicit constant; the proof with a field follows De Angelis, de Falco and Guerra 1978 (see provenance)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited: Elitzur, gauge and centre invariance for finite groups, zero field, counting sums. Its limitations ask for the Haar product measure for compact groups. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/129",
+      "relationship": "Credited: Haar-uniform holonomy of arbitrary open paths for finite groups at zero field. Clause (3) is the compact-group form; clause (2) adds the field and families of paths. Same path encoding, written afresh; no import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Credited: centre twist, Polyakov covariance and a selection rule for an abstract twist-invariant functional. Its limitations ask for the twist invariance of the Haar/Wilson Gibbs measure; pull request #151 supplies it for every observable, and clause (4) for the law of every Polyakov loop. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited non-formal note (no Lean): Haar-Gibbs transfer matrix for compact groups, with a centre-symmetry decomposition into electric-flux sectors. Clause (4) is a Lean proof of centre invariance for the Gibbs measure itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/141",
+      "relationship": "Submitted, no verdict on 25 Dec 2026: boundary-condition insensitivity for finite groups at strong coupling, with a no-symmetry-breaking clause for weight-preserving bijections. Clause (2) is the local-symmetry statement at every beta. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/151",
+      "relationship": "Pull request, no verdict on 25 Dec 2026: the centre twist and gauge transformations preserve the Haar product measure and every Gibbs mean; selection rule for Polyakov loops. Clause (4) is contained in it. It has no field and states that Elitzur's theorem is not included. No import."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT",
+      "relationship": "Lean library with product Haar measure for lattice gauge theory and gauge invariance of the Wilson action and Boltzmann weight (commit b8793ccf). No Elitzur, Polyakov-loop or centre statement there."
+    }
+  ],
+  "research_direction": "Symmetries of the Haar-measure Wilson Gibbs state in every dimension: what a symmetry-breaking field can and cannot do, uniformly in the volume",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.12.3978",
+        "title": "Impossibility of spontaneously breaking local symmetries",
+        "authors": [
+          "Shmuel Elitzur"
+        ],
+        "relationship": "The theorem formalised in clause (2).",
+        "priority_evidence": "Phys. Rev. D 12 (1975) 3978."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.17.1624",
+        "title": "Note on the Abelian Higgs-Kibble model on a lattice: Absence of spontaneous magnetization",
+        "authors": [
+          "G. F. De Angelis",
+          "D. de Falco",
+          "F. Guerra"
+        ],
+        "relationship": "The proof by a change of variables at one site with a field present.",
+        "priority_evidence": "Phys. Rev. D 17 (1978) 1624."
+      }
+    ],
+    "discovery_basis": "Text search on 2026-12-25 of the 97 records on the research branch and of the records in all 159 pull-request heads, and reading of the nearest ones; the gaps are quoted from the limitations of credited #41 and #129, and the gap of #15 is now also addressed by pull request #151. The sources were used as known results, from the standard textbook account and not re-read for this work; the Lean proof was written from scratch on Mathlib, with AI assistance and no track dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compact-group-elitzur-with-field-and-center-symmetry.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/compact-group-elitzur-with-field-and-center-symmetry.json --lean. Theorem YME.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The mathematics is classical and attributed to Elitzur and to De Angelis, de Falco and Guerra; no priority is claimed."
+  },
+  "limitations": "Finite periodic lattice only: no infinite-volume limit is taken, so 'no spontaneous breaking' appears as a bound that is uniform in L and beta, not as a statement about a limit state. The limit M -> 0 for mean-zero observables is a hand remark drawn from clause (2), not a Lean clause. Clause (2) is stated for non-negative measurable phi and F with Lebesgue integrals (lintegral); signed observables are reached by splitting into positive and negative parts. The field is a sum over links of one function eta of the link variable, the same on every link; fields depending on the link, matter fields and Higgs fields are not treated. Clause (2) needs the start sites to be pairwise different and different from all endpoints; trees of paths that share sites (full axial or maximal-tree gauge fixing) are not covered. Clause (4) states centre invariance only for the law of one Polyakov loop: the invariance of nu under a slice twist for every observable is proved inside the file (lemmas wt_twist, twist_mp) but is not a clause, and the selection rule <f(P)> = 0 is a hand corollary, not a Lean clause. (4) is for a field that does not see the centre; with a general field the centre symmetry is broken and nothing is claimed, and nothing is said about its spontaneous breaking (deconfinement) in infinite volume. Gauge invariance of nu at zero field is not a clause. Nothing here bounds Wilson loops: no area law, no string tension, no mass gap, no continuum limit, no Clay claim. That SU(N) is a compact second-countable group with centre element exp(2 pi i/N) is standard and not proved in this file. Haar measure is a hypothesis on mu (a probability measure with IsHaarMeasure); its existence is Mathlib's. Groups are second-countable and live in Lean's universe Type. The Haar-Gibbs measure for compact groups is not new on the track: our credited #153 (two dimensions) and #154 (every dimension) define it; this file builds it again and imports neither."
+}
