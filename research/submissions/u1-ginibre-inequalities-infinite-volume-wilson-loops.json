@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Ginibre's inequalities for U(1) lattice gauge theory with Haar measure: Wilson loops monotone in volume and couplings, and their infinite-volume limit",
+  "claim": "YMG.result has two parts. Part one: G is a commutative group (written additively) with measurable addition and negation, mu a translation-invariant probability measure on G, psi : G -> U(1) a measurable character, and doubling g -> g + g is onto. Links form any type; a chain is a finitely supported integer function on links, with Wilson observable W_n(theta) = Re psi(sum_i n_i theta_i). Plaquettes form any type P; each p has a boundary chain b(p) and a coupling J(p) >= 0. For finite sets S of plaquettes and L of links, <f>_{S,L} is the Gibbs mean with weight exp(sum_{p in S} J(p) W_{b(p)}), the links in L independent with law mu and the others set to 0. For all chains C, C' (Lean predicate Gin): (1) 0 <= <W_C> <= 1 and <W_C><W_C'> <= <W_C W_C'> for all S, L (Ginibre's inequality, GKS II). (2) Monotonicity: if S is a subset of S' and J <= J' pointwise, <W_C> for (S, J) is at most <W_C> for (S', J'). (3) If L contains the links of C and of the plaquettes in S, <W_C> is the same for every larger link set. (4) Infinite-volume limit: there is a real l such that, for every choice S -> Lambda(S) of link sets containing the links of C and of S, <W_C>_{S,Lambda(S)} tends to l along the directed set of finite plaquette sets (Filter.atTop on Finset P), every finite-volume value is <= l, and the limit along every increasing sequence of finite sets exhausting P is l. So the free-boundary infinite-volume value of every Wilson loop exists, independent of the exhaustion, as the supremum of the finite-volume values. Part two: the same four clauses with no hypothesis left for G = U(1) (Mathlib's Additive Circle), mu = Mathlib's Haar probability measure (addHaarMeasure of the whole group), psi the identity: U(1) lattice gauge theory with Wilson's weight exp(sum_p J(p) Re U_p) at every coupling, on every complex, e.g. the plaquettes of Z^d with oriented boundaries in any dimension. Proof, after Ginibre 1970: duplicate the variables; (a, b) -> (a - b, a + b) preserves mu x mu (invariance, Tonelli, onto doubling); W_n(a-b) +- W_n(a+b) are 2 cos cos and 2 sin sin, of the form F(a)F(b); finite sums of such products form a cone closed under products, and a cone element times exp of a cone element has mean >= 0 (exponential series). This gives (1), (2); (3) is Tonelli over the links outside L; (4) is convergence of a bounded monotone net.",
+  "novelty": "Credited records name the infinite-volume limit as missing, each for its own model. #89 (Z/2): 'no infinite-volume limit, string tension value, phase transition or mass-gap consequence is proved'. #137 (finite groups, strong coupling): 'no infinite-volume Gibbs state or limit is constructed'. #135 (finite groups, 2D): 'no limit along a sequence is stated as a Lean Filter clause'. #47 has the limit for the exact 2D solution with finite abelian groups only: 'no non-abelian or compact Lie groups (U(1), SU(N)), and nothing in d≥3'. This entry gives the limit of every Wilson loop for U(1) with Haar measure, in every dimension and at every coupling, as Filter clauses (net and sequences), with Ginibre's inequalities as clauses of their own; Part one also covers cyclic groups of odd order, but not Z/2. Each 'no verdict' is as of 25 Dec 2026. Nearest: #145 (no verdict) proves GKS II for Z/2 on #89's model and lists 'Z/2 gauge group only', 'the limit, its uniqueness, a phase transition and any mass gap are not formalized' and 'monotonicity of <W> in the coupling is not proved (it needs per-plaquette couplings)'. Here the group is continuous, couplings are per plaquette, and the limit is a clause; neither result contains the other, since onto doubling excludes Z/2. #151 (no verdict), our credited #153, #154, #155 and our #147 (refused for size, not judged) have Haar measures but no Griffiths-type inequality or infinite-volume limit; our #158, #159 (no verdict): infinite volume for compact groups, no such inequality; #82 (no verdict) has Griffiths' first inequality for Ising spins. Text search on 25 Dec 2026 of the 98 records on research and all 159 pull-request heads: 'Ginibre' occurs only in #144, #145 and our #159; among merged artifacts only #47 has an infinite-volume limit as a Tendsto clause. Outside the track: phasetr/ising-model (Griffiths inequalities for spins) and mrdouglasny/LGT (Haar-measure gauge theory) have no Griffiths-type inequality for a gauge field.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/BF01646537",
+      "relationship": "Ginibre 1970: the inequalities and the duplicate-variable proof formalised here; its plane-rotator case is the spin form of this model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited: Z/2 surface expansion on an abstract complex; lists 'no infinite-volume limit'. Same style of complex; no import; Z/2 not covered here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Credited: limit of the exact 2D Wilson-loop ratio for finite abelian groups; excludes U(1) and d >= 3. Here: every dimension, by monotonicity, no closed form. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Credited: volume independence on the open 2D lattice for finite groups; no Filter clause. Clause (3) is the analogue for spectator links, clause (4) the Filter clause. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/145",
+      "relationship": "No verdict on 25 Dec 2026: GKS II for Z/2 on #89's model, one uniform coupling, limit not formalized. Z/2 is outside this entry's hypotheses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/154",
+      "relationship": "Credited (ours), with our credited #153 and #155: Gibbs means with Haar measure for compact groups. #154 proves log-convexity of Wilson loops and an area-law lower bound on a torus by reflection positivity, at every coupling. No Griffiths-type inequality, no monotonicity in volume or couplings, no infinite-volume limit. No import."
+    },
+    {
+      "reference": "https://github.com/phasetr/ising-model",
+      "relationship": "Lean library on Mathlib (commit bb1a2dd1): Ising model after Glimm-Jaffe, GKS inequalities, infinite-volume limits, duplicate-variable work for two-component phi^4 spins. No gauge field. Not used."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT",
+      "relationship": "Lean library (commit b8793ccf): U(n) Wilson theory with product Haar measure on a finite torus, strong-coupling decay. No Griffiths-type inequality, no Tendsto clause. Not used."
+    }
+  ],
+  "research_direction": "Correlation inequalities for abelian lattice gauge theory with Haar measure; infinite-volume limit of Wilson loops in every dimension",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01646537",
+        "title": "General formulation of Griffiths' inequalities",
+        "authors": [
+          "Jean Ginibre"
+        ],
+        "relationship": "The inequalities of clauses (1) and (2) and the method of proof.",
+        "priority_evidence": "Commun. Math. Phys. 16 (1970) 310-328."
+      }
+    ],
+    "discovery_basis": "Text search on 2026-12-25 of the 98 records on the research branch and of all 159 pull-request heads; the nearest were read; the gaps are quoted from the limitations of credited #89, #137, #135 and #47. Ginibre's paper was used as a known result from the standard account, not re-read; the Lean proof was written from scratch on Mathlib, with AI assistance and no track dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-ginibre-inequalities-infinite-volume-wilson-loops.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/u1-ginibre-inequalities-infinite-volume-wilson-loops.json --lean. Theorem YMG.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The mathematics is classical and attributed to Ginibre; no priority is claimed."
+  },
+  "limitations": "The complex is abstract: links, plaquettes and b are arbitrary; Z^d with its plaquettes is not built in Lean and nothing uses that b is a boundary. Part one assumes an invariant probability measure, a measurable character and onto doubling; only U(1) is instantiated. Onto doubling holds for U(1), tori and finite abelian groups of odd order and fails for every finite group of even order, so Z/2 gauge theory (#89, #145) is not covered. Abelian only: nothing for SU(N). Free boundary conditions only: volumes grow by adding plaquettes; periodic or other boundary conditions and uniqueness of the infinite-volume state are not treated. The limit is a limit of Wilson-loop expectations, one chain at a time: no infinite-volume measure is constructed and translation invariance of the limit is not stated. Clause (1) has GKS II for two Wilson observables; the general form for Ginibre's class of functions is proved in the file (lemmas A1, A2, A3) but is not a clause. Nothing bounds the limit: no area or perimeter law, no string tension, no mass gap, no continuum limit, no Clay claim. By hand, not in Lean: clause (2) with S the plaquettes of one plane bounds a planar loop in d dimensions below by the two-dimensional model. Means are Lebesgue integrals of positive and negative parts, not Bochner integrals (node bound); their equality for these bounded integrands is not stated in Lean. The Gibbs mean with Haar measure is not new on the track: our credited #153, #154 and #155 define it for compact groups on finite lattices; this file builds its own, for commutative groups on an abstract complex, and imports none."
+}
