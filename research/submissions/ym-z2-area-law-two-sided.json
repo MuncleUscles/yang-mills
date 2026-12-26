@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Volume-uniform two-sided Z/2 area law on the d-torus, (t(1-p))^area <= <W> <= (t/c_d)^area, by a percolation cluster lemma (on pr-122, pr-89)",
+  "claim": "ZArea.result proves, on credited pr-89's Z/2 strong-coupling expansion (plaquette weight 1 + t hol, t = tanh beta; boundary, partSum, wilsonNum) and credited pr-122's concrete torus (ZMod N)^d, d = n+2 >= 2, N >= 2, with pr-122's R x T loop (R, T <= N) and its exact minimal spanning area a = area N R T = min(RT, N^2 - RT), and <W> = wilsonNum / partSum: (1) Two-sided, volume-uniform area law: for every 0 <= p <= 1 and 0 <= t <= p (1-p)^(12 d^2), (t (1-p))^a <= <W> and <W> (p (1-p)^(24 d^2))^a <= t^a. No constant depends on N, R or T. For d = 4 and p = 1/193 this reads (0.9948 t)^a <= <W> <= (1419 t)^a for 0 <= t <= 1/524, so -log<W>/a = log(1/t) + O(1) with an O(1) bounded by log 1419 uniformly in the volume. (2) Abstract upper bound on any finite complex (links L, plaquettes P, bnd p a finset of links): if every plaquette set B has at most Delta |B| plaquettes sharing a link with it, 0 <= p <= 1, 0 <= t <= p (1-p)^Delta, and every surface with boundary W has at least a plaquettes, then |wilsonNum W| (p (1-p)^Delta)^a (1-p)^|touch W| <= partSum t^a, where touch W is the set of plaquettes with a link in W. (3) Abstract lower bound under the same degree and coupling conditions: for every plaquette set S, partSum (t (1-p))^|S| <= wilsonNum (boundary S). Proof: a percolation-injection cluster lemma, sum over clusters B rooted at R of p^|B| (1-p)^|(R u nbr B) \\ B| <= 1; the decomposition A -> (cl_R A, A \\ cl_R A) of a surface into a rooted cluster with A's boundary and a closed surface avoiding R; and S u C for closed C avoiding S. On the torus each link lies in at most 3 d^2 plaquettes and each plaquette has 4 links, so Delta = 12 d^2 and |touch W| <= 12 d^2 a.",
+  "novelty": "New argument closing gaps named by credited records. pr-89 (PASdeco): 'The area-law prefactor 2^|P| counts all plaquette subsets crudely, so the bound is exponential in minimal area but not sharp, and no infinite-volume limit, string tension value, phase transition or mass-gap consequence is proved.' Our credited pr-122: 'The resulting bound is weak: pr-89's prefactor 2^|P| counts all plaquette subsets, with |P| = L^d d(d-1)/2, so the bound is nontrivial only for t below about 2^(-|P|/a)' and 'no string tension'. Here the prefactor is replaced by (C_d)^a with C_d independent of the volume, the coupling window no longer shrinks with N, and a matching lower bound is added, so the finite-volume string tension -log<W>/a is log(1/t) + O(1) uniformly in N (first two-sided Wilson-loop bound on this track beyond the exactly solvable 2D and strip settings of pr-42, pr-47, pr-118, pr-124 and pr-135). The tools are new formal arguments: the percolation-injection cluster lemma (no lattice-animal counting: one ReflTransGen induction and the product expansion of prod (p + (1-p))), and the rooted-cluster decomposition of pr-89's surfaces, both on an arbitrary finite complex. pr-89 and pr-122 are used, not re-proved: their expansion clauses, the exact minimal area and a minimal spanning surface are cited. The strong-coupling area law with volume-independent constants is classical (Osterwalder-Seiler 1978, via cluster expansion); no priority is claimed for the physics. Search of all PRs (2026-12-24): 'percolat' appears only in pr-83 (Ising Edwards-Sokal), 'cluster lemma', 'polymer' and 'two-sided area' nowhere; 'string tension' only in records naming it as missing or in 2D/Hamiltonian settings.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited Z/2 strong-coupling surface expansion (PASdeco). Declared dependency: boundary, partSum, wilsonNum and its expansion clauses (Wilson numerator and partition sum as surface sums) are used; its crude 2^|P| area law is replaced by a volume-uniform two-sided one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/122",
+      "relationship": "Our credited exact minimal spanning area on the concrete torus. Declared dependency: its torus, plaquette boundaries, loop, area, the lower bound on spanning surfaces and the minimal spanning surface are cited; its 'bound is weak' and 'no string tension' limitations are addressed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/85",
+      "relationship": "Credited Wegner duality for Z/2 lattice gauge theory (PASdeco), whose limitations name the missing area law; related, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem (acastellana), listing area law and cluster expansion as missing; related, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/137",
+      "relationship": "Our credited volume-uniform decay of correlations for finite-group Wilson Gibbs measures (Dobrushin method); a different, volume-uniform strong-coupling result, not imported."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler (1978), Gauge field theories on a lattice: classical strong-coupling area law with volume-independent constants via cluster expansion."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson (1974), Confinement of quarks: strong-coupling area law with the minimal spanning area as exponent."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01646537",
+      "relationship": "Ginibre (1970), general formulation of Griffiths' inequalities: the classical monotonicity route to the sharper lower bound t^area, not used here."
+    }
+  ],
+  "research_direction": "Euclidean lattice route: confinement (area law and string tension) uniform in the volume for Z/2 lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+        "authors": [
+          "PASdeco (pr-89)"
+        ],
+        "relationship": "Surface expansion and definitions used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #89), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "Classical volume-uniform strong-coupling area law.",
+        "priority_evidence": "Ann. Phys. 110 (1978) 440-471."
+      }
+    ],
+    "discovery_basis": "On 2026-12-24 the 2^|P| prefactor and missing string tension named by pr-89 and pr-122 were open. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-z2-area-law-two-sided.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-z2-area-law-two-sided.json --lean (dependencies pr-122 and pr-89 fetched by exact bundle hash). Theorem ZArea.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-122-5dada5dc4fd5-20f043a57c16",
+      "use": "TorusArea.result, cited first in the root proof: clause 2 (every surface spanning the loop has at least area N R T plaquettes) feeds the upper bound and clause 3 (a spanning surface of exactly that size) the lower bound; the torus, bnd, loop and area are pr-122's.",
+      "importance": "Essential: the exponent of the torus area law is pr-122's exact minimal area, and the volume-uniform constants use its concrete torus."
+    },
+    {
+      "id": "pr-89-b37a503a37d7-062e8407761e",
+      "use": "StrongCoupling.result clauses 1-3 (partSum and wilsonNum as 2^|L| times surface sums; partSum >= 2^|L|), cited at the top of the root proof and in the abstract bounds; boundary, partSum and wilsonNum are pr-89's.",
+      "importance": "Essential: both bounds are statements about pr-89's Wilson expectation and are proved on its surface expansion."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the cluster lemma, the rooted-cluster decomposition, the abstract and torus bounds, the degree bounds, the Lean proofs and this record. pr-89 (PASdeco) and pr-122 (ours) are used by exact bundle hash; no third-party code was copied."
+  },
+  "limitations": "Z/2 gauge group only (pr-89's expansion); nonabelian groups are not covered. Finite volume: the bounds are uniform in N, but no infinite-volume limit, no existence of the string tension as a limit, no phase transition and no mass gap or Clay claim. Strong coupling only (t <= p (1-p)^(12 d^2), about 1/524 for d = 4); the constants (degree bound 3 d^2 per link instead of the sharp 2(d-1)) are explicit but far from optimal. The lower bound (t (1-p))^a is weaker than the classical GKS/Ginibre monotonicity bound t^a, which holds for all t >= 0 and is not formalized here; ours needs the same coupling window as the upper bound. Only pr-122's planar R x T loops in the (0,1)-plane at transverse coordinate 0 are treated on the torus; the abstract clauses (2) and (3) hold for any loop on any finite complex given the minimal-area and degree hypotheses. The identification t = tanh beta is pr-89's, stated rather than formalized. The cluster lemma and decomposition are proved inside the bundle but are not separate clauses of result."
+}
