@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Perimeter-law upper bound for Wilson loops at every coupling: compact second-countable gauge groups, Haar measure, every dimension, finite and infinite volume",
+  "claim": "YMP.result. G is any group with measurable multiplication and inverse and a left-invariant probability measure mu (Haar measure of a compact group, e.g. SU(N)). Links of Z^d are pairs (x, a); plaquettes are (x, a < c) with the unit-square boundary; hol U w is the ordered product of the link variables along a word w. Finite-volume Gibbs measure: the links in a finite set B are independent with law mu, the others are fixed to a boundary configuration V, and the weight is prod_{p in Lam} exp(S_p(hol U (bd p))), S_p measurable with oscillation at most b (Act); Lam, B, V are arbitrary. Infinite-volume Gibbs measure Q (DLR): a probability measure on all link configurations unchanged when any finite B is resampled. Clause 2 (Z^d, every d): C is the R x T rectangle at x in a plane i != j, R, T >= 2; Q is ANY infinite-volume Gibbs measure, or any finite-volume one with the links of C in B. Put s = (1 - exp(-2(d-1)b))^(2(R+T)-4). Then the law of hol U C under Q is at least (1 - s) mu, and |<f(W_C)>| <= s K for every measurable f with |f| <= K and Haar mean 0. Wilson action S_p = beta chi, |chi| <= 1 (chi = Re tr r / dim r): if |f| <= K and sum_{z in t} f(z g) = 0 for a finite nonempty t (SU(N), N >= 2: f = Re tr, t the centre), then |<f(W_C)>| <= K (1 - exp(-4(d-1)|beta|))^(2(R+T)-4). beta is any real number; no constant depends on Lam, B, V, x or G. Clause 1 (any complex, any loop word C): the same with s = (1 - exp(-b)^D)^|A|, for a set A of random links, each met once by C, each in at most D plaquettes of Lam, no two in a common plaquette. Proof: given the links off A, those in A are independent with density at least c = exp(-bD), so each is Haar with probability c, and one Haar link makes the holonomy Haar. Induction on A (split the weight at one link into c times its average plus a rest; resampling a link keeps the measure) gives mass 1 - (1-c)^|A|. For the rectangle A is all links but four; Lean proves that they are distinct, met once, pairwise in no common plaquette, and that a link lies in at most 2(d-1) plaquettes.",
+  "novelty": "The theorem is classical. First non-trivial upper bound on Wilson loops at every coupling in dimension d >= 3 on this track, first perimeter law for pure gauge theory, and first theorem here about every infinite-volume (DLR) Gibbs measure of a gauge theory. The upper bounds here so far need two dimensions (credited #47, #104, #118, #124, our #153) or strong coupling (for Z/2 credited #89 and #144, the latter without a verdict; our #157, no verdict). At weak coupling in d >= 3 no record here has any decay of Wilson loops. Credited #137 lists 'no infinite-volume Gibbs state or limit is constructed'; #141 (no verdict) lists 'No infinite-volume (DLR) Gibbs measure'; here every such measure is covered, also where uniqueness fails. Perimeter laws occur only with Higgs matter: credited #105 is a lower bound for Z/2, credited #133 is exact at beta = 0 for finite groups; in both the matter field causes the law. Our #154 (no verdict) has the area-law LOWER bound at every coupling on the periodic torus and lists 'no upper area-law bound'; here is an upper bound at every coupling on Z^d. The two are not combined in Lean. Doeblin minorisation is not new here: for finite groups credited #104 and #118 use it per plaquette for the 2D area law, and #106 for a transfer matrix. New is its use per link of the loop, in every dimension. The bound here is on the law of the holonomy, so it holds for all observables of Haar mean 0 at once, with an explicit rate; Chatterjee's Lemma 12.3 is for a character, with constants not computed. Search on 25 December 2026 of 129 records (96 on research, the rest at the heads of all 157 pull requests) for 'perimeter', 'Doeblin', 'minoris', 'DLR', 'Simon', 'Chatterjee', 'infinite volume': no other such bound. Verdicts are those of that day.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0370-2693(82)90815-2",
+      "relationship": "Simon and Yaffe 1982: the perimeter-law upper bound for Wilson loops. By Chatterjee's account it assumes uniqueness of the Gibbs measure. Here a formal proof without that assumption, with explicit constants."
+    },
+    {
+      "reference": "https://doi.org/10.1007/s00220-021-04086-y",
+      "relationship": "Chatterjee 2021, Lemma 12.3: the bound for any Gibbs measure on Z^d with constants depending on G, beta, the representation and d. Here explicit, for the holonomy law, and in finite volume too."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/105",
+      "relationship": "Credited: Z/2 gauge-Higgs, perimeter LOWER bound caused by matter. Here pure gauge, upper bound. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/133",
+      "relationship": "Credited: exact perimeter law at beta = 0 with Higgs matter, finite groups. Here no matter, every beta, Haar measure. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/137",
+      "relationship": "Credited: decay of correlations at strong coupling, finite groups, finite volume. Here every coupling and Wilson loops. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/141",
+      "relationship": "No verdict on 25 Dec 2026: Dobrushin estimate at strong coupling for finite groups; no DLR measure. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/154",
+      "relationship": "Ours, no verdict on 25 Dec 2026: area-law lower bound on the torus at every coupling. Here the upper bound. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/157",
+      "relationship": "Ours, no verdict on 25 Dec 2026: area-law upper bound at strong coupling only. Here a weaker decay at every coupling. No import."
+    }
+  ],
+  "research_direction": "Wilson-loop bounds valid at every coupling, for compact gauge groups and infinite-volume Gibbs measures",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0370-2693(82)90815-2",
+        "title": "Rigorous perimeter law upper bound on Wilson loops",
+        "authors": [
+          "Barry Simon",
+          "Laurence G. Yaffe"
+        ],
+        "relationship": "The theorem: Wilson loops decay at least with the perimeter.",
+        "priority_evidence": "Physics Letters B 115 (1982) 145-147."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; the nearest records were read. The 1982 paper is cited through Chatterjee's paper and was not read itself. The proof (Doeblin induction over isolated links) and the Lean code were written for this entry on Mathlib, with AI assistance, no track dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/perimeter-law-every-coupling-compact-groups.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/perimeter-law-every-coupling-compact-groups.json --lean. Theorem YMP.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization and proof arrangement with AI assistance under contributor direction. The theorem is classical (Simon and Yaffe; Chatterjee); no priority is claimed."
+  },
+  "limitations": "Upper bound only. It is not confinement: it allows both area-law and perimeter-law behaviour, and gives no string tension. The rate exp(-4(d-1)|beta|) is crude at weak coupling. Existence of an infinite-volume Gibbs measure is not proved; the theorem holds for each one. SU(N) is not instantiated in the statement: group, measure, chi, f and t are hypotheses, and that Re tr and the centre satisfy them is arithmetic by hand. If f has nonzero Haar mean (e.g. the trivial representation) nothing is claimed. Planar rectangles with R, T >= 2 on Z^d in clause 2; other loops and the periodic torus only through clause 1, whose hypotheses are not checked for them. No continuum limit, no mass gap, no Clay claim. Means are differences of Lebesgue integrals of positive and negative parts, not Bochner integrals (node bound); their equality for bounded f is not stated in Lean."
+}
