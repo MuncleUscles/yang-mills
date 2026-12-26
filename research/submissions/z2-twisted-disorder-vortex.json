@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Twisted partition sum and disorder parameter for Z/2 lattice Yang-Mills: center-vortex free energy, cut equivalence and Wilson sign",
+  "claim": "Finite complex (stars/boundaries even), Z/2 links U, hol p signs, act=sum_p hol p, wt=exp(be act), psum its sum; for plaquette set S, eps=-1 on S, actT=sum_p eps hol p, psumT twisted sum, ratio=psumT/psum, cut T plaquettes meeting link set T oddly, surfBd A odd-incidence boundary, th=sinh/cosh. Twist.result: ratio S=<exp(-2be sum_{p in S} hol p)>, exp(-2|be||S|)<=ratio S<=exp(2|be||S|), |log ratio S|<=2|be||S|, twisted weight gauge invariant, psumT empty=psum, ratio empty=1, psumT univ=psum(-be); psumT(S symmDiff cut T)=psumT S, ratio(cut T)=1, <loop C>_{S symmDiff cut T}=(-1)^{|T cap C|}<loop C>_S; cocycle psumT(S symmDiff T)/psumT S=<exp(-2be sum_{p in T} eps S p hol p)>_S; ratio S=sum_{A subset S} cosh(2be)^{|S|-|A|}(-sinh 2be)^{|A|}<loop(surfBd A)>, ratio{p}=cosh(2be)-sinh(2be)<hol p>; psumT S=2^{|L|}cosh(be)^{|P|} sum_{surfBd A empty} th(be)^{|A|}(-1)^{|A cap S|}, |<loop C>_S|<=1, normalisation.",
+  "novelty": "First twisted-partition/disorder-parameter statement here: live 2026-12-15, all 97 yang-mills and 164 p-vs-np PRs, trees (121/220), changelog, bricks, archive, milestones: disorder parameter, center vortex, frustration, twisted partition, vortex, kadanoff-ceva zero yang hits (disorder only pr-80/pr-85, twist only pr-15/pr-41, read in full). pr-89 is the anchor; pr-92 to pr-97 state none of this. No priority for disorder operator, center vortex or 't Hooft loop claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevB.3.3918",
+      "relationship": "Classical disorder operator / 't Hooft loop concepts, formalized here as twisted Z/2 sums; no discovery claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Credited operator algebra on wavefunctions; no twisted sum or disorder ratio."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Credited center symmetry; link twist leaves plaquettes invariant, no disorder parameter."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited surface expansion; untwisted sums used as exact anchors."
+    }
+  ],
+  "research_direction": "Twisted partition sums and disorder parameters for lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevB.3.3918",
+        "title": "Disorder operators and fermions on the lattice",
+        "authors": [
+          "Leo P. Kadanoff",
+          "H. Ceva"
+        ],
+        "relationship": "Classical disorder operator, formalized here exactly for finite Z/2.",
+        "priority_evidence": "Kadanoff and Ceva, Phys. Rev. B 3, 3918 (1971); 't Hooft, Nucl. Phys. B 138, 1 (1978)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Surface sums used as exact anchors.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Audited 97 yang-mills and 164 p-vs-np PRs, trees and ledgers 2026-12-15: zero yang hits for disorder parameter, center vortex, frustration, twisted partition. Exact rational arithmetic before proving: 342,864 checks, zero mismatches, torus, cube, abstract complex, ring, strip, against pr-89 surface sums. No credited declarations imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-twisted-disorder-vortex.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-twisted-disorder-vortex.json --lean. The selected theorem is Twist.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization with AI assistance under the contributor's direction; constructions attributed above, no priority claimed."
+  },
+  "limitations": "Z/2 only, finite abstract complex, supplied stars/boundaries, not SU(N) on a 4D torus. Vortex cost bound is upper, area-proportional; no area-law lower bound, order-parameter limit, phase-transition, continuum or mass-gap consequence."
+}
