@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Strong-coupling area law (upper bound) for lattice Yang-Mills with Haar measure: any gauge group with a centre element, every dimension, uniform in the volume",
+  "claim": "YMS.result, for every group G with measurable multiplication and inverse and a right-invariant probability measure mu (Haar measure of a compact group). Data (Lean predicate Hyp): a central z, n, a measurable f : G -> R with |f| <= M and sum_{m=0..n} f(g z^m) = 0 for all g, and a measurable plaquette weight phi with 1 <= phi <= 1 + eps. For SU(N): z = e^(2 pi i/N) 1, f = Re tr, n = N - 1, phi = exp(beta (Re tr + N)), eps = e^(2 beta N) - 1. A word is a list of oriented links; hol U w is the ordered product of the link variables along w. For a finite set Lam of plaquettes with boundary words bd p and a finite link set B containing every link involved (free boundary), <f(W_C)> is the Gibbs mean of f(hol U C) with weight prod_{p in Lam} phi(hol U (bd p)), the links in B independent with law mu. Clause 2 (Z^d, every d): links (x, a), plaquettes (x, a, b) with the unit-square boundary, C the R x T rectangle at x in a plane a != b, Lam ANY finite set of plaquettes. For all theta > 0 and lam <= 1 with eps (1+theta)^(16d) <= lam theta: |<f(W_C)>| <= M (1+theta)^(8d(R+T)) lam^(RT). No constant depends on Lam, B or x: an area law uniform in the volume. With theta = 1: |<W>| <= M 2^(8d(R+T)) (2^(16d) eps)^(RT) for eps <= 2^(-16d). Clause 1 (any complex, any loop word C): the bound M (1+theta)^nt lam^|I| under eps (1+theta)^kappa <= lam theta, given integer cochains sigma_i (i in I) on links with <sigma_i, C> = 1 such that no plaquette of Lam has nonzero pairing with two of them; kappa bounds the number of plaquettes sharing a link with one plaquette, nt is the number sharing a link with C. Clause 3: if chi : G -> C has chi(g z) = zeta chi(g), zeta != 1, zeta^(n+1) = 1, then f = Re chi satisfies the sum condition. Proof: phi = 1 + rho, 0 <= rho <= eps. Induction on the plaquette set: expand only the plaquettes touching the current support; the rest factorises under the product measure, with partition function at most Z. A term with fewer than |I| plaquettes misses some sigma_i; the twist by z^m along sigma_i preserves mu and the term and multiplies the loop by z^m, so the term vanishes. Count by sum_Y theta^|Y| = (1+theta)^|frontier|.",
+  "novelty": "First Wilson-loop area-law upper bound on this track outside Z/2 and outside two dimensions. Credited #89 (Z/2, prefactor 2^|P|) lists: 'Nonabelian strong-coupling expansions need character data not stated here.' Credited #118 (exact 2D law, finite groups): 'no Haar measure on SU(N)' and 'Dimension 2 only: in d >= 3 plaquettes are not independent and no such law holds.' The nearest entry, #144 (no verdict), has the volume-uniform area law for Z/2 and lists: 'Z/2 gauge group only (pr-89's expansion); nonabelian groups are not covered.' Here the group is any group with an invariant probability measure and a central element seen by f, so SU(N), U(N), U(1), Sp(N) and Z/N are covered in every dimension d >= 2, with one argument that needs no character data: the centre twist replaces the character expansion. Our credited #154 has the lower bound on the periodic torus at every coupling and lists 'no upper area-law bound, no positive string tension'; this entry is the upper bound, with free boundary, so the two are not combined in Lean. Our credited #153 is the exact law in two dimensions only. Credited #15 has the centre twist of a slice and its plaquette invariance, with no measure; #151 (no verdict) has it for Haar Gibbs states with <chi(P)> = 0 for Polyakov loops; neither has a Wilson-loop bound. Here the twist runs along a cochain. Credited #136 is Hamiltonian: energy of static charges for finite groups, 'higher-dimensional (matrix-valued) charges such as the SU(N) fundamental are not covered'; it has no Wilson-loop mean. Our #158 (perimeter law) and #159 (infinite-volume state), no verdict, have no area law. Each 'no verdict' is as of 26 Dec 2026. Text search on 26 December 2026 of the 99 records on research and all 159 pull-request heads for 'area law', 'Osterwalder', 'confinement': no other area-law upper bound for a nonabelian or continuous group in d >= 3.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler 1978: area law at strong coupling by a cluster expansion. Same theorem; here a short induction with the centre twist."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited: Z/2 surface expansion, area law with prefactor 2^|P|. No import; its named gap (nonabelian groups) is closed by another method."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/144",
+      "relationship": "No verdict on 26 Dec 2026: volume-uniform two-sided area law for Z/2 on the torus. Here: groups with a centre element, Haar measure, free boundary, upper bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+      "relationship": "Credited: exact rectangle law in two dimensions for finite groups. Here d is arbitrary and the measure is Haar; the bound is not exact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/137",
+      "relationship": "Credited: volume-uniform decay of correlations for finite groups at strong coupling. No area law, no compact Lie groups. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/136",
+      "relationship": "Credited: energy of static charges linear in the distance, Kogut-Susskind Hamiltonian, finite groups, one-dimensional charges. Not a Wilson-loop mean. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/154",
+      "relationship": "Ours, credited (600): area-law lower bound on the periodic torus, every coupling. Here: the upper bound at strong coupling, free boundary. No import."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT",
+      "relationship": "Lean library (commit b8793ccf): U(n) Wilson theory with product Haar measure, strong-coupling correlation decay. No area law. Not used."
+    }
+  ],
+  "research_direction": "Confinement at strong coupling for lattice Yang-Mills with compact gauge groups: volume-uniform area law in every dimension",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "The theorem: Wilson loops obey an area law at strong coupling.",
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; the nearest records were read and their gaps are quoted. The theorem is used as a known result; the paper was not re-read. The proof (frontier induction with the centre twist) and the Lean code were written for this entry on Mathlib, with AI assistance, no track dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/strong-coupling-area-law-compact-groups-with-centre.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/strong-coupling-area-law-compact-groups-with-centre.json --lean. Theorem YMS.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization and proof arrangement with AI assistance under contributor direction. The theorem is classical (Osterwalder and Seiler); no priority is claimed."
+  },
+  "limitations": "Upper bound only. Strong coupling only: eps (1+theta)^(16d) <= theta; the constants 16d and 8d are not optimal (plaquettes are all triples (x, a, b), both orientations and a = b included). SU(N) is not instantiated in Lean: the group, its invariant probability measure, z and f are hypotheses, and that phi = exp(beta (Re tr + N)) satisfies Hyp is stated by hand; only clause 3 (the sum condition from a central character) is proved. A weight must be normalised to phi >= 1 by hand; the mean does not change. Groups where no central element is seen by f, e.g. SO(3) or G2, are not covered. Free boundary on Z^d: Lam is finite and all its links are integrated; the periodic torus is covered only through clause 1, whose hypotheses are not checked for it. Planar rectangles only in clause 2. No infinite-volume limit, no string tension as a limit, no mass gap, no continuum limit, no Clay claim. Means are quotients of Lebesgue integrals of positive and negative parts (Mathlib's lmarginal), not Bochner integrals (node bound); their equality for these bounded integrands is not stated in Lean. The Gibbs mean with Haar measure is not new on the track: our credited #153, #154 and #155 define it for compact groups on finite lattices and our credited #156 for commutative groups; this file builds its own, on an arbitrary complex with free boundary, and imports none."
+}
