@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Static potential above the interacting Kogut-Susskind vacuum (pr-86), every beta: V(x, y) <= alpha |G| d(x, y) for S = G \\ {1}, volume-free, sharp at beta = 0",
+  "claim": "For every finite group G, on credited pr-86's Kogut-Susskind Hamiltonian H under pr-86's hypotheses plus S generating G, alpha > 0, beta >= 0, KSV.result proves, with credited pr-134's qf psi = Re <psi, H psi>, en = qf / nq and ground-state predicate Gd (Omega != 0 minimises en), and pr-127's nq: Definitions (as in our credited pr-136): Q chi x y psi, the charged Gauss law psi (act h U) = chi (h x (h y)^-1) psi U; Ch y x t, t is a path of links from y to x along their orientation; wl chi t U = prod over l in t of chi (U l), the open Wilson line. New: D Omega l s = sum_U Re (conj (Omega U) Omega (shift l s U)), the overlap of Omega with its electric move. For every Omega with Gd Omega, at every beta >= 0: (1) Exact dressing identity: for every u with |u U| = 1 and u (shift l s U) = kappa l s u U for s in S, nq (u Omega) = nq Omega, qf (u Omega) = qf Omega + alpha sum_l sum_{s in S} (1 - Re kappa l s) D Omega l s, and en (u Omega) <= en Omega + alpha sum_l sum_{s in S} (1 - Re kappa l s). (2) 0 <= D Omega l s <= nq Omega for all l, s. (3) Static potential: for every multiplicative chi (chi 1 = 1), all x, y and every duplicate-free t with Ch y x t, the dressed vacuum wl chi t * Omega satisfies Q chi x y, is nonzero, and en Omega <= en (wl chi t * Omega) <= en Omega + alpha |t| sum_{s in S} (1 - Re chi s); if S = G \\ {1} and chi z != 1 for some z, sum_{s in S} (1 - Re chi s) = |G|. So the static potential V(x, y) = inf over nonzero charged states of en - E0, measured from the interacting ground-state energy E0 = en Omega, is at most alpha |t| sum_{s in S} (1 - Re chi s), hence alpha |G| d(x, y) for S = G \\ {1}, nontrivial chi and an oriented path of d(x, y) links from y to x, at every beta >= 0, with no volume factor.",
+  "novelty": "New argument: dress the interacting vacuum itself. Credited pr-134 makes a ground state Omega gauge invariant and, after a phase, strictly positive. Multiplying it by a unimodular open Wilson line gives a charged state whose energy excess is exactly alpha sum (1 - Re kappa) D, where D is the overlap of Omega with its own electric move. Positivity is what makes the cross terms conj(Omega U) Omega V real and nonnegative, so the excess is real and bounded by its beta = 0 value: 0 <= D <= nq Omega. Characters are unimodular by finiteness (proved). Gaps closed: the #136 judge names 'the absence of a vacuum-subtracted static-potential estimate at positive beta'; pr-136's limitation says 'it bounds Re <psi, H psi> itself, not the energy above the beta > 0 ground state (which is positive and not identified), so for beta > 0 no static potential is bounded'. pr-139's limitation says 'For beta > 0 the bound is on Re <psi, H psi> itself, not above the beta > 0 ground state'; clause (1) applies to any unimodular multiplier, but flux sectors are not formalised here. At beta = 0, E0 = 0 and the bound alpha |G| d equals pr-136's exact charged minimum, so it is sharp; with pr-136 (3) and pr-134 (5) it gives alpha lam min(d, g) - beta avg pot <= V (not restated here). Honest scope: an upper bound by a trial state is the variational principle, and the strong-coupling string is classical (Kogut-Susskind). What is new is the exact identity for a positive vacuum and a bound that holds at every beta, above the true ground state, with no volume or beta dependence. Restated from our pr-136, not new: Q, Ch, wl, the character sum and the line's Gauss law. Search of all 141 PRs (2026-12-24): 'vacuum-subtract', 'above the interacting' and 'interacting vacuum' have no hits; 'static potential' appears only in pr-136.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/134",
+      "relationship": "Our credited Perron-Frobenius ground state of pr-86's H (pr-134). Imported dependency: KSPF.result clauses 3 (positivity) and 4 (gauge invariance) and its qf, en, Gd."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/136",
+      "relationship": "Our credited static-charge confinement (pr-136). Its verdict and limitation name the missing vacuum-subtracted static potential at beta > 0; closed here. Q, Ch, wl and the line's Gauss law are restated, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/139",
+      "relationship": "Our credited 't Hooft flux sectors (pr-139); its limitation names the same beta > 0 gap for flux energies. Not imported; flux sectors are not treated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap (pr-127): nq; in the closure through pr-134."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86): ham, act, shift, pot and its clause 3 (quadratic form) are used; in the closure through pr-134."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): Hamiltonian lattice gauge theory; strong-coupling strings between static charges, energy proportional to length."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: static quark potential above the interacting vacuum of the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/134",
+        "title": "Perron-Frobenius ground state of pr-86's Kogut-Susskind H",
+        "authors": [
+          "filipmm (pr-134)"
+        ],
+        "relationship": "Positive gauge-invariant ground state dressed here.",
+        "priority_evidence": "Credited, yang-mills PR #134, December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Strong-coupling strings between static charges.",
+        "priority_evidence": "Phys. Rev. D 11 (1975)."
+      }
+    ],
+    "discovery_basis": "The #136 verdict (2026-12-24) names the missing vacuum-subtracted static potential at positive beta. Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-static-potential-vacuum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-static-potential-vacuum.json --lean (dependency pr-134 fetched by exact bundle hash, with its closure pr-127 and pr-86). Theorem KSV.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-134-6344511fd870-ed16d12087a6",
+      "use": "KSPF.result is cited first in the root proof; its clause 3 (z Omega real and positive) makes every cross term conj(Omega U) Omega V real and nonnegative, and clause 4 (Inv) puts the dressed vacuum in the charged sector. qf, en and Gd are pr-134's.",
+      "importance": "Essential: clause 4 (gauge invariance) puts the dressed vacuum in the charged sector, clause 3 (positivity) makes the energy excess an exact identity with the sharp constant, and Gd, qf, en are pr-134's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the dressing identity, the overlap bounds, the unimodularity proof, the static-potential clause, the Lean proofs and this record. Q, Ch, wl and the open-line Gauss law are restated from our credited pr-136. No third-party code was copied."
+  },
+  "limitations": "Ground states are taken as given: Gd Omega is pr-134's hypothesis, discharged there only at beta = 0, so for beta > 0 the bound applies to every ground state but existence is not proved in these imports. Upper bound only: the matching lower bound alpha lam min(d, g) - beta avg pot follows from pr-136 (3) and pr-134 (5) and is volume dependent and not restated. The infimum V(x, y) is not formalised as a number; the statement gives an explicit charged state. One-dimensional characters only (no A5 or matrix charges). Strictness for beta > 0 (D < nq Omega) is not proved. Positivity is needed only for the exact identity and the sharp constant: for any ground state, Cauchy-Schwarz alone gives the weaker volume-free excess alpha |t| sum_{s in S} |1 - chi s| (the same for Z/2). Finite groups, finite volume, abstract link graph; Cayley-graph electric term, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
