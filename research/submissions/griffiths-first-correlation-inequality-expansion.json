@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Griffiths first correlation inequality: ferromagnetic spin correlations are nonnegative, by exact parity-subset expansion",
+  "claim": "For a finite ferromagnetic multi-spin system (sites V, interactions A k subsets of V, couplings t k with 0 <= t k <= 1; pair interactions A k = {u, v} with t = tanh K and singleton fields A k = {i} with t = tanh h are the Ising case, since 1 + tanh K * s_u s_v is exp (K s_u s_v) / cosh K), the Gibbs weight of a spin configuration s is the product over k of (1 + t k * prod_{i in A k} s_i). The bundle proves: every weight is nonnegative and the partition function Z satisfies 2^|V| <= Z <= 2^|V| * prod_k (1 + t k); the exact expansion identity, that the correlation numerator sum_s (prod_{i in X} s_i) * weight(s) equals 2^|V| times the subset sum over interaction families S whose parity set (the sites occurring in an odd number of the A k for k in S) is exactly X, of prod_{k in S} t k, so the correlation <sigma_X> is the ratio of that subset sum to the empty-parity subset sum; Griffiths' first correlation inequality 0 <= <sigma_X> <= 1 for every X, with <sigma_empty> = 1; the vanishing criterion, <sigma_X> = 0 exactly when every interaction family with parity set X uses a zero coupling; the parity selection rule, that if every interaction has even size then every odd monomial has correlation 0; and the lower bound <sigma_X> >= (prod_{k in S} t k) / prod_k (1 + t k) for any interaction family S with parity set X.",
+  "novelty": "First correlation-inequality, ferromagnetic or Griffiths ground on this track. Checked live 2026-12-13 against the credited ledger checked 2026-12-13T04:47:55Z (37 yang-mills rows), the 49-entry changelog, all 81 open and merged yang-mills PRs and the research tree of 101 paths: keyword scans for griffiths, gks, kelly-sherman, correlation inequality, lee-yang, asano, peierls, ferromagnetic, spin correlation, high temperature expansion, magnetization and phase transition (the last only in pr-41 and pr-15 Gibbs and centre-symmetry contexts) return zero relevant hits on the track, in the credited archive and in the changelog, and search-API checks for griffiths, correlation inequality, ferromagnetic, spin correlation, kelly sherman, ising ferromagnet, parity subset and subset expansion all return zero. The only Ising and tanh hits are the closed heat-bath influence results pr-64 and pr-72 (single-link total variation for Z/2 and Z/4 Wilson heat baths, no spin correlations and no correlation inequality) and a tanh mention in pr-17; the cluster mention in pr-41 is its Elitzur Gibbs-state context. Griffiths is also absent from the pinned Mathlib (no Ising or ferromagnetic file). Adjacent credited work read and distinguished: pr-41 defines finite-group Gibbs states and proves Elitzur's theorem (gauge averaging, no ferromagnetic correlations); pr-52 is reflection positivity of the gauge transfer matrix. The contribution is the general multi-spin form of the first Griffiths inequality with its exact parity-subset expansion identity, vanishing criterion, parity selection rule and subset lower bound as one reusable statement: the expansion is the mechanism that turns a sign-indefinite spin sum into a nonnegative subset sum, and it is what monotonicity, phase-transition and cluster-expansion arguments on this track would stand on. No priority for Griffiths' inequality is claimed.",
+  "prior_art": [
+    {
+      "reference": "R. B. Griffiths, Correlations in Ising ferromagnets. I, Journal of Mathematical Physics 8 (1967), 478-483",
+      "relationship": "Origin of the first correlation inequality for Ising ferromagnets; classical prior art, formalized here in general multi-spin form, not claimed as discovery."
+    },
+    {
+      "reference": "D. G. Kelly and S. Sherman, General Griffiths' inequalities on correlations in Ising ferromagnets, Journal of Mathematical Physics 9 (1968), 466-484",
+      "relationship": "General multi-spin form of the Griffiths inequalities; the interaction-family form formalized here follows this generality for the first inequality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem; gauge averaging, no ferromagnetic spin correlations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/64",
+      "relationship": "Closed Z/2 Wilson heat-bath single-link influence; tanh appears in a total-variation formula, no correlation inequality."
+    }
+  ],
+  "research_direction": "Correlation inequalities for lattice spin and gauge systems: Griffiths expansion as the kernel for monotonicity, selection rules and phase structure",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "R. B. Griffiths, Correlations in Ising ferromagnets. I, Journal of Mathematical Physics 8 (1967), 478-483",
+        "title": "Correlations in Ising ferromagnets. I",
+        "authors": [
+          "Robert B. Griffiths"
+        ],
+        "relationship": "Origin of the first correlation inequality formalized here.",
+        "priority_evidence": "1967 journal publication."
+      },
+      {
+        "reference": "D. G. Kelly and S. Sherman, General Griffiths' inequalities on correlations in Ising ferromagnets, Journal of Mathematical Physics 9 (1968), 466-484",
+        "title": "General Griffiths' inequalities on correlations in Ising ferromagnets",
+        "authors": [
+          "D. G. Kelly",
+          "Seymour Sherman"
+        ],
+        "relationship": "General multi-spin interaction form.",
+        "priority_evidence": "1968 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and all open and merged yang-mills PRs, found correlation-inequality and ferromagnetic ground completely untouched (zero hits for griffiths, correlation inequality, ferromagnetic and spin correlation; Ising and tanh hits are closed heat-bath influence results), verified the bundle in exact rational arithmetic on 775 systems (exhaustive small multi-spin families, random multi-spin systems up to 5 sites and 7 interactions, random Ising pair-and-field systems up to 6 sites, and even-interaction systems; 2,629,330 counted checks covering the expansion identity, correlation ratio and bounds, vanishing criterion, subset lower bounds, parity selection and partition-function bounds, zero mismatches), and proved the Lean statement by expanding every ferromagnetic factor, using monomial orthogonality under single-spin flips to keep only interaction families whose parity set is X. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/griffiths-first-correlation-inequality-expansion.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/griffiths-first-correlation-inequality-expansion.json --lean. The selected theorem is Griffiths.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Griffiths' correlation inequality and its general form are attributed above; no priority for them is claimed."
+  },
+  "limitations": "First Griffiths inequality only: the second Griffiths inequality <sigma_X sigma_Y> >= <sigma_X> <sigma_Y> and monotonicity of correlations in the couplings are not proved. The system is finite and abstract (general interaction subsets of a finite site set, no lattice geometry, no infinite-volume limit and no phase-transition consequence). Couplings are parametrized by t in [0, 1] in the factor 1 + t * sigma_{A k}; the identification t = tanh K for pair interactions and t = tanh h for fields is stated in the claim but the exponential form of the Ising weight is not separately formalized. The parity selection rule assumes every interaction has even size."
+}
