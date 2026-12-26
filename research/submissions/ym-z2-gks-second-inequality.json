@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Second Griffiths (GKS-II) inequality for Z/2 lattice gauge theory on pr-89: super-multiplicative Wilson loops, monotone in the plaquette set, <W> >= t^area",
+  "claim": "ZGKS.result proves, on credited pr-89's Z/2 lattice gauge theory on an arbitrary finite cell complex (links L, plaquettes P, plaquette boundaries bnd; weight prod_p (1 + t hol_p), t = tanh beta; boundary, surfSum, partSum, wilsonNum are pr-89's), for every 0 <= t <= 1, with ev bnd t W = wilsonNum W / partSum the Wilson-loop expectation <W>: (1) Second Griffiths (GKS-II) inequality: for all link sets W, Y, surfSum W * surfSum Y <= surfSum(empty) * surfSum(W symmDiff Y), equivalently <W><Y> <= <W symmDiff Y>. So Wilson loops are super-multiplicative under symmetric difference, and (taking Y = bnd q) every plaquette covariance <W hol_q> - <W><hol_q> is nonnegative. (2) 0 <= <W> <= 1. (3) Monotonicity in the plaquette set: with sub bnd S the complex keeping only the plaquettes of S (the others get empty boundary, so their weight 1 + t is a constant that cancels in ev), S subset S' implies ev (sub bnd S) t W <= ev (sub bnd S') t W. Adding plaquettes, in particular enlarging the volume with free boundary conditions, never decreases a Wilson loop. (4) Lower bound: for every plaquette set S, t^|S| <= <boundary S>; hence <W> >= t^(minimal spanning area) for every loop W that bounds. Proof (Ginibre's duplicated variables): 2(Z N(W symmDiff Y) - N(W) N(Y)) is the double sum over configurations U, U' of w(U) w(U') (sigma_W(U) - sigma_W(U')) (sigma_Y(U) - sigma_Y(U')). Substituting U' = U V (sign product) gives the sum over V of (1 - sigma_W(V)) (1 - sigma_Y(V)) F(V), where F(V) sums sigma_{W symmDiff Y}(U) prod_p (1 + t h_p)(1 + t h_p h_p(V)). On a plaquette with h_p(V) = 1 the factor is (1 + t^2)(1 + t' h_p) with t' = 2t/(1+t^2) in [0, 1]; with h_p(V) = -1 it is the constant 1 - t^2 >= 0. So F(V) is a nonnegative constant times pr-89's wilsonNum on the sub-complex sub bnd {h(V) = 1} at t', which pr-89's expansion clause writes as 2^|L| times a surface sum, hence >= 0. (3) follows plaquette by plaquette from (1) with Y = bnd q, and (4) from (3) applied to S inside P, since on sub bnd S the involution A -> A symmDiff S maps closed surfaces into surfaces spanning boundary S (boundary is additive mod 2 over disjoint unions) and t^|A symmDiff S| >= t^|A| t^|S| for t <= 1.",
+  "novelty": "New formal content: the second Griffiths inequality and its consequences for the gauge model of credited pr-89, proved by transferring Ginibre's duplicated-variable argument onto pr-89's surface expansion (the expansion, applied on a V-dependent sub-complex at the effective coupling 2t/(1+t^2), is the positivity engine). Gaps named on the track: PASdeco's open #82 (first Griffiths inequality for spin systems) lists 'the second Griffiths inequality <sigma_X sigma_Y> >= <sigma_X> <sigma_Y> and monotonicity of correlations in the couplings are not proved'; this record proves the gauge-theory form and monotonicity in the plaquette set. PASdeco's open #92 gives d<W>/dbeta = sum_p (<W hol_p> - <W><hol_p>) without a sign; clause (1) with Y = bnd p makes every term >= 0. Credited pr-89 lists 'no infinite-volume limit'; clause (3) gives the monotone, bounded (clause 2) family of finite-volume Wilson loops on which the classical free-boundary limit rests (the limit itself is not formalized). Our open #144 (two-sided area law, also on pr-89) has the lower bound (t(1-p))^a and notes that 'the classical GKS/Ginibre monotonicity bound t^a ... is not formalized'; clause (4) gives <W> >= t^|S| for every spanning surface S, for all 0 <= t <= 1, hence t^(minimal spanning area) (the step to #144's torus loops through pr-122 is argued in text, not formalized). This record is independent of #144 and re-proves none of its lemmas. pr-89 is used, not re-proved. GKS-II is classical (Griffiths 1967, Kelly-Sherman 1968, Ginibre 1970); no priority is claimed for the inequality. Search of all yang-mills PRs (2026-12-24): 'Ginibre' and 'GKS' appear only in our #144 (as a limitation), 'super-multiplic' and 'Fekete' in none, and 'Griffiths' only in #82.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited Z/2 strong-coupling surface expansion (PASdeco). Declared dependency: its expansion clauses give the positivity used in Ginibre's argument; boundary, surfSum, partSum and wilsonNum are its definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/82",
+      "relationship": "Open (uncredited) first Griffiths inequality for multi-spin Ising systems (PASdeco), whose limitations name the second inequality as missing; related, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/92",
+      "relationship": "Open (uncredited) Z/2 Schwinger-Dyson loop equations (PASdeco); clause (1) signs its covariance terms. Related, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/144",
+      "relationship": "Our open two-sided Z/2 area law on pr-89; sibling record, disjoint content. Clause (4) here is the GKS lower bound t^|S| its limitations mention, for every spanning surface S; its application to #144's torus loops is argued in text, not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1063/1.1705219",
+      "relationship": "Griffiths (1967), Correlations in Ising ferromagnets I: the original correlation inequalities."
+    },
+    {
+      "reference": "https://doi.org/10.1063/1.1664600",
+      "relationship": "Kelly and Sherman (1968): general Griffiths inequalities for multi-spin interactions."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01646537",
+      "relationship": "Ginibre (1970), General formulation of Griffiths' inequalities: the duplicated-variable argument transferred here."
+    },
+    {
+      "reference": "https://doi.org/10.1007/3-540-11559-5",
+      "relationship": "Seiler (1982), Gauge theories as a problem of constructive quantum field theory and statistical mechanics: correlation inequalities for abelian lattice gauge theories."
+    }
+  ],
+  "research_direction": "Euclidean lattice route: correlation inequalities for Z/2 lattice gauge theory (monotonicity toward the infinite-volume limit, lower bounds on Wilson loops)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+        "authors": [
+          "PASdeco (pr-89)"
+        ],
+        "relationship": "Surface expansion and definitions used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #89), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01646537",
+        "title": "General formulation of Griffiths' inequalities",
+        "authors": [
+          "Jean Ginibre"
+        ],
+        "relationship": "Classical duplicated-variable proof of GKS-II.",
+        "priority_evidence": "Commun. Math. Phys. 16 (1970) 310-328."
+      }
+    ],
+    "discovery_basis": "On 2026-12-24 no correlation inequality beyond positivity was proved for the track's gauge models. Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-z2-gks-second-inequality.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-z2-gks-second-inequality.json --lean (dependency pr-89 fetched by exact bundle hash). Theorem ZGKS.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-89-b37a503a37d7-062e8407761e",
+      "use": "StrongCoupling.result, cited first in the root proof: clause 2 (wilsonNum = 2^|L| surfSum) on the V-dependent sub-complex at t' = 2t/(1+t^2) is the positivity step of Ginibre's argument; clauses 1-3 give partSum > 0 and the surface forms; boundary, surfSum, partSum and wilsonNum are pr-89's.",
+      "importance": "Essential: every clause is a statement about pr-89's Wilson expectation, and the inequality is proved through its surface expansion."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the transfer of Ginibre's argument to pr-89's model, the monotonicity and lower-bound consequences, the Lean proofs and this record. pr-89 (PASdeco) is used by exact bundle hash; no third-party code was copied."
+  },
+  "limitations": "Z/2 gauge group only (pr-89's expansion); nonabelian groups are not covered. Finite volume: monotonicity and the bound 0 <= <W> <= 1 give the input for the infinite-volume limit, but the limit, its uniqueness, a phase transition and any mass gap are not formalized, and no Clay claim is made. pr-89 has one uniform coupling t, so monotonicity of <W> in the coupling is not proved (it needs per-plaquette couplings); the sign of d<W>/dbeta follows only by combining clause (1) with #92's uncredited identity, in this text. Clause (4) gives <W> >= t^|S| for every spanning surface S, hence t^(minimal spanning area); with pr-122's clauses (2)-(3) this is t^a, a = min(RT, N^2 - RT), for #144's torus loops. That combination is argued in this text, not formalized, and pr-122 is not a declared dependency. Monotonicity is under removal of plaquettes (free boundary conditions) only. The identification t = tanh beta is pr-89's. The mathematics is classical; the contribution is its formal proof on pr-89's model."
+}
