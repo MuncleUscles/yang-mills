@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Peierls contour bound: plus boundary conditions force positive magnetization when the contour sum is below one half",
+  "claim": "For a finite graph (vertices V, edges E with endpoints a e and b e, loops and parallel edges allowed), a boundary set B, a site x, and 0 <= t <= 1, configurations s : V -> Bool with s = true on B carry weight prod_e (1 if the endpoints of e agree, else t); with t = exp (-2 beta) this is the ferromagnetic Ising Gibbs weight up to the constant exp (beta) per edge. Write Z for the boundary-condition partition function, Z- for its mass with s x = false, M for the magnetization numerator sum_s spin_x weight(s), cut(S) for the edges with exactly one endpoint in S, and P = sum over vertex sets S containing x and disjoint from B of t^|cut(S)| for the Peierls sum. The bundle proves: (1) Z >= 1; (2) for every S disjoint from B, the mass of configurations frustrating every edge of cut(S) is at most t^|cut(S)| Z, by flipping the spins inside S; (3) the Peierls bound Z- <= P Z, hence Z-/Z <= P, because every configuration with s x = false frustrates the whole cut of its own minus region and the union bound runs over all candidate minus regions; (4) M = Z - 2 Z- and (1 - 2P) Z <= M, with |M| <= Z; (5) if P < 1/2 then M > 0 and the boundary-condition magnetization M/Z is at least 1 - 2P, so plus boundary conditions force positive magnetization at x; (6) if every candidate minus region has cut size at least m then P <= (number of candidate regions) t^m.",
+  "novelty": "First Peierls, contour-argument, boundary-condition or spontaneous-magnetization ground on this track. Checked live 2026-12-13 against all 83 open and merged yang-mills PRs (71 merged), the research tree of 101 paths with 48 submissions, and the 49-entry changelog: keyword scans for peierls, contour, contour argument, boundary condition, spontaneous, symmetry breaking, low temperature and critical temperature all return zero hits in PR titles and bodies, tree paths and changelog, and search-API checks for peierls, contour argument, spontaneous symmetry breaking, low temperature ising, frustrated cut and peierls contour all return zero. Magnetization appears only in our own parked random-cluster PR 83 (vanishing one-point function without boundary conditions, the opposite regime); phase transition appears only inside credited pr-41 (Elitzur Gibbs states). Adjacent work read and distinguished: parked PR 82 proves Griffiths' first inequality by a parity-subset expansion and parked PR 83 proves the Edwards-Sokal identity by cluster counting; neither has boundary conditions, contours, cuts or a magnetization lower bound. This result is the contour-flip mechanism: a minus region pays one factor of t per boundary edge, and flipping it is the injection that prices every contour. The Peierls argument is also absent from the pinned Mathlib (no Peierls or Ising file). No priority for the Peierls argument is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Peierls_argument",
+      "relationship": "The classical Peierls contour argument (Peierls 1936) formalized here for an arbitrary finite graph with plus boundary conditions; classical prior art, not claimed as discovery."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Ising_model",
+      "relationship": "The ferromagnetic Ising model whose Gibbs weight is used here in the normalised form t per frustrated edge, t = exp (-2 beta)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/82",
+      "relationship": "Our parked Griffiths first correlation inequality; parity-subset expansion, no boundary conditions or contours."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/83",
+      "relationship": "Our parked Edwards-Sokal random-cluster identity; connectivity probability and vanishing magnetization without boundary conditions, no contour bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem; gauge averaging, no Peierls contour estimate."
+    }
+  ],
+  "research_direction": "Contour and Peierls estimates for lattice spin and gauge systems: boundary-condition magnetization and phase-transition criteria from cut-flip injections",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Peierls_argument",
+        "title": "Peierls argument",
+        "authors": [
+          "Rudolf Peierls (original argument, 1936)"
+        ],
+        "relationship": "Origin of the contour argument formalized here: minus regions are priced by their boundary and flipped to bound their mass.",
+        "priority_evidence": "1936 publication of the original argument, as recorded at the reference."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Ising_model",
+        "title": "Ising model",
+        "authors": [
+          "Ernst Ising (original model, 1925)"
+        ],
+        "relationship": "Ferromagnetic Ising Gibbs weight used in normalised form.",
+        "priority_evidence": "Classical model, long established at the reference."
+      }
+    ],
+    "discovery_basis": "We audited all open and merged yang-mills PRs, the research tree and the changelog live on 2026-12-13 and found Peierls and contour ground completely untouched (zero hits for peierls, contour, boundary condition and spontaneous symmetry breaking). We verified the bundle in exact rational arithmetic on 134,677 systems (exhaustive graphs on up to 4 vertices including loops, every boundary set and site, t in {0, 1/3, 1/2, 1}, plus 400 random graphs on up to 8 vertices; 3,206,182 counted checks covering the flip identity on every frustrated cut, the one-contour bound for every candidate region, the Peierls union bound and the magnetization criterion, zero mismatches), and proved the Lean statement by the contour-flip injection: flipping a minus region removes exactly one factor of t per cut edge, and every minus configuration frustrates the cut of its own minus region. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peierls-contour-boundary-magnetization.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/peierls-contour-boundary-magnetization.json --lean. The selected theorem is Peierls.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Peierls contour argument is attributed above; no priority for it is claimed."
+  },
+  "limitations": "The lattice contour-counting estimate is not proved: the bound is stated through the Peierls sum P over candidate minus regions, with only the crude corollary P <= (number of regions) t^m when every cut has size at least m. Counting contours on Z^d, the resulting explicit low-temperature threshold, infinite-volume limits and any Yang-Mills mass-gap consequence are not proved. The graph is finite and abstract (edge endpoints as functions, loops and parallel edges allowed, no lattice geometry), the boundary condition is plus on a fixed set B, and the identification t = exp (-2 beta) with the exponential Ising weight is stated in the claim but not separately formalized; the proved weight is t per frustrated edge."
+}
