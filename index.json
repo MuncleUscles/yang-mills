@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-162-470e2656a13a-31a91732478f",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-159-1bdb47edefcb-8d2194066dee",
+            "points": "80",
+            "reason": "Substantive reuse beyond routine infrastructure: the downstream proof applies this artifact's theorem to obtain the infinite-volume Gibbs state, uses its finite-volume convergence to pass reflection positivity to the limit, its translation invariance in the covariance argument, its exponential clustering to remove the support-dependent prefactor, and its uniqueness to transfer the bounds to every Gibbs state. Replacing this artifact would require supplying these substantial results in the same setting, not merely replacing an import. The downstream reflection-positivity and sharpened-decay arguments are distinct additions, supporting a genuine dependency rather than artificial splitting or duplication. This awards formalized infrastructure impact for classical mathematics, not discovery credit."
+          }
+        ],
+        "reason": "Award two bands, totaling 80 points from the existing 120-point reserve. The evidence establishes a direct, noncircular mathematical dependency and a distinct downstream extension. Repeated existence and Wilson-weight clauses receive no separate credit. One demonstrated downstream use of classical infrastructure does not establish unusually strong impact warranting band3. The remaining 40 points return to the downstream contributor; the existing 480-point upfront payout and fixed 600-point total budget remain unchanged. No recursive propagation is awarded."
+      },
       "dependencies": [
         "pr-159-1bdb47edefcb-8d2194066dee"
       ],
       "report": "reports/pr-162-470e2656a13a-31a91732478f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52168099371",
-      "updatedAt": "2026-12-27T21:13:03.259Z",
+      "updatedAt": "2026-12-27T21:13:11.535Z",
       "commentId": 8129821497,
       "needsResume": true
     },
