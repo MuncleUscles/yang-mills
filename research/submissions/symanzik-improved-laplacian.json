@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Symanzik tree-level improved lattice Laplacian: exactness, sharp O(a^4) error, unique coefficients, factorized symbol",
+  "claim": "Kernel-verified Lean formalization of 5-point symmetric improved Laplacian impLap a f x=(-f(x+2a)+16f(x+a)-30f(x)+16f(x-a)-f(x-2a))/(12a^2), kinetic operator behind Symanzik/tree-level improved gauge actions, with standard 3-point stdLap comparison. Proves exact second derivative on monomials 1..x^5 all x, a!=0 (O(a^2) cancelled); sharpness error exactly -8a^4 on x^6 (-a^4 f^(6)/90); standard Laplacian error exactly 2a^2 on x^4; uniqueness: symmetric 5-point stencil exact on constant,x^2,x^4 forces c0=-5/2,c1=4/3,c2=-1/12; factorized geometric-mode symbol -(t-1)^2(t^2-14t+1)v/(12a^2 t^2), Nyquist eigenvalue exactly -16/(3a^2), no spurious Brillouin-corner zero. Lean 4.36 clean, axioms allowed, export 552,639 nodes.",
+  "novelty": "Symanzik/stencil/dispersion counts 0 in 106 merged records, no open PR titles. First formalization of standard lattice improvement technique, same pattern as credited gradient flow/APE. Classical Symanzik 1983 / Luscher-Weisz tree-level, formalization credit, dependencies [].",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9608035",
+      "relationship": "Improved actions context; Symanzik 1983 improvement programme, Luscher-Weisz tree-level coefficients classical. No priority claimed."
+    }
+  ],
+  "research_direction": "Symanzik improvement: exact stencil, coefficients, dispersion symbol",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Lattice_QCD",
+        "title": "Lattice QCD / Symanzik improvement",
+        "authors": [
+          "Kurt Symanzik"
+        ],
+        "relationship": "Classical improvement programme whose tree-level stencil is formalized.",
+        "priority_evidence": "Symanzik 1983. Classical."
+      }
+    ],
+    "discovery_basis": "Counts 0/106 merged, no open titles. Export 552,639."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/symanzik-improved-laplacian.json",
+    "reproduce": "Trusted check; local lean clean, axioms allowed, export 552,639<2M."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "AI-assisted (Muse) under account holder: exactness/sharpness/uniqueness/symbol proofs, checks. Classical improvement, no discovery."
+  },
+  "limitations": "One-direction kinetic operator scope; no full nonabelian improved gauge action or mass-gap claim. Formalization credit only."
+}
