@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Comparison theorem (Mack-Petkova): Wilson loops of any gauge group with a central element of order two are bounded by Z/2 Wilson loops, at every coupling",
+  "claim": "Theorem result. G is any group with measurable multiplication and inverse, mu a probability measure on G invariant under right multiplication (normalised Haar measure of a compact group). Data (Lean predicate Hyp z f phi M a b): z central with z z = 1; f : G -> R measurable with |f| <= M and f(g z) = -f(g); for each plaquette p a measurable weight phi_p : G -> R and reals 0 < b_p <= a_p with 1 <= phi_p <= K and b_p phi_p(g) <= a_p phi_p(g z) for all g. A word is a list of oriented links; hol U w is the ordered product of the link variables along w. For a finite plaquette set Lam with boundary words bd p, a finite link set B and a field U0, <f(W_C)> = mean (un bd Lam mu B U0 phi C) f is the Gibbs mean of f(hol U C) with weight prod_{p in Lam} phi_p(hol U (bd p)), the links in B independent with law mu, the others frozen at U0 (any boundary condition). Z/2 model: Nn B' Lam bd a b C = sum over S subset B' of s_S(C) prod_{p in Lam} w_p(s_S(bd p)), where s_S(w) = (-1)^(number of steps of w on links of S), w_p(1) = a_p, w_p(-1) = b_p; z2 B' Lam bd a b C = Nn(C)/Nn(empty word) is the Wilson loop of Z/2 gauge theory on the links B' (the others set to 1) with plaquette weight proportional to 1 + t_p s, t_p = (a_p - b_p)/(a_p + b_p). Part 1(a), comparison, on any complex (any types of links and plaquettes, any bd and C): for all Lam, B, U0 and B' subset B, |<f(W_C)>| <= M z2 B' Lam bd a b C. Part 1(b): the same on Z^d, every d: links (x, i), plaquettes (x, i, j) with the unit-square boundary, C the R x T rectangle, any finite Lam, B and U0, with B' = B. Part 2, the Z/2 model alone, any complex: (i) Ginibre's inequality with weights per plaquette: if on Lam 0 <= b_p <= a_p, u_p >= 0, v_p >= 0, b_p u_p <= a_p v_p and b_p v_p <= a_p u_p, then |Nn_{a,b}(empty) Nn_{u,v}(C)| <= Nn_{a,b}(C) Nn_{u,v}(empty); (ii) 0 <= z2 <= 1 when 0 < b_p <= a_p; (iii) monotone in the couplings: if also 0 < b'_p <= a'_p and b_p a'_p <= a_p b'_p for all p (t'_p <= t_p), then z2(a', b') <= z2(a, b). Part 3, Wilson action: if z is central with z z = 1, t : G -> R is measurable with |t| <= N and t(g z) = -t(g), and 0 <= beta_p <= beta' for all p, then Hyp holds with f = t, M = N, phi_p = exp(beta_p (N + t(g))), a_p = exp(beta_p N), b_p = exp(-beta_p N). So for t = Re tr on SU(2), SU(2k), Sp(n) or U(N) in N x N matrices and z = -1 (by hand): |<Re tr W_C>| <= N z2 with t_p = tanh(beta_p N), at every coupling; charges odd under z are confined in G wherever that Z/2 gauge theory has an area law. Proof of Part 1: for S subset B' multiply the links of S by z. This preserves the measure and multiplies each holonomy by z or not, according to s_S. Averaging over S turns both parts of the G-mean into integrals of Z/2 sums with weights u_p = phi_p(h_p), v_p = phi_p(h_p z), and (i) bounds them pointwise. (i): duplicated variables (S -> S symmetric difference T), a factor identity and the first Griffiths inequality, by induction on Lam.",
+  "novelty": "The theorem is classical: Mack and Petkova 1979 for SU(2), Fröhlich 1979. New on this track: no record compares a non-abelian lattice gauge theory with the Z/2 one. Text search on 27 December 2026 of the 105 records on research and the 35 pull-request heads (comparison theorem, Mack, Petkova, Fröhlich, domination, a non-abelian loop bounded by a Z/2 loop) found none. The track's Z/2 results name the gap that this theorem bridges. Credited #89 (surface expansion and area-law bound): 'Z/2 gauge group only' and 'Nonabelian strong-coupling expansions need character data not stated here.' #144 (open, no verdict on 27 Dec 2026; volume-uniform Z/2 area law): 'Z/2 gauge group only (pr-89's expansion); nonabelian groups are not covered.' #145 (open, no verdict on 27 Dec 2026; second Griffiths inequality for Z/2) says the same and: 'pr-89 has one uniform coupling t, so monotonicity of <W> in the coupling is not proved (it needs per-plaquette couplings)'. Part 2 has a weight for each plaquette and proves that monotonicity. Our credited #156 (Ginibre's inequalities for U(1)): 'Z/2 gauge theory (#89, #145) is not covered. Abelian only: nothing for SU(N).' Our credited #157 bounds loops of groups with a centre element at strong coupling ('Strong coupling only'), with a free boundary on Z^d. Here: every coupling and boundary condition, any complex, a weight for each plaquette. By Part 1 an upper bound for z2 is an upper bound for G. The identity of z2 with pr-89's wilsonNum/partSum (the same sums with link sets for words, t = (a - b)/(a + b)) is by hand: no record is imported. The bound is sharp: for G = Z/2 with B' = B and U0 = 1 it is an equality (by hand). Related, other questions: #151 (open, no verdict on 27 Dec 2026; the centre twist preserves the Haar product measure, Polyakov-loop selection rule), credited #15, #85, #105, and #82, #98 (open, no verdict on 27 Dec 2026).",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(79)90346-4",
+      "relationship": "Mack and Petkova 1979: the inequality between Wilson loops of SU(2) and of Z/2, Wilson action. Same theorem; here any group with a central element of order two and a weight per plaquette."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0370-2693(79)90684-1",
+      "relationship": "Fröhlich 1979: confinement in Z/n gauge theory implies confinement in SU(n) theories with Higgs fields blind to the centre. Here n = 2 only and no matter fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited: Z/2 surface expansion and area-law bound; 'Z/2 gauge group only'. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/157",
+      "relationship": "Ours, credited: strong-coupling area law for groups with a centre element. Its measure setup code is repeated here. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/156",
+      "relationship": "Ours, credited: Ginibre's inequalities for U(1); 'Z/2 gauge theory (#89, #145) is not covered'. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/145",
+      "relationship": "Open, no verdict on 27 Dec 2026: second Griffiths inequality for Z/2 on pr-89, one uniform coupling. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/144",
+      "relationship": "Open, no verdict on 27 Dec 2026: volume-uniform two-sided area law for Z/2 at strong coupling. Not used."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT",
+      "relationship": "Lean library (commit b8793ccf): U(n), product Haar measure, correlation decay on the torus by Dobrushin's method. No comparison with Z/2. Not used."
+    }
+  ],
+  "research_direction": "Confinement criteria for lattice Yang-Mills: non-abelian Wilson loops compared with Z/2 gauge theory through the centre of the group",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(79)90346-4",
+        "title": "Comparison of lattice gauge theories with gauge groups Z2 and SU(2)",
+        "authors": [
+          "G. Mack",
+          "V. B. Petkova"
+        ],
+        "relationship": "The theorem for SU(2): the Wilson loop of the SU(2) model is bounded by the Wilson loop of the Z/2 model.",
+        "priority_evidence": "Annals of Physics 123 (1979) 442-467."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0370-2693(79)90684-1",
+        "title": "Confinement in Z_n lattice gauge theories implies confinement in SU(n) lattice Higgs theories",
+        "authors": [
+          "J. Fröhlich"
+        ],
+        "relationship": "The comparison for Z/n and SU(n), with Higgs fields.",
+        "priority_evidence": "Physics Letters B 83 (1979) 195-198."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; the nearest records were read. The theorem is used as a known result; the two papers were not re-read, and their DOIs and pages are taken from a bibliographic index. The proof was arranged for this entry: an average over the centre twists of a set of links, then a pointwise Ginibre inequality for Z/2 sums with a weight per plaquette. The Lean code was written for this entry on Mathlib, with AI assistance; the measure setup repeats code of our credited #157 and #158."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-comparison-wilson-loops-central-element-order-two.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/z2-comparison-wilson-loops-central-element-order-two.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization and proof arrangement with AI assistance under contributor direction. The theorem is classical; no priority is claimed."
+  },
+  "limitations": "A central element of order two is needed: SU(N) with N odd, SO(3) and G2 are not covered (odd N needs a Z/N comparison with complex phases, not done). Upper bound only, and only as strong as the Z/2 loop: no area law, string tension, phase transition or mass gap is proved here; confinement follows only where Z/2 gauge theory has an area law (strong coupling, or two dimensions). Pure gauge action: no matter fields, so Fröhlich's Higgs case is not covered. No group is instantiated in Lean: G, its invariant probability measure, z and t are hypotheses; that Re tr on SU(2k), Sp(n), U(N) is measurable, bounded by N and odd under -1 is by hand, and so is the case of a weight with an extra factor unchanged by z (an adjoint term). Weights are normalised to phi_p >= 1 with one bound K for all p (Part 3: beta_p <= beta'); the mean does not change under scaling, by hand. Hyp is asked of every plaquette of the type, not only of those in Lam. B' subset B gives a family of bounds; that B' = B is the best one is not proved. Part 1(b) has B' = B and planar rectangles only; other loops and the periodic torus are covered through 1(a). The Z/2 model is written with subsets of links and words; its identity with pr-89's sums, and equality for G = Z/2, are by hand. Part 2 has no second Griffiths inequality for two loops. Means are quotients of Lebesgue integrals of positive and negative parts (Mathlib's lmarginal), not Bochner integrals (node bound); their equality for these bounded integrands is not stated in Lean. The measure setup (product measure, twist invariance, holonomy, mean, rectangles of Z^d) repeats code of our credited #157 and #158. Classical theorem, no priority claimed; the two papers were not re-read. Lattice only: no continuum limit, no Clay claim."
+}
