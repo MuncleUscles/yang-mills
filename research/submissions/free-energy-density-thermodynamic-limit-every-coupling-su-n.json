@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Free energy density of lattice gauge theory: thermodynamic limit at every coupling with rate 1/L, sharp bounds, exact shift law, SU(N) with Wilson's action",
+  "claim": "Theorem result. Setting: a type G with a product and an inverse map, both measurable (every measurable group; no group axiom is used), any probability measure mu on G (no invariance is used), a dimension d, a measurable plaquette energy s : G -> R with 0 <= s <= b (En s b). The cube with L sites per side has sites x in {0..L-1}^d, a link variable U(x,i) in G for every site and direction, and a plaquette (x,i,j) for i < j with x_i + 1 < L and x_j + 1 < L (free boundary; a link that leaves the cube is in no plaquette). Its holonomy is U(x,i) U(x+e_i,j) U(x+e_j,i)^-1 U(x,j)^-1. Z_L is the integral over all link variables (product of mu) of the product over plaquettes of exp(-s(holonomy)); fe(L) = -log Z_L / L^d is the free energy per site; FE = sup_L fe(L). Clauses, for all G, mu, d, s, b with En s b. (1) For every L >= 1: fe(L) <= FE <= fe(L) + d(d-1) b / L, and fe(L) -> FE as L -> infinity. The free energy density exists as a limit, from below, with rate 1/L. (2) 0 <= FE <= b d(d-1)/2. (3) If En s' b', delta >= 0 and s' <= s + delta pointwise, then FE(s') <= FE(s) + delta d(d-1)/2. With delta = 0, FE is monotone in s; applied twice, |FE(s') - FE(s)| <= d(d-1)/2 sup|s' - s| (by hand). (4) For delta >= 0: FE(s + delta) = FE(s) + delta d(d-1)/2. So the constants of (2) and (3) are optimal (by (2) and (4) the constant energy b has FE = b d(d-1)/2); d(d-1)/2 is the number of plaquettes per site. (5) SU(N): for G = Mathlib's Matrix.specialUnitaryGroup (Fin N) C (as a subtype, with its group structure, subspace topology and Borel sets), every Borel probability measure mu (for example Haar measure), beta >= 0 and Wilson's energy s(g) = beta (N - Re tr g): clause (1) with b = 2 N beta. No condition on the coupling: with s = beta s_0, (1) holds for every beta >= 0, and by (3) FE is monotone and Lipschitz in beta (by hand). Proof. Packing inequality (lemma pack of the artifact; not a clause): if n disjoint copies of a finite family of local weights (links, plaquettes, weights W) embed injectively in a family W' with c <= W' <= 1, then c^(|P'| - n|P|) Z(W)^n <= Z(W') <= Z(W)^n. For cubes: m^d translates of the cube of side L lie in the cube of side mL, and |P(mL)| - m^d |P(L)| <= d(d-1) (mL)^d / L. So fe(L) <= fe(mL) <= fe(L) + d(d-1) b / L. Comparing L and L' through L L' gives the limit along all L with its rate; no Fekete lemma is needed. (3): exp(-s') >= exp(-delta) exp(-s) on every plaquette, and |P(L)| <= L^d d(d-1)/2. (4): the constant factors out of Z_L as exp(-delta |P(L)|), and |P(L)| / L^d -> d(d-1)/2. (5): 0 <= N - Re tr g <= 2N for unitary g; product and inverse are continuous on SU(N), which is second countable, so they are Borel measurable.",
+  "novelty": "The theorem is classical: the thermodynamic limit of the free energy of lattice systems and its Lipschitz dependence on the interaction (Griffiths 1964, Ruelle 1969; for lattice gauge theories see Seiler 1982); the sources were not re-read. New on this track: the first Lean-checked thermodynamic limit of a free energy. Text search on 27 December 2026 of the 108 records on research and the 33 pull-request heads (free energy, pressure, log Z, thermodynamic limit, subadditivity, Ruelle, Fekete; Lean sources for unitaryGroup and specialUnitaryGroup) found none. The limits proved so far are of Wilson loops or of expectations, not of log Z: credited #47 (finite abelian groups, two dimensions), our credited #156 (U(1)) and #159 (strong coupling). In two dimensions partition functions of finite groups are known in closed form (credited #104: a strip; #47: the sum Zsum); no record states a limit of log Z. Credited records name the missing limit in general words; #41 (Gibbs states of finite groups): 'no infinite-volume limit, phase transition, deconfinement, area law, cluster expansion or mass gap'. Finite volume only, for Z/2, other wallets: #92, #97, #98 (open, no verdict on 27 Dec 2026). #92 has d/dbeta log Z = <act> and convexity of log Z; #97 has |log Z - |L| log 2| <= |beta| |P|; #98 a vortex free energy. SU(N): credited #104 says 'no Haar measure on SU(N), no continuum or infinite-volume limit'; #151 (open, no verdict on 27 Dec 2026; another wallet): 'No SU(N) instance is in the bundle'. Clause (5): Mathlib's SU(N) with its Borel sets meets the hypotheses, for every Borel probability measure; Haar measure is not constructed. Our #147 (invalid: evidence over the size limit; not judged) built this SU(N) type in the same way, for a two-dimensional area law. Our #160, #161, #162, #163 (credited) are on other questions. No record is imported.",
+  "prior_art": [
+    {
+      "reference": "D. Ruelle, Statistical Mechanics: Rigorous Results, W. A. Benjamin, New York, 1969 (reprint: World Scientific, ISBN 9789810238629)",
+      "relationship": "Thermodynamic limit of the pressure of lattice systems and its continuity in the interaction (not re-read). Here a kernel-checked proof for lattice gauge theory on cubes with free boundary."
+    },
+    {
+      "reference": "https://doi.org/10.1063/1.1704228",
+      "relationship": "Griffiths 1964: the free energy per spin of a lattice spin system has a limit (not re-read)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/3-540-11559-5",
+      "relationship": "Seiler 1982, Lecture Notes in Physics 159: lattice gauge theories as statistical mechanics (not re-read)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Credited: infinite-volume limit of normalised Wilson loops for finite abelian groups in two dimensions, with a rate. A limit of loop expectations, not of log Z. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/159",
+      "relationship": "Ours, credited: the infinite-volume state at strong coupling as a limit of expectations. Here the free energy density, at every coupling. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/92",
+      "relationship": "Another wallet, open, no verdict on 27 Dec 2026: Z/2 on a finite cell complex: d/dbeta log Z = <act> and convexity of log Z in finite volume; its limitations list infinite-volume limits as not proved. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/151",
+      "relationship": "Another wallet, open, no verdict on 27 Dec 2026: Haar Gibbs states on a periodic lattice for groups with a Haar probability measure; its limitations say that no SU(N) instance is in the bundle. Clause (5) here is an SU(N) instance for the free energy. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/147",
+      "relationship": "Ours, invalid (evidence over the size limit; not judged): the same construction of the SU(N) type (subtype of Mathlib's specialUnitaryGroup with group and topology) for a two-dimensional area law."
+    }
+  ],
+  "research_direction": "Thermodynamic functions of lattice Yang-Mills at every coupling: existence of the free energy density, its dependence on the action, SU(N)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1063/1.1704228",
+        "title": "A Proof that the Free Energy of a Spin System is Extensive",
+        "authors": [
+          "R. B. Griffiths"
+        ],
+        "relationship": "The free energy per spin of a lattice spin system has a limit as the system grows; the classical result formalized here for lattice gauge theory.",
+        "priority_evidence": "Journal of Mathematical Physics 5, 1215-1222 (1964)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/3-540-11559-5",
+        "title": "Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics",
+        "authors": [
+          "E. Seiler"
+        ],
+        "relationship": "Lattice gauge theories as classical statistical mechanics: the setting of this entry.",
+        "priority_evidence": "Lecture Notes in Physics 159, Springer, 1982."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; every record with words of the subject was read at those places, the nearest ones (#10, #41, #47, #92, #97, #98, #104, #151, our #147, #156, #159) with their claims and limitations. The theorem is used as a known result; the sources and Ruelle's book (prior art) were not re-read, and their bibliographic data are from catalogues. The proof was written for this entry: a packing inequality for product measures, and a comparison of L and L' through L L' in place of Fekete's lemma. The Lean code was written for this entry on Mathlib, with AI assistance; no code of another record is used beyond the SU(N) type of our own #147. The Lean library mrdouglasny/LGT (commit b8793ccf) was read: it has no free energy, pressure or thermodynamic limit of log Z; its file LGT/GaugeField/UnitaryGroup.lean instantiates U(n) (Mathlib's unitaryGroup) with Borel sets, a Haar probability measure and the bounds -n <= Re tr <= n; SU(N) is not instantiated there. Not used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/free-energy-density-thermodynamic-limit-every-coupling-su-n.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/free-energy-density-thermodynamic-limit-every-coupling-su-n.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical; no priority is claimed."
+  },
+  "limitations": "Free boundary and cubes only: no periodic or other boundary conditions, no van Hove sequences of boxes. No concavity or convexity of FE in s or beta, no differentiability, nothing on phase transitions, no continuum limit, no mass gap, no Clay claim. The energy must be measurable with 0 <= s <= b: Wilson's energy of SU(N) is clause (5); Villain, Manton or heat-kernel energies of a compact group fit after adding a constant only when bounded (by hand; (4) says how FE moves). Unbounded energies are not covered. FE is defined as the supremum over L; (1) proves that it is the limit. The rate d(d-1) b / L is not claimed optimal; the constants of (2), (3) are optimal by (4). Lipschitz continuity and monotonicity in beta, and the two-sided form of (3), are by hand. Clause (5): SU(N) is the subtype of Mathlib's specialUnitaryGroup under a predicate wrapper (IsSU, SU of the artifact) with Mathlib's group structure and subspace topology; its Borel sigma-algebra is a hypothesis ([MeasurableSpace] [BorelSpace]); mu is any Borel probability measure. Haar measure on SU(N) is not constructed; no invariance is used or proved; clause (5) restates (1) only. Lemmas of the artifact that are not clauses of result: pack (the packing inequality), wil (0 <= N - Re tr A <= 2N if A A* = 1; the lower bound is in credited #10), fe_low. The limit of expectations (states) is not treated: see #159 for strong coupling. G lives in the lowest universe. Classical theorem, no priority claimed; the sources were not re-read."
+}
