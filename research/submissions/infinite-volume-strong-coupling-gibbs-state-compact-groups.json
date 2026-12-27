@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Infinite-volume lattice Yang-Mills at strong coupling, compact second-countable gauge groups, every dimension: unique Gibbs state, exponential clustering",
+  "claim": "Theorem result. G is any group with measurable multiplication and inverse, mu a probability measure on G invariant under g -> h g k^-1 (normalised Haar measure of a compact second-countable group). Fields live on the links of Z^d, any d >= 1. Observables f in Ob A are measurable functions of a finite link set A with values in [0,1]. av Lam B V f is the finite-volume Gibbs mean: links in B integrated with mu, the others frozen at V, weight prod_{p in Lam} w(hol U p), hol the oriented plaquette product U(x,a) U(x+a,b) U(x+b,a)^-1 U(x,b)^-1. A functional T is a Gibbs state (St) if T f lies between any constant bounds of f and T(av Lam B . f) = T f for local f, every finite B and Lam = all plaquettes touching B (DLR equations); every DLR probability measure nu gives one, T f = int f dnu. Clause 1: let w be a measurable class function with 1 <= w and w^2 <= b, and 64 d (b - 1) <= kappa < 1. Then there is a Gibbs state S such that for f in Ob A: (i) |av Lam B V f - S f| <= 2^|A| kappa^n for every boundary field V once B and Lam contain all links at distance < n from A (sup distance of base points) and their plaquettes, so S is the thermodynamic limit from every boundary condition; (ii) S(f o tg) = S f for every translation combined with any gauge transformation; (iii) for g in Ob A' at distance >= n from A, |S(f g) - S f S g| <= 2^|A| kappa^n, and the same for every finite Lam, B, V, uniformly in the volume; (iv) every Gibbs state T has T f = S f: uniqueness. Clause 2: the same for the Wilson action w = exp(beta (N + Re tr r(g))), beta >= 0, with b = exp(4 beta N), for any r into N x N matrices with r(g h^-1) = r(g) r(h)* (unitary representations) and measurable character. For SU(N) in d = 4: beta < about 1/(1024 N). Proof: take two independent copies of the field and induct on the plaquette set. A plaquette p touching the support has pair weight 1 + rho, 0 <= rho <= b - 1: the term 1 removes p, the term rho enlarges the support by p and costs one unit of distance. When no plaquette touches the support, exchanging the copies on it preserves the measure and all weights, so the difference of means vanishes. S f is defined as inf_X sup_Y of finite-volume means.",
+  "novelty": "The theorem is classical (Osterwalder-Seiler 1978, Dobrushin). New on this track: no record on research or on a pull request constructs an infinite-volume state of a lattice gauge theory or proves that it is unique. Two records name this gap. Credited #137 (decay of correlations, finite groups): 'no infinite-volume Gibbs state or limit is constructed', 'the Wilson choice w = exp(kappa Re chi) is not formalized'. #141 (submitted, no verdict on 26 December 2026; boundary insensitivity, finite groups): 'No infinite-volume (DLR) Gibbs measure, no limit of measures and no thermodynamic limit is constructed.' Both use abstract four-link sets without inverses, so 'the oriented Wilson plaquette is not literally covered', and neither covers compact Lie groups. Here: Haar measure instead of finite sums, the oriented plaquette on Z^d itself, hard boundary conditions, an explicit coupling range for the Wilson action, the limit state, its DLR equations, gauge and translation invariance, clustering and uniqueness, by another argument (exchange of two copies), with no cluster expansion, Dobrushin matrix or import. The infinite-volume limits so far are for single Wilson loops: credited #47 (finite abelian, two dimensions) and our credited #156 (U(1), free boundary), which lists 'uniqueness of the infinite-volume state' as not treated. Our credited perimeter-law entry #158 covers every infinite-volume Gibbs measure and does not prove that one exists. Text search on 26 December 2026 of the 101 records on research and all 159 pull-request heads ('infinite volume', 'DLR', 'Gibbs state', 'thermodynamic limit') found no other; open #96 has DLR resampling in finite volume for Z/2.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler 1978: infinite-volume limit and exponential clustering at strong coupling by a cluster expansion. Same theorem, other proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/137",
+      "relationship": "Credited: volume-uniform decay of correlations, finite groups, finite volume, Dobrushin method on #130. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/141",
+      "relationship": "No verdict on 26 Dec 2026: two finite volumes or boundary weights compared, finite groups. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Credited: infinite-volume limit of Wilson loops for finite abelian groups in two dimensions. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/156",
+      "relationship": "Ours, credited (600): limit of U(1) Wilson loops at every coupling, free boundary, by Ginibre's inequalities. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/153",
+      "relationship": "Ours, credited: exact area law in two dimensions, Haar measure, finite volume. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/157",
+      "relationship": "Ours, credited (500): strong-coupling area law, free boundary; also by induction on the plaquette set. No import."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT",
+      "relationship": "Lean library (commit b8793ccf): U(n), product Haar measure, plaquette correlation decay on the finite torus by Dobrushin's method. No infinite volume. Not used."
+    }
+  ],
+  "research_direction": "Infinite-volume lattice Yang-Mills with compact gauge groups at strong coupling: existence, uniqueness and exponential clustering",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "The theorem: thermodynamic limit and exponential clustering of lattice gauge theories at strong coupling.",
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; the nearest records were read. The theorem is used as a known result; the paper was not re-read. The Lean code was written for this entry on Mathlib, with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/infinite-volume-strong-coupling-gibbs-state-compact-groups.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/infinite-volume-strong-coupling-gibbs-state-compact-groups.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization and proof arrangement with AI assistance under contributor direction. The theorem is classical; no priority is claimed."
+  },
+  "limitations": "Strong coupling only, with crude constants (64 d (b - 1) < 1). Lattice only: no continuum limit and no Clay claim. Exponential clustering of the Euclidean state is proved; no transfer matrix is built, so no Hamiltonian mass gap is stated. S is a functional on observables, not a constructed measure on the infinite product (Mathlib's infinite product measure exceeds the verifier's node bound in our count). Its additivity and monotonicity on local observables follow by hand from (i) and are not stated. That a DLR probability measure gives a T with St is stated by hand. Observables take values in [0,1]; signed bounded ones, such as Re tr of a loop, follow by an affine change by hand. The factor 2^|A| depends on the first support only and is not optimal. SU(N) is not instantiated in the theorem: the group, its bi-invariant probability measure and r are hypotheses. The weight is normalised to w >= 1; the means do not change. beta < 0 is not covered. The Gibbs mean with Haar measure is not new here: our credited #153 to #158 define it; this file builds its own, with a frozen boundary field, and imports none."
+}
