@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Deconfined phase of Z/2 lattice gauge theory: perimeter-law lower bound for Wilson loops at weak coupling on Z^d, d >= 3, uniform in the volume",
+  "claim": "Theorem result. Z/2 lattice gauge theory on Z^d with three distinct directions i, j, k (so d >= 3). Links are pairs (x, i), plaquettes triples (x, i, j); zbd z is the word of the four links of the unit square z. A field is a subset tau of a finite link set B: links of tau carry -1, all other links +1. sg tau w is the product of the signs along a word w. For a finite plaquette set Lam and u : plaquettes -> R, wt tau = prod_{z in Lam} (1 if sg tau (zbd z) = 1, else u z): the Wilson weight prod exp(beta_z sg) up to a constant, with u z = exp(-2 beta_z) (by hand). The Wilson loop of a word C is wl B Lam zbd u C = (sum_{tau subset B} sg tau C wt tau) / (sum_{tau subset B} wt tau). zrect x i j R T is the R x T rectangle at x in the plane i, j; cub i j k y lists the six faces of the unit cube at y. Hypotheses: H >= 1; Lam contains cub i j k (x + a e_i + b e_j + h e_k) for all a < R, b < T, h < H (a column of H cubes over the rectangle, in direction k); 0 <= u z and 48 u z <= rho for z in Lam; 0 <= rho <= 1/2. B, Lam and u are otherwise arbitrary: any volume, a coupling per plaquette. Conclusions, with W = wl B Lam zbd u (zrect x i j R T): (1) (1 - 2 rho)^(2(R+T)) (1 - rho^H)^(RT) <= W. (2) If RT <= 2^H then (1 - 2 rho)^(2(R+T)+1) <= W. So for exp(-2 beta) <= rho/48, rho < 1/2, the Wilson loop is at least exp(-c (2(R+T) + 1)), c = -log(1 - 2 rho), in every volume with a column of height log_2(RT) over the loop: a perimeter law, uniform in the volume. Example rho = 1/4 (beta >= 2.63): <W> >= 2^-(2(R+T)+1). With the area-law upper bounds at strong coupling on this track, Z/2 gauge theory in d >= 3 has two phases (by hand). General form: theorem abst of the same source (kernel-checked with the proof; not in the root statement) gives prod_{z in S} (1 - a z) <= wl B Lam bd u C on any complex with a set K of cubes with face lists fc, a plaquette set S and a potential a : plaquettes -> [0, 1], if: u <= p and u <= 1 on Lam; S and all faces lie in Lam; the loop sign is the product of the plaquette signs over S (Stokes); the face signs of each cube multiply to 1 (Bianchi); for sign patterns eps with eps = 1 where a = 1, the product of eps over all faces of all cubes equals its product over S; and 2 p sum_{y sharing a cube with q} a y <= a q wherever a q != 1. Proof: (i) expanding each u z over supersets writes <W> as an average over plaquette sets omega, with weight prod_{omega} u prod_{Lam - omega} (1 - u) N(omega), of the mean loop sign of the N(omega) fields whose frustrated plaquettes lie in omega; that mean is 0 or 1 (an involution). (ii) If the omega-cluster of S, grown through cubes, never meets {a = 1}, Bianchi and Stokes give loop sign +1 for all these fields. (iii) An exploration induction on the plaquette set bounds the weight of that event below by prod_S (1 - a), using only N(omega + q) <= 2 N(omega). (iv) On Z^d: a = rho^(distance to the walls and the cap of the column); at most 24 plaquettes share a cube with a given one, so p = rho/48.",
+  "novelty": "The theorem is classical: Wegner 1971 found the two phases of Z/2 gauge theory; Marra and Miracle-Sole 1979 (rigorous treatment); Chatterjee 2020 (leading order in d = 4). New on this track: the first perimeter-law lower bound for a pure gauge theory (no matter field), and so the first proof here that a pure gauge theory has a non-confining phase. Text search on 27 December 2026 of the 104 records on research and the 36 pull-request heads (weak coupling, low temperature, deconfinement, perimeter, Peierls, contour, percolation, phase transition) found no such bound. The records name the gap. Credited #89 (Z/2 strong-coupling expansion): 'no infinite-volume limit, string tension value, phase transition or mass-gap consequence is proved'. Credited #85 (Wegner duality): 'No infinite-volume limit, phase-transition, area-law or mass-gap consequence is proved'. Credited #41 lists as missing: 'phase transition, deconfinement'. #144 (open, no verdict on 27 Dec 2026; Z/2 area law, strong coupling): 'no phase transition'. #145 (open, no verdict on 27 Dec 2026): 'a phase transition and any mass gap are not formalized'. Our credited #158 (perimeter-law upper bound at every coupling): 'It is not confinement: it allows both area-law and perimeter-law behaviour'. Our credited #154 (area-law lower bound): 'it holds equally in deconfined phases'. Perimeter lower bounds on the track have Higgs matter: credited #105 ('Screening needs strictly positive hopping') and #133 (beta = 0). Here: no matter field. Our credited #157 (any group with a centre element) and credited #89 with #122 bound Wilson loops above by an area law at strong coupling. With this entry both regimes of Z/2 gauge theory in d >= 3 are on the track; joining them is by hand. Our #160 (open, no verdict on 27 Dec 2026; non-abelian loops bounded above by Z/2 loops) is an upper bound: this lower bound does not transfer to other groups. No record is imported.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1063/1.1665530",
+      "relationship": "Wegner 1971: Z/2 lattice gauge theory and its two phases, told apart by the decay of the Wilson loop (area law at high temperature, perimeter law at low temperature). Here the low-temperature bound, with a full proof."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01238846",
+      "relationship": "Marra and Miracle-Sole 1979: rigorous statistical mechanics of the gauge-invariant Ising model (Z/2 gauge theory); cited as the rigorous source, not re-read. Here no cluster expansion: an exploration argument, lower bound only."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1811.09770",
+      "relationship": "Chatterjee 2020: leading-order term of Wilson loops of Z/2 gauge theory at weak coupling in d = 4. Much sharper than the bound here; here every d >= 3 and a weight per plaquette."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited: Z/2 surface expansion and area-law bound at strong coupling; lists a phase transition as not proved. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/157",
+      "relationship": "Ours, credited: strong-coupling area law (upper bound) for groups with a centre element. The other regime. No import, no shared proof lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/158",
+      "relationship": "Ours, credited: perimeter-law upper bound at every coupling. With this entry Z/2 loops at weak coupling lie between two perimeter laws (by hand). No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/105",
+      "relationship": "Credited: perimeter lower bound for Z/2 with a Higgs field, hopping > 0 on every link. Here pure gauge theory. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/144",
+      "relationship": "Open, no verdict on 27 Dec 2026: two-sided area law for Z/2 at strong coupling by a percolation cluster lemma. Other regime, other proof. Not used."
+    }
+  ],
+  "research_direction": "Phases of lattice gauge theory: the deconfined (perimeter-law) phase of Z/2 gauge theory at weak coupling in d >= 3, opposite the strong-coupling area law",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1063/1.1665530",
+        "title": "Duality in Generalized Ising Models and Phase Transitions without Local Order Parameters",
+        "authors": [
+          "F. J. Wegner"
+        ],
+        "relationship": "Introduces Z/2 lattice gauge theory and its two phases, with the Wilson loop as the quantity that tells them apart.",
+        "priority_evidence": "Journal of Mathematical Physics 12 (1971) 2259-2272."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01238846",
+        "title": "On the statistical mechanics of the gauge invariant Ising model",
+        "authors": [
+          "R. Marra",
+          "S. Miracle-Sole"
+        ],
+        "relationship": "Rigorous treatment of the Z/2 gauge model (gauge-invariant Ising model); cited for the low-temperature phase, not re-read.",
+        "priority_evidence": "Communications in Mathematical Physics 67 (1979) 233-240."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1811.09770",
+        "title": "Wilson loops in Ising lattice gauge theory",
+        "authors": [
+          "S. Chatterjee"
+        ],
+        "relationship": "Leading-order term of Wilson loop expectations at weak coupling in four dimensions.",
+        "priority_evidence": "arXiv:1811.09770 (2018); Communications in Mathematical Physics (2020)."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; the nearest records were read. The theorem is used as a known result; the papers were not re-read, and their titles, DOIs and pages are taken from bibliographic indexes. The proof was arranged for this entry, without a cluster expansion: an expansion of each u over supersets, an involution, Bianchi and Stokes on a column of cubes, and one exploration induction on the plaquette set that uses only that one more plaquette at most doubles the number of fields. A numeric test on small boxes was run before the Lean proof. The Lean code was written for this entry on Mathlib, with AI assistance. The Lean library mrdouglasny/LGT (commit b8793ccf) was searched: no perimeter law, no Z/2 gauge theory; not used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-gauge-theory-weak-coupling-perimeter-law-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/z2-gauge-theory-weak-coupling-perimeter-law-lower-bound.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization and proof arrangement with AI assistance under contributor direction. The theorem is classical; no priority is claimed."
+  },
+  "limitations": "Z/2 only: fields are subsets of links, and the fields with frustrated set inside omega form a group; nothing for U(1) or SU(N). Lower bound only: no upper bound, no exact asymptotics, no string tension as a limit. Weak coupling only: exp(-2 beta) <= 1/96. The constant 48 = 2 * 24 is not optimal and the transition point is not located. No joint Lean statement with an area law: the two phases (area law at strong coupling by credited #157 or by #89 with #122; perimeter law here) are joined by hand, and so is the match of this model's weights 1 and u with their weights (1 + t s, u = (1 - t)/(1 + t)). d >= 3 is needed (three distinct directions). The volume must contain a column of H unit cubes over the rectangle in one direction k; clause (2) needs RT <= 2^H; for small H clause (1) keeps the factor (1 - rho^H)^(RT). The root statement has planar rectangles on Z^d only. The general bound (any complex with cubes, Bianchi, Stokes and a potential) is the theorem abst of the same source: the kernel checks it as part of the proof, but it is not part of the root statement. Boundary: links outside B are frozen at +1 (free boundary if B has all links of Lam). Other boundary fields and the periodic torus are not covered. Finite volume, uniform bounds; no infinite-volume Gibbs state is built. u z = exp(-2 beta_z) is by hand: no exponential in the Lean statement; u z = 0 is allowed. The proof arrangement (expansion over supersets, exploration through cubes) was made for this entry and is not taken from the cited papers; the papers were not re-read, and their data are from bibliographic indexes. Classical theorem, no priority claimed. Lattice only: no continuum limit, no mass gap, no Clay claim."
+}
