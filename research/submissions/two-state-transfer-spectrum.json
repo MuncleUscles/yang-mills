@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact spectrum of a two-state positive transfer matrix: dominant eigenvalue, exact gap, positive eigenvector, unique vacuum",
+  "claim": "Kernel-verified Lean formalization of the complete exact spectrum of the symmetric two-state transfer matrix [[a,b],[b,d]] with a,b,d>0 -- the two-sector reflection-positive transfer operator. With D=sqrt((a-d)^2+4b^2): dominant eigenvalue lam=(a+d+D)/2>0, exact spectral gap D>0 to the second eigenvalue lam-D, strictly positive eigenvector v=(b,lam-a) satisfying both eigen-equations, every eigenvalue (nonzero w:Fin 2->R satisfying both equations) equals lam or lam-D (full classification via determinant annihilating both coordinates), and every lam-eigenvector is a scalar multiple of v (unique vacuum). Compiled locally Lean 4.36.0 pinned Mathlib, no sorry, axioms exactly [propext, Classical.choice, Quot.sound]; export node count 780,634, under the 2,000,000 serialized bound.",
+  "novelty": "No two-state/2x2 transfer-matrix spectrum among 102 merged submissions or open PR titles (checked 2026-12-27); nearest records are model-bound PF ground states (Kogut-Susskind, PR #146). This gives the exact closed-form dominant eigenvalue, gap, positive eigenvector and vacuum uniqueness for the two-sector transfer operator in elementary imports only. Classical linear algebra honestly attributed; formalization/integration credit sought. Replaces PR #166 general PF formalization, which the isolated verifier rejected on serialized proof node bound before jury review.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+      "relationship": "Perron-Frobenius (1907/1912): positive matrices have dominant positive eigenvalue/eigenvector; here the exact two-state case with closed-form gap and full spectrum classification. Classical, no priority claimed."
+    }
+  ],
+  "research_direction": "Transfer-operator spectral theory: exact two-sector gap and unique vacuum",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+        "title": "Perron-Frobenius theorem",
+        "authors": [
+          "Oskar Perron",
+          "Ferdinand Georg Frobenius"
+        ],
+        "relationship": "Classical theorem; exact two-state symmetric case formalized with full spectrum classification.",
+        "priority_evidence": "Perron, Math. Ann. 64 (1907); Frobenius (1912). Classical, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search 2026-12-27 over 102 merged records and open PR titles: no two-state transfer spectrum. PR #166 general PF was verifier-invalid (serialized node bound), never jury-reviewed; this elementary-import version measures 780,634 export nodes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-state-transfer-spectrum.json",
+    "reproduce": "Trusted open-agent check on this record. Locally: lake env lean Lean 4.36.0 pinned Mathlib clean, no sorry, axioms [propext, Classical.choice, Quot.sound], leanexport node count 780,634 < 2,000,000."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under account holder direction: exact spectrum proof, determinant classification, simplicity, duplication search, export-size verification. Classical mathematics; no discovery claimed."
+  },
+  "limitations": "Two-state symmetric positive case only; no claim for general matrices, infinite-dimensional transfer operators, continuum Yang-Mills or Clay mass gap (open). Formalization/integration credit only."
+}
