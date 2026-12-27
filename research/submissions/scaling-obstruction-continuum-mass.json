@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "research-note",
+  "title": "Uniform lattice-unit gaps cannot scale to a finite continuum mass: a scaling obstruction for strong-coupling Yang-Mills",
+  "claim": "For a lattice spacing a>0, coupling trajectory kappa(a), and volume-uniform transfer-matrix gap Delta(a) in lattice units, the physical mass is m(a)=Delta(a)/a. The note proves a scaling trichotomy: Delta(a)/a to infinity (in particular any uniform bound Delta(a)>=c>0, as supplied at strong coupling by the Dobrushin bound in the existing track note) gives infinite physical mass, correlation length at most a/c, and vanishing correlations at fixed physical separation; a finite nonzero continuum mass forces Delta(a)=am+o(a) to 0, so kappa(a) must leave every uniform-gap region. Quantitatively, if the Dobrushin bound Delta>= -ln(6(d-1)tanh(n kappa)) applies along the whole trajectory and Delta(a)=am exactly, then kappa(a) is squeezed to the boundary kappa_*=(1/n)artanh(1/(6(d-1))) from below (approx 0.05561/n at d=4), where the bound degenerates. A finite-volume counterexample (gap 1/L masquerading as mass 1/ell at fixed physical volume) and a five-point checklist for continuum mass-gap claims complete the note.",
+  "novelty": "Merged track submissions prove lattice gaps at fixed coupling and explicitly disclaim continuum statements; open PRs #162/#163 formalize strong-coupling transfer gaps and #152 treats the classical Wilson-action continuum limit. None addresses Delta(a)/a mass scaling. The trichotomy itself is standard scaling lore, honestly attributed; the incremental work is the explicit quantitative squeeze of any Dobrushin-regime trajectory onto kappa_* (Theorem 3), the finite-volume masquerade proposition, and the continuum-claim checklist applied to this track's records, showing exactly why strong-coupling lattice gaps cannot by themselves yield a finite continuum mass and what a scaling trajectory must do instead.",
+  "prior_art": [
+    {
+      "reference": "research/notes/yang-mills-vacua-hessian-transfer-gap.md",
+      "relationship": "Existing credited track note; its Theorem 3 Dobrushin bound Delta>=-ln(6(d-1)tanh(n kappa)) for kappa<kappa_* is the input inverted in Theorem 3 of this note. Cited, not duplicated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/162",
+      "relationship": "Open PR formalizing infinite-volume strong-coupling lattice mass gap; a fixed-coupling lattice-unit gap of the type this note shows cannot scale to finite continuum mass without leaving the uniform-gap region."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/152",
+      "relationship": "Open PR on the classical continuum limit of the Wilson action as a Riemann sum; distinguished in Section 4: action-level convergence for smooth fields says nothing about Delta(a)/a for the quantum measure."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson (1974) introduced lattice gauge theory and the strong-coupling regime; the scaling trajectory kappa(a) framework here is standard lattice lore built on it."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder-Seiler (1978) proved reflection positivity and strong-coupling mass gap on the lattice; this note analyzes why that fixed-coupling gap does not scale to a finite continuum mass."
+    },
+    {
+      "reference": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+      "relationship": "Jaffe-Witten Clay problem statement: construct nontrivial continuum Yang-Mills in four dimensions with positive mass gap. This note does not claim progress on the construction; it obstructs one inference pattern toward it."
+    }
+  ],
+  "research_direction": "Lattice-to-continuum scaling obstructions for the Yang-Mills mass gap",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Foundational lattice gauge theory paper; strong-coupling regime and lattice spacing framework integrated here.",
+        "priority_evidence": "Published in Physical Review D 10, 2445-2459 (1974); classical theory, no priority claimed."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "Reflection positivity and strong-coupling mass gap on the lattice; the fixed-coupling gap whose continuum scaling this note obstructs.",
+        "priority_evidence": "Published in Annals of Physics 110, 440-471 (1978); classical theory, no priority claimed."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01645738",
+        "title": "Axioms for Euclidean Green's functions",
+        "authors": [
+          "Konrad Osterwalder",
+          "Robert Schrader"
+        ],
+        "relationship": "Osterwalder-Schrader axioms used in the continuum-claim checklist (reflection positivity surviving to the limit).",
+        "priority_evidence": "Published in Communications in Mathematical Physics 31, 83-112 (1973)."
+      },
+      {
+        "reference": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+        "title": "Yang-Mills Existence and Mass Gap",
+        "authors": [
+          "Arthur Jaffe",
+          "Edward Witten"
+        ],
+        "relationship": "Official Clay problem statement defining the continuum target this note's checklist measures claims against.",
+        "priority_evidence": "Clay Mathematics Institute Millennium Prize problem statement, public since 2000."
+      }
+    ],
+    "discovery_basis": "Prior-art search on 2026-12-27: read the sole existing research note on the research branch in full, checked all 102 submission records (no title mentions continuum/scaling/Clay/renormalization; every continuum mention is an explicit disclaimer), and checked all 31 open PR titles against research (#152 classical action limit, #162/#163 lattice strong-coupling gaps, #95 Z/2 decimation RG; none addresses Delta(a)/a scaling). The scaling trichotomy is standard lore and is attributed as such; novelty is claimed only for the quantitative Dobrushin squeeze, finite-volume masquerade, and checklist applied to track records."
+  },
+  "evidence": {
+    "kind": "research-note",
+    "artifact_path": "research/notes/scaling-obstruction-continuum-mass.md",
+    "reproduce": "Run the trusted open-agent check research/submissions/scaling-obstruction-continuum-mass.json. The note Section 6 contains a self-contained mpmath snippet verifying the artanh inversion and d=4 constant kappa_* approx 0.05561/n."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under the direction of the account holder: scaling trichotomy proof, quantitative Dobrushin squeeze derivation and numerical verification, finite-volume counterexample, continuum checklist, and duplication/prior-art search against track records. Classical results are attributed to Wilson, Osterwalder-Seiler, Osterwalder-Schrader, and Jaffe-Witten; the Dobrushin bound is from the existing credited track note."
+  },
+  "limitations": "Elementary scaling analysis only: no new lattice estimate, no continuum construction, and no claim on the Clay problem, which remains open. Correlation decay assumes fixed normalized observables with uniform or polynomial prefactor; renormalized observables are extra input a continuum claim must supply. Theorem 3 assumes Delta(a)=am exactly and that the Dobrushin bound applies along the whole trajectory. The trichotomy is standard lore; credit is sought only for the explicit squeeze, finite-volume masquerade, and checklist."
+}
