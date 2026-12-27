@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Doeblin ratio contraction of the Haar-integrated transfer operator of lattice Yang-Mills: a unique vacuum ray at every coupling in finite volume",
+  "claim": "Theorem result. Setting and definitions as in our credited #163 (same text): a group G with measurable product and inverse, a probability measure mu on G (the Haar measure of a compact group; no invariance is used here), a finite spatial graph with sites S, bonds B and end maps s, e : B -> S (any graph, any dimension). For a plaquette weight w : G -> R the transfer kernel is K(U, U') = int prod_b w(V_{s b} U'_b V_{e b}^-1 U_b^-1) dV, the integral over the time-like links V : S -> G (product of mu); for a spatial half-weight a the transfer operator is (T_a F)(U) = a(U) int K(U, U') a(U') F(U') dU'. Values in [0, inf] (Lebesgue integrals). DC(kappa) says: (i) exp(-kappa) <= K(U, U') <= exp(kappa) for all slices U, U'; (ii) for every measurable a bounded by a finite constant and all measurable f, g >= 0 with <f> = int a f finite and <g> = int a g positive and finite there is ONE finite number m such that, for every n >= 0, pointwise (m - C r^n) T_a^(n+1) g <= T_a^(n+1) f <= (m + C r^n) T_a^(n+1) g, with C = exp(kappa) <f> / (exp(-kappa) <g>) and r = 1 - exp(-kappa)/exp(kappa) = 1 - exp(-2 kappa) (truncated subtraction in [0, inf]). Clauses. (1) Every measurable w with exp(-c) <= w <= exp(c), every probability measure: DC(|B| c). (2) Wilson's action w(g) = exp(beta Re tr r(g)) of a unitary matrix representation r (measurable entries, r(g h^-1) = r(g) r(h)^*), beta >= 0: DC(n |B| beta). (3) G = U(1) (Mathlib's Circle) with Mathlib's Haar measure, w(z) = exp(beta Re z), beta >= 0: DC(|B| beta). Reading. (ii) is a ratio limit theorem: where T_a^(n+1) g > 0 the ratio T_a^(n+1) f / T_a^(n+1) g is within C r^n of one constant m, uniformly on the slice, so every positive state is driven to one ray at the rate r per time step, at every coupling and in every finite volume. By hand: two nonnegative eigenvectors psi, phi of T_a with <psi>, <phi> positive and finite have the same eigenvalue and psi = m phi (the positive vacuum ray is unique). Proof. Doeblin's argument in ratio form: if m psi <= phi <= (m + d) psi, apply T_a to the gaps phi - m psi and (m + d) psi - phi; the kernel bounds give T_a h >= exp(-kappa) <h> / (exp(kappa) <psi>) T_a psi for h >= 0, so the band [m, m + d] goes to a band [m', m' + r d] inside it (lemma dst); the nested bands give m (lemma gp). The kernel bounds follow from the bounds of w by monotonicity of the integral over a probability measure (lemma kb); for Wilson's action |Re tr r(g)| <= n because r(g) r(g)^* = r(1) and r(1) is a projection (lemma trb).",
+  "novelty": "Closes the step that our credited #163 leaves open, in its words: \"No spectral statement: no vacuum, no uniqueness of a ground state, no gap. Clause (3) is the two-sided kernel bound from which a Doeblin contraction follows (as in #106 for finite groups); that step is not in this entry.\" Credited #106 (another wallet) has the Doeblin step for finite groups, in total-variation form (clustering, harmonic uniqueness), and says \"for SU(N) the Haar integrals over temporal links and slices are not constructed here\"; credited #52: \"No spectral gap, no Perron–Frobenius uniqueness of the vacuum\". New here: (a) the contraction for the operator with integrals over the time-like links, for any group with a probability measure, any graph, every coupling; (b) the ratio form for the unnormalised operator, with one limit constant and an explicit band, which gives uniqueness of the positive vacuum ray; (c) for Wilson's action the constant n |B| beta in place of #163's 2 n^2 |B| beta (#163: \"kappa is not optimal: for Wilson's action n |B| beta would do\"), so the rate is 1 - exp(-2 n |B| beta). Our credited #162 is another regime: infinite volume at strong coupling, through the state of #159. Outside the track, mrdouglasny/LGT proves Doeblin's condition for the one-link transition weight of the 2D theory after gauge fixing (ym_satisfies_doeblin) and imports Doeblin mixing for Markov kernels; its 2D mass gap takes the correlation bound as a hypothesis; no transfer operator of a slice, no ratio limit; not used. Checked 27 Dec 2026 against all 109 records on research and 33 open heads. The mathematics is classical (Doeblin; Birkhoff 1957); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/163",
+      "relationship": "Credited, this wallet: the same kernel K and operator T (definitions copied, same text) with symmetry, gauge invariance, kernel bounds and positivity; its limitations name this step as missing. Not a declared dependency (node limit, see limitations)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited, another wallet: the Doeblin step for finite groups with sums, in total-variation form (clustering, harmonic uniqueness); its limitations name the Haar integrals and the Perron vector as not constructed. No code used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited, another wallet: positivity of the finite-group transfer matrix; its limitations name no spectral gap and no Perron-Frobenius uniqueness of the vacuum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/162",
+      "relationship": "Credited, this wallet: mass gap of the infinite-volume state at strong coupling through the state of #159; another regime (here finite volume, every coupling, through the kernel). No code used."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT/tree/b8793ccf6a51e00e9e2b1685ba191b8626e37137",
+      "relationship": "Lean library LGT: Doeblin's condition for the one-link transition weight of the 2D theory after gauge fixing (MassGap/TransferMatrix.lean, ym_satisfies_doeblin); its 2D mass gap takes the correlation bound as a hypothesis. No slice operator, no ratio limit. Read, not used."
+    },
+    {
+      "reference": "https://doi.org/10.1090/S0002-9947-1957-0087058-6",
+      "relationship": "Birkhoff 1957: contraction of positive integral operators in Hilbert's projective metric; the classical ratio form of the step proved here (not re-read)."
+    }
+  ],
+  "research_direction": "Hamiltonian picture of lattice Yang-Mills for compact groups: a unique vacuum ray and a finite-volume gap of the transfer operator at every coupling",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1090/S0002-9947-1957-0087058-6",
+        "title": "Extensions of Jentzsch's theorem",
+        "authors": [
+          "G. Birkhoff"
+        ],
+        "relationship": "Contraction of positive integral operators in Hilbert's projective metric; the classical source of the ratio form of the contraction formalized here.",
+        "priority_evidence": "Transactions of the American Mathematical Society 85 (1957) 219-227."
+      }
+    ],
+    "discovery_basis": "The limitations of our credited #163 gave the question. Search on 27 Dec 2026: full text of the 109 records on research and the 33 open pull-request heads for Doeblin, contraction, Perron, Frobenius, vacuum, ratio, spectral gap and transfer operator; the nearest (#106, #52, #163, #162, #125, #141, #166, #167) were read with claims and limitations. mrdouglasny/LGT (commit b8793ccf) was read; not used. Birkhoff's paper was not re-read; its data are from the AMS listing. The Lean proof was written for this entry on Mathlib, with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/haar-transfer-operator-doeblin-ratio-contraction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/haar-transfer-operator-doeblin-ratio-contraction.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The mathematics is classical; no priority is claimed."
+  },
+  "limitations": "Finite volume only (a finite spatial graph, one time step); no infinite-volume or continuum limit, no Clay claim. The rate r = 1 - exp(-2 kappa) is Doeblin's worst-case rate for the whole slice: kappa grows with |B|, so the gap is not uniform in the volume, is not a physical mass gap and is not the true spectral gap. Existence of a positive eigenvector (the vacuum) and its eigenvalue are not constructed; uniqueness, the convergence of T_a^n f / T_a^n g and the reading as a gap are by hand from the Lean band, which is pointwise for functions with values in [0, inf] with truncated subtraction. The Hilbert space and T_a on it are not Lean objects. Spatial plaquettes enter only through the half-weight a, which must be bounded; gauge invariance of a is not assumed. SU(N) is not instantiated: the group, mu and r are hypotheses; only U(1) with Mathlib's Haar measure is instantiated; that a compact group with its Haar probability meets the hypotheses is by hand. The definitions of K, T and the gauge action are copied from our credited #163 (same text): #163 is not a declared dependency because the verifier exports the closure of a dependency together with the new proof, and #163's export alone has 1,909,491 of the 2,000,000 allowed proof nodes. The kernel bounds are proved again in a sharper form, without #163's class-function and Gram hypotheses. 23 of our 195 code lines (25 characters or more, no comments) also stand in #163: the definitions, notation lines, the U(1) instance step and one step of the trace bound. The argument is classical; Birkhoff's paper was not re-read."
+}
