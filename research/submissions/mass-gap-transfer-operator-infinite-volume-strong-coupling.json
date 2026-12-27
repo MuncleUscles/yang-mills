@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Mass gap of infinite-volume lattice Yang-Mills at strong coupling, compact groups: reflection positivity, transfer operator of norm <= kappa off the vacuum",
+  "claim": "Theorem result; declared dependency: our credited #159, used in the proof body. Setting of #159: fields U on the links of Z^d, d >= 1; G any group with measurable multiplication and inverse, mu a probability measure on G invariant under g -> h g k^-1 (normalised Haar measure of a compact second-countable group); the plaquette weight w is a measurable class function with 1 <= w, w^2 <= b; strong coupling: 64 d (b - 1) <= kappa < 1. St mu w T: T is a Gibbs state (bounds, DLR equations). Ob A f: f is a measurable function of the finite link set A with values in [0,1]. For a direction i: rf i U is the field reflected in the hyperplane x_i = 0 (sites x_i -> -x_i; a link in direction i is reversed and its group element inverted); sh i n U is the field shifted by n in direction i, so g o sh i n is g moved n steps from the hyperplane. Write theta f = f o rf i. Conclusion (Gap): a Gibbs state exists, and for EVERY Gibbs state T, every direction i, and all f in Ob A, g in Ob A' whose links have base points with x_i >= 0, with <f, g> = T(theta f * g) (real values): (A) <f, g> = <g, f>. (B) Reflection positivity: 2 <f, g> <= <f, f> + <g, g>. (C) (T f)^2 <= <f, f>. (D) Spectral gap: for every n, (<f, g o sh i n> - T f * T g)^2 <= kappa^(2n) (<f, f> - (T f)^2) (<g, g> - (T g)^2). Clause 2: the same for Wilson's action w = exp(beta (N + Re tr r(g))), beta >= 0, b = exp(4 beta N), r with r(g h^-1) = r(g) r(h)* and measurable character. Meaning (by hand): by (A), (B) the form <.,.> is positive semidefinite on the span of the observables of the half space x_i >= 0: the Osterwalder-Schrader space, vacuum 1. The shift is symmetric for it (shift invariance, #159): the transfer operator P. (D) says that P^n is well defined modulo null vectors and |<f, (P^n - E) g>| <= kappa^n |f - E f| |g - E g|, E the projection on the vacuum. So P has norm <= kappa on the orthogonal complement of the vacuum, the vacuum is the only invariant vector, and H = -log P (through P^2 = exp(-2H) >= 0) has no spectrum in (0, log(1/kappa)): a mass gap m >= log(1/kappa) > 0 in lattice units, in infinite volume. Proof. (1) mu is invariant under inversion (Tonelli). (2) In a finite reflection-symmetric volume with boundary field 1, the plaquette weights on one side are the reflections of those on the other (#159's plaquette set has both orientations, so w(g^-1) = w(g) is not needed); integrating the two sides separately leaves an integral of W0 Gamma(f) Gamma(g) over the hyperplane fields, and 2xy <= x^2 + y^2 under it gives (A), (B). (3) By #159 every Gibbs state is the limit of these means, so (A), (B) pass to T; the Gram matrix of f, g, 1 is positive semidefinite: (C) and a covariance inequality. (4) c(n) = <f, f o sh i n> - (T f)^2 has c(n)^2 <= c(0) c(2n) (covariance inequality, shift invariance) and |c(n)| <= 2^|A| kappa^n (clustering, #159); iterating, |c(n)| <= kappa^n c(0): the constant 2^|A| is gone. (5) The covariance inequality for f and g o sh i n, with (4) for g at 2n, gives (D).",
+  "novelty": "The theorem is classical (Osterwalder and Seiler 1978; not re-read). New here: the first Lean-checked spectral gap of a transfer operator in infinite volume, the first beyond finite groups, and the first reflection positivity of an infinite-volume state. Search on 27 December 2026 of the 106 records on research and the 34 pull-request heads (mass gap, spectral gap, transfer matrix or operator, reflection positivity, Osterwalder, Schrader, Hamiltonian, clustering) found none; the records name the gap. Our credited #159: 'no transfer matrix is built, so no Hamiltonian mass gap is stated'. Credited #106 (finite group, finite spatial graph): its rate 'weakens as the spatial slice grows and is not a volume-uniform mass gap'. Credited #52 (reflection positivity, finite groups): 'the Haar-integrated transfer operator is not constructed', 'No spectral gap'. Credited #48 and #44 (finite abelian groups, finite torus): the gap of #48 is coefficient-wise, 'not an operator-norm or Hilbert-space spectral-radius statement'; #44 has 'no infinite-volume limit'. Credited #137 (finite groups): 'it is not a transfer-matrix or Hamiltonian spectral gap'. Credited #17 (a note, no Lean proof): 'an L_s-uniform strong-coupling mass gap' on a finite periodic lattice. Our credited #154 (reflection positivity with Haar measure, finite torus): 'no infinite-volume or continuum limit, no mass gap'. Our later #163 (open, no verdict on 27 Dec 2026): the finite-volume transfer operator with Haar integrals, positive at every coupling; no gap. Beyond #159: its clustering bound has a factor 2^|A| growing with the support, so it bounds no operator norm; reflection positivity of the limit state and the step c(n)^2 <= c(0) c(2n) remove it; neither is in #159. The Lean library mrdouglasny/LGT (commit b8793ccf) calls 'mass gap' the decay of the plaquette two-point function on a finite torus (Dobrushin; 2D: a one-link Doeblin bound): no reflection positivity, Hilbert space or infinite volume.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler 1978: physical positivity of lattice gauge theories, a positive transfer matrix, the infinite-volume limit at strong coupling (its abstract; not re-read). The strong-coupling mass gap is credited to it. Here a kernel-checked form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/159",
+      "relationship": "Ours, credited; declared dependency. Gives the Gibbs state, its uniqueness, shift invariance, the thermodynamic limit and clustering with the factor 2^|A|. Its limitations name this gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited: transfer matrix of a finite group on a finite spatial graph; a Doeblin rate that weakens with the slice, not a volume-uniform mass gap (its words). No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited: Osterwalder-Seiler positivity of the transfer matrix for finite groups, finite volume; no spectral gap. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/48",
+      "relationship": "Credited: girth-improved spectral gap of the finite-abelian transfer matrix on a finite torus; a coefficient-wise bound on the kernel, not an operator norm. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+      "relationship": "Credited: positivity and exact spectrum of the temporal transfer kernel for finite abelian groups on a finite torus; no gap clause, no infinite volume. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/154",
+      "relationship": "Ours, credited: reflection positivity with Haar measure on a finite torus, used for Wilson loops. Here it is proved again in #159's set-up and taken to infinite volume. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited note without a Lean proof: states a strong-coupling mass gap uniform in the spatial size on a periodic lattice. Here a kernel-checked proof in infinite volume. Not used."
+    }
+  ],
+  "research_direction": "Mass gap of lattice Yang-Mills: Osterwalder-Schrader reflection positivity and the spectral gap of the transfer operator in infinite volume at strong coupling",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "K. Osterwalder",
+          "E. Seiler"
+        ],
+        "relationship": "Physical positivity, transfer matrix and infinite-volume limit of lattice gauge theories at strong coupling; the source of the classical mass-gap theorem.",
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01645738",
+        "title": "Axioms for Euclidean Green's functions",
+        "authors": [
+          "K. Osterwalder",
+          "R. Schrader"
+        ],
+        "relationship": "Reflection positivity; reconstruction of the Hilbert space and the Hamiltonian.",
+        "priority_evidence": "Communications in Mathematical Physics 31 (1973) 83-112."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; the nearest records were read. The theorem is used as a known result; the papers were not re-read, and their data are from bibliographic indexes. The limitations of our credited #159 gave the question. The proof was arranged for this entry on #159's definitions, as in the claim. The Lean code was written for this entry on Mathlib and #159, with AI assistance. The Lean library mrdouglasny/LGT (commit b8793ccf) was read; not used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mass-gap-transfer-operator-infinite-volume-strong-coupling.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/mass-gap-transfer-operator-infinite-volume-strong-coupling.json --lean. Theorem result. One dependency: pr-159-1bdb47edefcb-8d2194066dee (#159, bundle hash 7fed3bde4f179cbd6a55ed9a620d4405b7457a63b57926ea861fb18e94a622b1), used in the proof body."
+  },
+  "dependencies": [
+    {
+      "id": "pr-159-1bdb47edefcb-8d2194066dee",
+      "use": "result applies #159's theorem result first and takes its state S apart: clause (i) (limit of finite-volume means from the boundary field 1) carries reflection positivity to S; (ii) gives shift invariance; (iii) gives the decay 2^|A| kappa^n that the spectral step sharpens; (iv) transfers every bound from S to every Gibbs state T.",
+      "importance": "Without #159 there is no infinite-volume state to speak of. New here: the reflection, reflection positivity of the finite-volume means and of the limit, the covariance inequality, and the removal of the support factor from the decay."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization and proof arrangement with AI assistance under contributor direction. The theorem is classical; no priority is claimed. The dependency #159 is this contributor's own credited record."
+  },
+  "limitations": "Strong coupling only, with #159's crude constant 64 d (b - 1) <= kappa < 1; the bound log(1/kappa) is not sharp. Lattice only: no continuum limit, no Clay claim. The Hilbert space is not a Lean object. The Lean statement is the matrix-element form of the gap on local observables; the completion, the operator P, its spectral theorem and H are by hand, as is the reading of (D) as an operator-norm bound. Only site reflections are used: this gives P^2 >= 0, not P >= 0 (no link reflection), so H is defined through P^2. Observables are real, local, with values in [0,1]. Bounded real local observables are a constant plus a multiple of such f, and (A) to (D) are stable under that by bilinearity, by hand; complex observables by hand. Observables need not be gauge invariant; the bounds hold on the gauge-invariant subspace too. T is a functional on observables as in #159, not a measure on the infinite product. From #159 (declared dependency), not new here: existence and uniqueness of the Gibbs state, shift invariance, the limit from finite volume, clustering. The existence clause is repeated so that the statement is not vacuous. SU(N) is not instantiated: the group, mu and r are hypotheses, as in #159. The Wilson clause repeats two short steps of #159's proof (the weight is measurable and a class function), since a dependency enters only through its theorem. Reflection positivity with Haar measure in finite volume is not new: our credited #154 has it for its own torus measure. Here it is proved again for #159's finite-volume means (boundary field 1, values in [0, infinity]) because #154's objects differ; no code of #154 is imported. Classical theorem, no priority claimed; the papers were not re-read. The step from clustering to the gap by c(n)^2 <= c(0) c(2n) is the standard spectral argument, arranged without a spectral theorem."
+}
