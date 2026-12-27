@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Perron-Frobenius for symmetric strictly positive matrices: unique positive vacuum, dominant eigenvalue, strict spectral gap above it",
+  "claim": "Kernel-verified Lean formalization of the symmetric Perron-Frobenius theorem: for a real symmetric matrix A over a nonempty finite index set with every entry strictly positive -- the finite-dimensional model of a reflection-positive transfer operator with strictly positive kernel -- there exists an eigenvalue lam > 0 with an eigenvector v all of whose components are strictly positive; every other eigenvalue is <= lam; the lam-eigenspace is one-dimensional (unique vacuum: every lam-eigenvector is a scalar multiple of v); and every eigenvector orthogonal to v has eigenvalue strictly less than lam (strict spectral gap above the vacuum). Proof is variational: maximize the Rayleigh quotient on the Euclidean unit sphere, replace the maximizer by its componentwise absolute value, derive the eigenvector equation by a quadratic perturbation argument, obtain sign coherence from equality in the absolute-value estimate, and prove proportionality of two positive eigenvectors by the minimum-ratio argument. Compiled locally with Lean 4.36.0 and pinned Mathlib, no sorry; #print axioms is exactly [propext, Classical.choice, Quot.sound].",
+  "novelty": "No standalone Perron-Frobenius record exists among the 102 merged submissions or 31 open PRs on this track (checked 2026-12-27); nearest neighbours are model-bound results (Kogut-Susskind PF ground state tied to pr-86, nonabelian transfer matrix unique vacuum, open PR #163 Haar transfer operator), not this general positive-matrix theorem. Pinned Mathlib also has no Perron-Frobenius theorem (only irreducible-matrix definitions), so this is a new reusable formalization: the unique-vacuum + strict-gap mechanism behind every lattice transfer-operator mass-gap argument on this track, stated once in general form with dependencies []. Classical theorem, honestly attributed; formalization/integration credit sought, no discovery claimed.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+      "relationship": "Perron (1907) and Frobenius proved positive matrices have a dominant positive eigenvalue with positive eigenvector; this submission formalizes the symmetric case with uniqueness and strict gap. Classical, no priority claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/163",
+      "relationship": "Open PR on Haar-integral lattice transfer operator symmetry/positivity; model-specific, whereas this is the general finite-dimensional positive-matrix Perron-Frobenius theorem such transfer operators instantiate."
+    }
+  ],
+  "research_direction": "Transfer-operator spectral theory: unique vacuum and mass gap mechanisms",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+        "title": "Perron-Frobenius theorem",
+        "authors": [
+          "Oskar Perron",
+          "Ferdinand Georg Frobenius"
+        ],
+        "relationship": "Classical theorem formalized here in the symmetric strictly-positive case, including one-dimensional dominant eigenspace and strict gap above it.",
+        "priority_evidence": "Perron, Mathematische Annalen 64 (1907); Frobenius, Sitzungsberichte Preuss. Akad. Wiss. (1912). Classical result, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search on 2026-12-27: checked all 102 merged submission records and 31 open PR titles on yang-mills; no standalone Perron-Frobenius theorem (nearest are model-bound Kogut-Susskind/nonabelian transfer results and open PR #163). Pinned Mathlib has no Perron-Frobenius theorem. Classical theorem; formalization credit sought with honest attribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/perron-frobenius-symmetric-positive.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/perron-frobenius-symmetric-positive.json. Locally verified: lake env lean with Lean 4.36.0 and pinned Mathlib compiles the bundle source cleanly, no sorry, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under the direction of the account holder: variational Rayleigh-quotient proof, sign-coherence and minimum-ratio uniqueness arguments, duplication search, and local kernel verification. The theorem is Perron-Frobenius (1907/1912), classical; no new mathematics claimed."
+  },
+  "limitations": "Classical theorem; formalization/integration credit only. Symmetric strictly-positive finite matrices only: no claim for general nonnegative/irreducible matrices, infinite-dimensional transfer operators, continuum Yang-Mills, or the Clay mass gap, which remains open. Relevance is as the general unique-vacuum/strict-gap mechanism instantiated by lattice transfer operators."
+}
