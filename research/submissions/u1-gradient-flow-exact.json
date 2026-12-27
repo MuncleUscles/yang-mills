@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact U(1) link gradient flow in fixed staple background: Mobius semigroup, closed-form cooling, sharp two-sided exponential rate and exact flow-time threshold",
+  "claim": "Kernel-verified Lean formalization of the exact gradient-flow (cooling) step for a U(1) link in a fixed staple background, in gauge-invariant variable x=cos(theta) in (-1,1) with Wilson plaquette action density E=1-x. Flow step is Mobius: step a x=(x+a)/(1+a*x), a=tanh(kappa t). One theorem proves: semigroup law step a (step b x)=step ((a+b)/(1+ab)) x (flow times add exactly, tanh addition); strict increase toward flat vacuum x=1; exact inverse step (-a) (step a x)=x; fixed points exactly y=+-1; closed-form iteration E_n=2(1-x)/((1-x)+r^n(1+x)), r=(1+a)/(1-a); sharp two-sided exponential rate (1-x) r^-n <= E_n <= (2(1-x)/(1+x)) r^-n; exact flow-time threshold E_n<=eps iff (1-x)(2-eps)<=eps r^n (1+x) for eps in (0,2). Locally compiled Lean 4.36.0 pinned Mathlib, no sorry, axioms exactly [propext, Classical.choice, Quot.sound], export nodes 543,503 under 2,000,000 bound.",
+  "novelty": "Gradient flow/cooling is untouched on this track: only a passing mention in one Kogut-Susskind record among 102 merged submissions, no smearing/flow record, none in open PR titles (checked 2026-12-27). Credited records are lattice-specific exact sharp results (2D area law, abelian transfer spectra, Elitzur, Wegner, Osterwalder-Seiler); this adds the exact local gradient-flow solution with semigroup, closed form, sharp rate and threshold, dependencies []. Luscher gradient flow is the standard modern lattice tool for scale setting, renormalization and vacuum identification by cooling. Classical flow, honest attribution; formalization/integration credit sought.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/1006.4518",
+      "relationship": "Luscher (2010) introduced Yang-Mills gradient flow; cooling is classical lattice practice. This formalizes the exact U(1) link step in fixed staple background. No priority claimed."
+    }
+  ],
+  "research_direction": "Lattice gradient flow and cooling: exact local flow, rates, scale setting",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1006.4518",
+        "title": "Properties and uses of the Wilson flow in lattice QCD",
+        "authors": [
+          "Martin Luscher"
+        ],
+        "relationship": "Gradient flow formalism whose U(1) link step is solved exactly here.",
+        "priority_evidence": "arXiv:1006.4518 (2010). Classical, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search 2026-12-27: 102 merged records + open PR titles contain no gradient-flow/cooling/smearing result. Jury pattern from credited records: lattice-specific exact sharp characterizations. Export measured 543,503 nodes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-gradient-flow-exact.json",
+    "reproduce": "Trusted open-agent check on this record. Locally lake env lean Lean 4.36.0 pinned Mathlib clean, no sorry, axioms [propext, Classical.choice, Quot.sound], leanexport 543,503 nodes < 2,000,000."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under account holder direction: Mobius semigroup proof, closed-form iteration, sharp rate and threshold, duplication search, export verification. Gradient flow is Luscher/classical cooling; no discovery claimed."
+  },
+  "limitations": "Local U(1) link flow in fixed staple background only; not the full interacting nonabelian gradient flow, no continuum Yang-Mills or mass-gap claim. Formalization/integration credit only."
+}
