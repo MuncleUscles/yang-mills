@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Transfer operator of lattice Yang-Mills with Haar integrals over the time-like links: symmetric, gauge invariant, every power positive, at every coupling",
+  "claim": "Theorem result. Setting: a group G with measurable product and inverse, a left-invariant probability measure mu (Haar measure of a compact group; only left invariance is used), a finite spatial graph with sites S, bonds B and end maps s, e : B -> S (any graph, any dimension). A slice configuration is U : B -> G; a gauge transformation g : S -> G acts by (g.U)_b = g(s b) U_b g(e b)^-1. For a plaquette weight w : G -> R the transfer kernel is K(U, U') = int prod_b w(V_{s b} U'_b V_{e b}^-1 U_b^-1) dV: the integral over the time-like links V : S -> G (product of mu) of the weights of the time-like plaquettes between the slices U and U'. For a spatial half-weight a (exp(-S_spatial/2), by hand): (T_a F)(U) = a(U) int K(U, U') a(U') F(U') dU' and I_n(F, F') = int F(U) (T_a^n F')(U) dU. All functions have values in [0, inf] (Lebesgue integrals). TO(kappa) is: (1) K(U, U') = K(U', U); (2) K(g.U, U') = K(U, U') for every gauge transformation g; (3) exp(-kappa) <= K(U, U') <= exp(kappa); (4) for all measurable a, F, F' with values in [0, inf] and all n: I_n(F, F') = I_n(F', F) and 2 I_n(F, F') <= I_n(F, F) + I_n(F', F'). Clauses. (A) If w(gh) = w(hg) and w(p q^-1) = exp(sum_{i in J} v_i(p) v_i(q)) for a finite family of measurable v_i : G -> R with |v_i| <= M, then TO(|B| |J| M^2). (B) Wilson's action: if r : G -> n x n complex matrices has measurable entries and r(g h^-1) = r(g) r(h)^* (any measurable unitary matrix representation) and beta >= 0, then TO(2 n^2 |B| beta) for w(g) = exp(beta Re tr r(g)). (C) Instance: G = U(1) (Mathlib's Circle), mu = Mathlib's Haar measure, w(z) = exp(beta Re z), beta >= 0: TO(2 |B| beta). Reading. (4): every power of T_a is symmetric and positive semidefinite; for real h = F - F' with finite integrals it is <h, T_a^n h> >= 0 (by hand). With n = 1 the transfer operator itself is positive, at every coupling, in every finite volume, for every spatial weight, so H = -log T_a makes sense off the kernel of T_a (by hand). (2) is the Gauss law: one slice alone may be gauge transformed. (3): kappa grows with |B|. Proof. Substitute V = A^-1 A' (left invariance) and use that w is a class function: K(U, U') is the integral over A, A' of prod_b w(q_b p_b^-1), p = A.U, q = A'.U'. So K is a marginal of the kernel exp(sum_{b,i} v_i(p_b) v_i(q_b)) on doubled configurations omega = (U, A). After the shift v_i + M >= 0 this kernel is y(omega) y(omega') times a series with nonnegative coefficients in the powers of a Gram form sum_j x_j(omega) x_j(omega'), x_j >= 0; each power is a finite sum of products z(omega) z(omega'). For a product kernel, 2 Q(F, F') <= Q(F, F) + Q(F', F') is 2xy <= x^2 + y^2. The property passes to sums, series (monotone convergence), factors y(omega) y(omega') and marginals (Tonelli). Powers: n = 0 is 2xy <= x^2 + y^2, n = 1 is positivity of K, and I_(n+2)(F, F') = I_n(T_a F, T_a F'). (B) is (A) with the 2 n^2 real and imaginary parts of the matrix entries times sqrt(beta), M = sqrt(beta); (C) is (B) with n = 1.",
+  "novelty": "The theorem is classical: positivity of the transfer matrix of lattice gauge theory (Osterwalder and Seiler 1978; Luescher 1977; papers not re-read). New on this track: the first Lean-checked transfer kernel and operator with Haar integrals over time-like links. All Lean-checked transfer matrices of gauge groups here are for finite groups, with sums. Text search on 27 December 2026 of the 107 records on research and the 34 pull-request heads (transfer matrix, operator or kernel; reflection positivity; Gauss law) found no other. Credited #52 (finite groups: the same kernel with a sum, symmetric, gauge invariant, every power positive): 'for compact Lie groups only the kernel-level statement (A) is proved, and the Haar-integrated transfer operator is not constructed'. Here it is constructed with these properties, one-slice gauge invariance and two-sided kernel bounds. Credited #106 (finite groups; unique vacuum, Doeblin bound): 'for SU(N) the Haar integrals over temporal links and slices are not constructed here'. Clause (3) is the kernel bound such an argument starts from; no vacuum here. Credited #79 (Gauss-law projection, finite groups): 'the Haar integral over gauge transformations, its invariance and integrability are not formalized'. Credited #44: 'no non-abelian or compact Lie groups (U(1), SU(N))'; credited #46, #48, #116 are also finite abelian. Credited #17 is a note without a Lean proof ('This is a nonformal research note, not a Lean-verified proof'): it states strictly positive kernel eigenvalues and a unique ground state of the Haar-Gibbs transfer matrix. Here a Lean proof of positive semidefiniteness only; no ground state. Our credited #154 and our #162 (credited) use reflections through sites: in operator terms the two-step operator is positive (#162's limitations). Here the one-step operator is, in finite volume. Our credited #156 instantiates U(1) with Haar measure; no transfer operator. No record is imported.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler 1978: physical positivity of lattice gauge theories and a positive transfer matrix (its abstract; not re-read). Here a kernel-checked matrix-element form for the one-step operator with Haar integrals."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01614090",
+      "relationship": "Luescher 1977: a selfadjoint, strictly positive transfer matrix for Wilson's lattice gauge theories (title and abstract; not re-read). Here positive semidefinite only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited: the same statement for finite groups, with sums; its limitations name this gap. Its record describes the same route (Gram form of Re tr, positivity of the exponential, gauge averaging of the kernel). No import, no shared code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Credited: finite groups; kernel bounds, unique vacuum and clustering by a Doeblin bound; names the Haar integrals as missing. Clause (3) here is the kernel bound with Haar integrals; no vacuum here. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/79",
+      "relationship": "Credited: Gauss-law projection by gauge averaging, finite groups; names the Haar integral over gauge transformations as missing. Here invariance of the Haar-integrated kernel; the projection is by hand."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Credited note without a Lean proof: strict positivity and a unique ground state of the Haar-Gibbs transfer matrix by Peter-Weyl theory. Here a Lean proof of positive semidefiniteness by another route. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+      "relationship": "Credited: transfer-matrix positivity and exact spectrum for finite abelian groups, by characters. No import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/162",
+      "relationship": "Ours, credited: reflection positivity for site reflections and the mass gap in infinite volume at strong coupling. Its transfer operator is the shift of the Euclidean state, read by hand: no kernel. No import."
+    }
+  ],
+  "research_direction": "Hamiltonian picture of lattice Yang-Mills for compact groups: the transfer operator with Haar integrals, its positivity and Gauss law, at every coupling",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "K. Osterwalder",
+          "E. Seiler"
+        ],
+        "relationship": "Physical positivity and the positive transfer matrix of lattice gauge theories; the classical source of the theorem.",
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01614090",
+        "title": "Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories",
+        "authors": [
+          "M. Luescher"
+        ],
+        "relationship": "Constructs the transfer matrix of Wilson's lattice gauge theories and proves that it is selfadjoint and strictly positive.",
+        "priority_evidence": "Communications in Mathematical Physics 54 (1977) 283-292."
+      }
+    ],
+    "discovery_basis": "Search as in the novelty field; every record with words of the subject was read at those places, the nearest ones (#52, #106, #79, #44, #17, #162) with their claims and limitations. The theorem is used as a known result; the papers were not re-read, and their titles, DOIs and pages are from bibliographic indexes. The limitations of credited #52 and #106 gave the question. The route is the one the record of #52 describes for finite groups; it was carried out here with Haar integrals in [0, inf]: Tonelli, monotone convergence, measurability, and an exponential series proved from the definition of exp, which keeps the proof inside the verifier's node bound. The Lean code was written for this entry on Mathlib, with AI assistance; no code of another record is used. The Lean library mrdouglasny/LGT (commit b8793ccf) was read: its file MassGap/TransferMatrix.lean has the one-link transition weight of the two-dimensional theory after gauge fixing and Doeblin's condition for it; it has no transfer operator of a spatial slice, no integral over time-like links, and no statement that a transfer kernel is symmetric, gauge invariant or positive semidefinite. Not used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/haar-transfer-operator-positive-every-coupling-compact-groups.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/haar-transfer-operator-positive-every-coupling-compact-groups.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical; no priority is claimed."
+  },
+  "limitations": "Finite volume only: a finite spatial graph and one time step; no infinite-volume or continuum limit, no Clay claim. No spectral statement: no vacuum, no uniqueness of a ground state, no gap. Clause (3) is the two-sided kernel bound from which a Doeblin contraction follows (as in #106 for finite groups); that step is not in this entry. Positive semidefinite only: strict positivity (Luescher 1977) is not proved. The Hilbert space and the operator T_a on it are not Lean objects. (4) is the matrix-element form for measurable functions with values in [0, inf], with Mathlib's lintegral; both sides may be infinite. The reading <h, T_a^n h> >= 0 for real h, self-adjointness and H = -log T_a are by hand. The Gauss-law projection is not a Lean object: (2) is invariance of the kernel. The spatial plaquettes enter only through the half-weight a, as in #52 and #106; a is any measurable function; gauge invariance of a is not assumed. SU(N) is not instantiated: the group, mu and r are hypotheses; only U(1) with Mathlib's Haar measure is instantiated (C). That a compact group with its Haar probability measure meets the hypotheses is by hand. Clause (A) needs w(p q^-1) = exp of a finite Gram form with bounded measurable v_i: this covers Wilson's action for a unitary matrix representation; other actions, for example the heat-kernel action, are not treated. exp(beta Re tr r) differs from exp(-beta (n - Re tr r)) by a constant factor. kappa is not optimal: for Wilson's action n |B| beta would do in place of 2 n^2 |B| beta. G, S, B live in the lowest universe. The route (a Gram form for Re tr, positivity of the exponential, gauge averaging of the temporal kernel) is the one the record of #52 describes for finite groups. New here: Haar integrals in place of sums (Tonelli, monotone convergence, measurability), one-slice gauge invariance, the kernel bounds, the U(1) instance. No code of #52 is used. Classical theorem, no priority claimed; the papers were not re-read."
+}
