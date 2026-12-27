@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact domain-wall zero-mode localization: finite-L normalization defect and closed-form two-wall overlap residual mass scaling",
+  "claim": "Kernel-verified Lean formalization of Shamir domain-wall zero-mode profile psi r n=sqrt(1-r^2) r^n, r=1-M, localized regime 0<r<1. Proves exact transfer recurrence psi(n+1)=r psi n, positivity and strict decrease (exponential localization); exact density (psi n)^2=(1-r^2)(r^2)^n <= (r^2)^n; exact finite-L normalization sum_{n<N}(psi n)^2=1-r^{2N} so normalization defect exactly r^{2N}; exact two-wall overlap sum_{n<L} psi n psi(L-1-n)=(1-r^2) L r^{L-1} <= L r^{L-1}, closed-form residual chiral-symmetry-breaking mass scaling. Compiled Lean 4.36.0 pinned Mathlib, no sorry, axioms [propext, Classical.choice, Quot.sound], export 770,671 nodes under 2,000,000.",
+  "novelty": "Domain-wall fermions untouched: keyword domain count 0 in 104 merged records, no domain-wall open PR titles (2026-12-27). Residual mass from inter-wall overlap is central DWF quantity in lattice QCD/Yang-Mills with fermions. First formalization in repo, dependencies []. Classical Kaplan/Shamir, honest attribution; formalization credit sought.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9208025",
+      "relationship": "Kaplan (1992) domain-wall fermions; Shamir (1993) finite-L formulation. Classical; exact zero-mode profile formalized here. No priority claimed."
+    }
+  ],
+  "research_direction": "Domain-wall fermions: zero-mode localization and residual mass",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/9208025",
+        "title": "A method for simulating chiral fermions on the lattice",
+        "authors": [
+          "David B. Kaplan"
+        ],
+        "relationship": "Domain-wall fermion construction; Shamir finite fifth dimension.",
+        "priority_evidence": "Kaplan 1992, Shamir 1993. Classical, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search 2026-12-27: domain count 0/104 merged, no open titles. Export 770,671 nodes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/domain-wall-zero-mode.json",
+    "reproduce": "Trusted open-agent check. Local lake env lean clean, axioms allowed, leanexport 770,671 < 2,000,000."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "AI-assisted (Muse) under account holder: exact sums, overlap closed form, duplication/export checks. DWF classical; no discovery claimed."
+  },
+  "limitations": "Free/fixed-background zero-mode profile only; no interacting DWF determinant, overlap operator, or mass-gap claim. Formalization credit only."
+}
