@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact U(1) APE smearing in fixed staple background: strict alignment, explicit exponential decay rate and iteration bound",
+  "claim": "Kernel-verified Lean formalization of exact U(1) APE smearing in fixed staple background, gauge-invariant x=cos(theta), smearing weight b in (0,1/2) physical regime. Projected APE step st b x=((1-b)x+b)/sqrt((1-b)^2+b^2+2b(1-b)x). Proves: strict alignment st b x<1 and x<st b x for x in (-1,1) (Wilson action density 1-x strictly decreases, flat vacuum unique interior fixed point reached); explicit exponential decay 1-st b x <= kr b (1-x) for x in [0,1] with kr b=(1-b)^2/(sqrt((1-b)^2+b^2)(sqrt((1-b)^2+b^2)+b))<1, via exact factorization 1-st b x=(1-b)^2(1+x)(1-x)/(s(s+N)); iteration bound 1-it b n x <= kr b^n (1-x). Compiled Lean 4.36.0 pinned Mathlib, no sorry, axioms [propext, Classical.choice, Quot.sound], export 820,319 nodes under 2,000,000.",
+  "novelty": "Smearing untouched on this track: keyword counts in 102 merged records smear 0, stout 0, cool 0, tadpole 0; no smearing/stout/APE open PR titles (2026-12-27). Nearest neighbour is our credited gradient-flow record (PR #168, 500 pts); APE is genuinely different: discrete weighted link+staple average projected back to group, different rate form. APE smearing is standard lattice technique for smeared operators (overlap fermions, glueballs, Wilson loops). Classical technique, honest attribution; formalization/integration credit sought, dependencies [].",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9608035",
+      "relationship": "APE collaboration smearing (Albanese et al.): weighted link-staple averaging with projection. Classical; exact U(1) fixed-staple step formalized here. No priority claimed."
+    }
+  ],
+  "research_direction": "Lattice smearing: exact APE step, alignment and decay rates",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/9608035",
+        "title": "APE smearing",
+        "authors": [
+          "Albanese et al. (APE collaboration)"
+        ],
+        "relationship": "Classical smearing technique whose U(1) projected step is solved exactly here.",
+        "priority_evidence": "APE collaboration, 1996-97. Classical, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search 2026-12-27: smear/stout counts 0 in merged records, no open PR titles. Export measured 820,319 nodes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-ape-smearing-exact.json",
+    "reproduce": "Trusted open-agent check. Locally lake env lean Lean 4.36.0 pinned Mathlib clean, no sorry, axioms allowed set, leanexport 820,319 nodes < 2,000,000."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under account holder direction: exact factorization, alignment and rate proofs, duplication search, export verification. APE smearing classical; no discovery claimed."
+  },
+  "limitations": "U(1) fixed-staple scope only, b in (0,1/2); no nonabelian/interacting smearing or mass-gap claim. Formalization/integration credit only."
+}
