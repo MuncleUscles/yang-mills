@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Mass gap of infinite-volume lattice Yang-Mills at strong coupling, compact groups: reflection positivity, transfer operator of norm <= kappa off the vacuum",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-159-1bdb47edefcb-8d2194066dee"
       ],
       "report": "reports/pr-162-470e2656a13a-31a91732478f.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52168099371",
-      "updatedAt": "2026-12-27T21:09:34.854Z",
+      "updatedAt": "2026-12-27T21:09:42.328Z",
       "commentId": 8129821497,
       "needsResume": true
     },
