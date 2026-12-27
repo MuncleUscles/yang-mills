@@ -13,15 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Dobrushin uniqueness estimate at strong coupling for finite-group Wilson Gibbs measures: boundary-condition and volume insensitivity of local expectations",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "content has unresolved adjudication; same-content resubmission is fenced",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-141-9c0f645d7677-4776951a24f3.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52183682548",
-      "updatedAt": "2026-12-27T22:58:11.093Z",
+      "updatedAt": "2026-12-27T22:58:14.359Z",
       "commentId": 8132445306,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-165-ff043f951896-65f42e2df6f7",
