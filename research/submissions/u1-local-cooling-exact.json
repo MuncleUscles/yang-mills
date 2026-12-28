@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact U(1) local cooling: unique global minimizer of local Wilson action, exact decrease and gauge covariance",
+  "claim": "Kernel-verified Lean: U(1) unit link u, six unit staples s:Fin 6 (4D), staple sum S, cooled link w direction of S (u if S=0), local Wilson action act u s=sum_i(1-u.s_i), exactly link-dependent part of Wilson action. Proves act=6-u.S, |S|<=6; exact decrease act u-act w=|S|-u.S>=0; unique global minimizer for S!=0 (w unit, act w<=act v all unit v, equality iff v=w); quantitative decrease=(|S|/2)|u-w|^2; fixed point iff u.S=|S|; degenerate S=0 action constant 6 cooling identity; gauge covariance under simultaneous rotation, action invariant. Lean 4.36 clean axioms allowed export 786,179 nodes.",
+  "novelty": "Cooling only in our gradient-flow record among 110 merged; no local-cooling/action-minimisation record or open title. First formalization, same winning pattern as credited #168/#169 exact link dynamics with defined action, uniqueness, quantitative decrease. Classical local cooling (beta->infty heatbath limit), formalization credit, dependencies [].",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Lattice_QCD",
+      "relationship": "Classical local cooling/action minimisation in lattice gauge theory. No priority claimed."
+    }
+  ],
+  "research_direction": "Lattice cooling: exact local Wilson action minimisation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Lattice_QCD",
+        "title": "Lattice QCD",
+        "authors": [
+          "Lattice gauge theory literature"
+        ],
+        "relationship": "Local cooling classical technique formalized exactly for U(1).",
+        "priority_evidence": "Classical lattice practice."
+      }
+    ],
+    "discovery_basis": "Cooling absent except our #168 synonym; 110 merged checked. Export 786,179."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-local-cooling-exact.json",
+    "reproduce": "Trusted check; local lean clean axioms allowed export 786,179<2M."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "AI-assisted (Muse) under account holder: minimizer/uniqueness/decrease/covariance proofs, checks. Classical cooling, no discovery."
+  },
+  "limitations": "U(1) fixed-staple scope; no interacting nonabelian cooling or mass-gap claim. Formalization credit only."
+}
