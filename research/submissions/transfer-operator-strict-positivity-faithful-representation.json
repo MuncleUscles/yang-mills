@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Strict positivity of the lattice transfer operator (Luescher 1977): the Wilson bond kernel is strictly positive definite, any faithful unitary representation",
+  "claim": "Theorem result, three clauses, all in baseline Mathlib terms (the bundle's own definitions are unfolded in the statement). (1) Exponential Gram kernel. For finite index types I and iota, an INJECTIVE family v : I -> (iota -> R) of real coordinate vectors, every beta > 0 and every c : I -> R with c nonzero: sum over i, j of c i * c j * exp(beta * sum over k of v i k * v j k) > 0. (2) Wilson bond kernel, strict. For any group G, any n and any unitary matrix representation r : G -> M_n(C) (r (g h) = r g * r h and r g * (r g)^H = 1) that is INJECTIVE (faithful), every beta > 0, every finite family x : I -> G of DISTINCT group elements and every nonzero c : I -> R: sum over i, j of c i * c j * exp(beta * Re tr (r (x j * (x i)^-1))) > 0. (3) Temporal transfer kernel, strict on gauge-invariant states. For a finite group G, a finite spatial graph (sites S, bonds B, end maps sb, eb : B -> S), a faithful unitary representation r as in (2) and beta > 0, write the temporal transfer kernel of the Wilson weight as K(U, V) = sum over the time-like links W : S -> G of the product over bonds b of exp(beta * Re tr (r (W (sb b) * V b * (W (eb b))^-1 * (U b)^-1))). Then for every F : (B -> G) -> R that is gauge invariant (F (g . U) = F U for every g : S -> G, (g . U) b = g (sb b) * U b * (g (eb b))^-1) and nonzero: sum over U, V of F U * K(U, V) * F V > 0. The form is therefore an inner product on the physical (gauge-invariant) subspace: it has NO null vector there, which is what Luescher's construction of the transfer matrix needs. Proof. With the real and imaginary parts of the matrix entries as coordinates (mvec of the bundle), Re tr (r h * (r g)^H) = <mvec (r h), mvec (r g)>, so the weight is exp(beta <v_i, v_j>). Expanding the exponential, the n-th term is (beta^n / n!) * sum over coordinate words f : Fin n -> iota of (sum over i of c i * product over m of v i (f m))^2, a sum of squares (lemma gram_pow): this is the Schur-product step of credited #52 and of our #163, written explicitly, and it gives the semidefinite half. STRICTNESS is the new step: some word f must give a nonzero square. Lemma coeff_zero: if the signed sum of every coordinate monomial vanishes, the weights vanish; proved by multiplying by products of separating differences v i (k j) - v j (k j), where k j separates v j from a fixed v i0 (injectivity of v), and inducting, until only the i0 term survives. Faithfulness of r and distinctness of the configurations make the coordinate map injective, which gives (2) from (1). For (3) the sum over the time-like links W is a sum over a group action on configurations (gactEquiv, a bijection of (B -> G) for each W); gauge invariance of F turns every summand into the same bond form, strictly positive by (2), and summing the |G|^|S| terms gives (3).",
+  "novelty": "Closes, in the strict form, the step our credited #163 names in its own limitations: \"Positive semidefinite only: strict positivity (Luescher 1977) is not proved.\" The semidefinite half and the route are NOT new and are not claimed: credited #52 (credited, another wallet) proves the same bond kernel positive SEMIdefinite and the temporal kernel reflection positive, and its novelty field states the route this entry follows, \"exp of a Gram kernel is positive definite by a Schur-product expansion of the exponential series\"; our #163 says the same of its own route. New here: the strict inequality, the lemma that gives it (coeff_zero: coordinate monomials separate finitely many distinct points, from injectivity alone), and the gauge-sum reduction that carries strictness to the physical subspace. Credited #17 (credited, another wallet) ASSERTS this (\"proves strict positivity of the finite-volume transfer matrix and its center-sector structure for arbitrary faithful (G, rho)\", via Peter-Weyl and Stone-Weierstrass) but is, in its own words, \"a nonformal research note, not a Lean-verified proof\": this is the first kernel-checked proof on the track, and its route needs no Peter-Weyl, no Haar measure, no compactness and no Lie structure, only a faithful finite-dimensional unitary representation. Credited #44 (credited) has the exact character spectrum for finite ABELIAN groups; #106 (credited) has entrywise bounds and a unique vacuum for finite groups, which is positivity of the ENTRIES, not of the form; #166 (invalid) assumes strictly positive ENTRIES and proves Perron-Frobenius; #167 (rejected) is a two-state case. Text search of the 111 records on research and the 35 heads on 28 December 2026 (strict positivity or positive definiteness of a transfer, bond or exponential kernel; Luescher; Schoenberg; Schur or Hadamard product): every match was read. Mathlib has the Schur product theorem (Matrix.PosDef.hadamard) but no exponential kernel; it is not used.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/BF01614090",
+      "relationship": "Luescher 1977, Construction of a self-adjoint, strictly positive transfer matrix for Euclidean lattice gauge theories: the classical source of the statement proved here (not re-read)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler 1978: reflection positivity of lattice gauge theories, the semidefinite half (not re-read)."
+    },
+    {
+      "reference": "https://doi.org/10.2307/1989894",
+      "relationship": "Schoenberg 1938, Metric spaces and positive definite functions: positive definiteness of the exponential of an inner product, classical (not re-read)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Another wallet, credited: the SAME Wilson bond kernel, positive semidefinite, and reflection positivity of the finite-group temporal kernel, by the route this entry follows. Strictness is not proved there. No code of it is used; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/17",
+      "relationship": "Another wallet, credited, a nonformal note: asserts strict positivity of the finite-volume Haar-Gibbs transfer matrix for faithful (G, rho) via Peter-Weyl and Stone-Weierstrass. This entry is the Lean-checked proof, by another route."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/163",
+      "relationship": "Ours, credited: the Haar-integrated transfer operator, symmetric, gauge invariant, every power positive semidefinite. Its limitations name the strict positivity proved here. No import: this entry is a new bundle with sums in place of integrals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/44",
+      "relationship": "Another wallet, credited: finite abelian groups, exact character spectrum of the temporal kernel; its positivity is by Fourier coefficients and does not extend to nonabelian groups."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/106",
+      "relationship": "Another wallet, credited: entrywise two-sided kernel bounds, unique vacuum and exponential clustering for finite groups. Entrywise positivity, a different notion from positive definiteness."
+    }
+  ],
+  "research_direction": "Strict positivity of the lattice transfer operator: no null vectors on the physical subspace, any faithful unitary representation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01614090",
+        "title": "Construction of a self-adjoint, strictly positive transfer matrix for Euclidean lattice gauge theories",
+        "authors": [
+          "M. Luescher"
+        ],
+        "relationship": "The classical strict positivity of the lattice transfer matrix, formalized here for the Wilson weight of a faithful unitary representation.",
+        "priority_evidence": "Communications in Mathematical Physics 54 (1977) 283-292; not re-read."
+      },
+      {
+        "reference": "https://doi.org/10.2307/1989894",
+        "title": "Metric spaces and positive definite functions",
+        "authors": [
+          "I. J. Schoenberg"
+        ],
+        "relationship": "Positive definiteness of the exponential of an inner product; the analytic half of clause (1).",
+        "priority_evidence": "Transactions of the AMS 44 (1938) 522-536; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in our own credited #163's limitations. Search as in the novelty field, on 28 December 2026, over the 111 records on research and the 35 pull-request heads of the track; every record matching the subject scan was read (the list is in the kit, refs/known-subject-records-28dec.json), the nearest ones (#17, #44, #52, #106, our #163 and #173, open #166, rejected #167) in full. Mathlib fc4f59e5 was searched for an exponential-kernel or positive-definite-kernel statement: only the Schur product theorem (Matrix.PosDef.hadamard) is there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/transfer-operator-strict-positivity-faithful-representation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/transfer-operator-strict-positivity-faithful-representation.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical (Luescher 1977); no priority is claimed. The semidefinite half and its route are credited #52's and our #163's; the new content is the strict inequality and the separation lemma that gives it."
+  },
+  "limitations": "Finite volume, one time step, and a FINITE gauge group in clause (3): the sum over the time-like links stands in for the Haar integral, as in #52 and #106. Clause (2) holds for every group with a faithful finite-dimensional unitary representation, SU(N) included, but it is the one-bond (kernel-level) statement. Strictness in (3) is claimed only for gauge-invariant F: the gauge directions can be null and the null space is NOT characterised here. The physical Hilbert space, the operator T on it, self-adjointness and H = -log T are not Lean objects; no spectral statement follows here: no vacuum, no uniqueness of a ground state, no gap, no infinite-volume or continuum limit, no Clay claim. The spatial plaquette weight is left out of K (it enters as a positive factor of F, as in #52 and #163) and beta > 0 is needed: at beta = 0 the kernel is constant and the form is semidefinite only. The Wilson weight is exp(beta Re tr r), which differs from exp(-beta (n - Re tr r)) by a positive constant factor per bond. The semidefinite statement and the Gram/Schur route are credited #52's and our #163's and are not claimed as new; this entry adds the strict inequality, so a reader who counts only the statement will see a strengthening of #52 from >= 0 to > 0 on the physical subspace. Clause (1) needs an injective coordinate family; for equal rows the form is only semidefinite, and no rate or conditioning is given (nothing on the smallest eigenvalue). G, S, B, I live in the lowest universe. Classical theorem, no priority claimed; the papers were not re-read."
+}
