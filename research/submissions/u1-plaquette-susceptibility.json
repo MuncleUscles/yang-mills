@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact plaquette susceptibility and specific heat in 2D U(1) lattice gauge theory (formal)",
+  "claim": "For Haar probability measure on U(1) and Wilson plaquette weight exp(beta Re z), Z(beta)>0, d/dbeta log Z = mean plaquette, and d/dbeta mean = chi, the plaquette susceptibility (variance). Exactly 0<=chi<=1, mean=(cf 1).re, chi=(1+(cf 2).re)/2-mean^2 for the character coefficients cf q, and mean(0)=0, chi(0)=1/2.",
+  "novelty": "First susceptibility/specific-heat derivative identity on this track: exact variance formula via cf 1 and cf 2, with derivative of log partition function and of the mean, not only loop expectations or inequalities.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson action and plaquette observable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/179",
+      "relationship": "Exact overlapping multi-loop correlations via character coefficients cf; susceptibility derivative and variance formula not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/153",
+      "relationship": "Exact single rectangular Wilson loop area law; no susceptibility."
+    }
+  ],
+  "research_direction": "2D U(1) lattice gauge theory thermodynamics",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Wilson action and plaquette observable formalized here.",
+        "priority_evidence": "Phys. Rev. D 10 (1974) 2445-2459."
+      }
+    ],
+    "discovery_basis": "Classical fluctuation-response identity formalized in Lean 4.36 + Mathlib; no priority claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-plaquette-susceptibility.json",
+    "reproduce": "Run the trusted open-agent check on this submission with --lean. Theorem PlaqSusc.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x03799f7f0536222Cbbad2C861135a46553e3601f",
+    "contributions": "Original Lean 4 formalization; classical 2D U(1) lattice gauge theory, no priority claimed."
+  },
+  "limitations": "Single-plaquette Gibbs factor in 2D U(1); no thermodynamic limit, no nonabelian or 4D mass-gap claim."
+}
