@@ -13,15 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "SU(N) Cabibbo-Marinari overrelaxation and subgroup cooling: SU(2) quaternion projection, action-preserving involution, unique local maximizer",
-      "status": "submitted",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-178-8657e94c0dba-371a711d1f20.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52558457084",
-      "updatedAt": "2026-12-29T16:06:36.381Z",
+      "updatedAt": "2026-12-29T16:06:43.900Z",
       "commentId": 8184727733,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-179-753cc623ef1a-bffafa7136c0",
