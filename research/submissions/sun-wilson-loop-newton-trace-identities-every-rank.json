@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "SU(N) Wilson-loop trace identities for every rank: Newton identities, Cayley-Hamilton and the rank-N inverse-loop law",
+  "claim": "Theorem result, Mathlib only, every N. Small helper definitions (mm, mp, tr, dt, sm, ssum, msum, cv, cat, wp, cj) are definitional abbreviations kept only to fit the 32 KB canonical statement; flip, revFlip, stepMat, hol and cat restate credited #88's and #131's word definitions (revFlip by List.foldr, same defining equations by rfl). (0) For p : N -> C the Newton coefficients nc p satisfy c 0 = 1 and (k+1) c (k+1) = sum over j <= k of (-1)^j c (k-j) p (j+1). (1) Newton: for A an N x N complex matrix and c k = nc of the power traces tr (A^j), the charpoly coefficient of X^(N-k) is (-1)^k c k for k <= N, and c k = 0 for k > N. (2) Cayley-Hamilton in trace form: sum over k <= N of (-1)^k c k A^(N-k) = 0. (3) det A = c N; with P(A) = (-1)^(N-1) sum over k < N of (-1)^k c k A^(N-1-k), A P(A) = P(A) A = det A 1 for every A, so A^-1 = P(A) when det A = 1. (4) For U : L -> SL(N, C) on #88's words (holonomy in #88's order, W = trace of the holonomy) and all words xs, ys, with c k (xs) the recursion on the loop power traces W(xs^j): (a) rank-N inverse-loop law W(revFlip xs ++ ys) = (-1)^(N-1) sum over k < N of (-1)^k c k (xs) W(xs^(N-1-k) ++ ys); (b) c N (xs) = 1; (c) sum over k <= N of (-1)^k c k (xs) W(xs^(N-k) ++ ys) = 0; (d) W([]) = N. (5) If every link is unitary, W(revFlip xs) = conj W(xs), and conj W(xs) is the rank-N expansion (a) with ys = []. (6) Anchors: N = 2 gives #88's W(revFlip xs ++ ys) = W(xs) W(ys) - W(xs ++ ys); N = 3 gives #131's two-loop law, inverse-loop law W(revFlip xs) = (W(xs)^2 - W(xs xs))/2 and determinant law W^3 - 3 W W(xs xs) + 2 W(xs xs xs) = 6. Proof: Jacobi's formula for the derivative of the determinant of a polynomial matrix (proved here) applied to det(1 - X A) (Mathlib's charpolyRev) with Cramer's rule gives its derivative as -tr(adj(1 - X A) A); the coefficients of adj(1 - X A) satisfy R(k+1) = R(k) A + g(k+1) 1, which gives Newton's identities for every k at once; reverse_charpoly and aeval_self_charpoly finish.",
+  "novelty": "Closes the gap named by two credited records of other wallets: #131 (credited, SU(3)): \"Rank three only: SU(N) for N >= 4 needs the degree-N identities and is not stated.\" #88 (credited, SU(2)): \"SU(N) for N >= 3 needs higher trace identities not stated here.\" #131 proves rank three by entrywise expansion of 3 x 3 matrices, which cannot reach a general N. The new step is Newton's identities for matrices (the Faddeev-LeVerrier recursion): Mathlib fc4f59e5 has Newton identities only for symmetric MvPolynomials, Cayley-Hamilton without trace coefficients, and no Jacobi formula for a polynomial-matrix determinant; both are proved here. With them the inverse-loop law, the determinant law and the Cayley-Hamilton loop law hold for every rank, and #88's and #131's laws come out as the cases N = 2 and N = 3. No code of #88 or #131 is imported. So that clause (6) states their laws in their own terms, #88's flip and revFlip and #131's stepMat, hol and cat are restated with the same definitions (the line check finds 9 lines shared with #131 and 2 with #88, all such definitions or statements, none a proof step). Text search of the 112 records on research and the 3 open heads on 29 December 2026 (Cayley-Hamilton, Newton, LeVerrier, Mandelstam, trace identities, Procesi, characteristic polynomial): every match was read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/131",
+      "relationship": "Another wallet, credited: SU(3) Mandelstam identities by entrywise expansion; its limitations name the degree-N identities proved here. Its N = 3 laws are clause (6)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/88",
+      "relationship": "Another wallet, credited: SU(2) Mandelstam identities on based loops; its words, flip and revFlip are restated here, and its rank-two law is clause (6)."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.24.2160",
+      "relationship": "Giles 1981: Wilson loops and the SU(N) Mandelstam constraints; classical lattice-gauge background, not re-read."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0001-8708(76)90027-X",
+      "relationship": "Procesi 1976: trace identities of n x n matrices; their completeness is not formalized here; not re-read."
+    },
+    {
+      "reference": "U. J. J. Le Verrier (1840); D. K. Faddeev and I. S. Sominsky, Problems in Higher Algebra (Faddeev-LeVerrier algorithm)",
+      "relationship": "The Newton recursion for characteristic-polynomial coefficients from power traces, classical; not re-read."
+    }
+  ],
+  "research_direction": "SU(N) Wilson-loop algebra: Mandelstam and Cayley-Hamilton trace identities for every rank N",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.24.2160",
+        "title": "Reconstruction of gauge potentials from Wilson loops",
+        "authors": [
+          "R. Giles"
+        ],
+        "relationship": "The SU(N) Mandelstam constraints on Wilson loops whose trace-identity core is formalized here for every N.",
+        "priority_evidence": "Phys. Rev. D 24 (1981) 2160; not re-read."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0001-8708(76)90027-X",
+        "title": "The invariant theory of n x n matrices",
+        "authors": [
+          "C. Procesi"
+        ],
+        "relationship": "Trace identities of n x n matrices, of which Cayley-Hamilton with Newton coefficients is the basic one.",
+        "priority_evidence": "Advances in Mathematics 19 (1976) 306-381; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in credited #131's and #88's limitations. Search as in the novelty field, on 29 December 2026, over the 112 records on research and the 3 open heads; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT b8793ccf) were searched: no Newton or Faddeev-LeVerrier identity for matrices, no Mandelstam identities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sun-wilson-loop-newton-trace-identities-every-rank.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sun-wilson-loop-newton-trace-identities-every-rank.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The identities are classical (Newton, Le Verrier, Faddeev; Giles 1981; Procesi 1976); no priority is claimed."
+  },
+  "limitations": "Identities only: no completeness of the trace relations (Procesi-Razmyslov), and the fully polarised identity in N matrices (#131's four-loop constraint at rank three) is not generalised. Link variables are in SL(N, C); unitarity is an entrywise hypothesis in (5). Abstract link type and words, no concrete lattice; no Gibbs measure, loop expectation, area law, continuum limit or mass gap. The coefficients c k are defined by the recursion, which divides by k + 1 (characteristic zero, here C). For singular A only A P(A) = det A 1 is stated, not adj A = P(A). Classical mathematics (Newton, Le Verrier, Faddeev; Giles 1981; Procesi 1976), no priority claimed; the sources were not re-read."
+}
