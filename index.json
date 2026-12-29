@@ -11,15 +11,15 @@
       "policy": "56e3d0e86958d1f5f36976c8eecf234a3f8117557e7c5d6f6f0395d59be6234d",
       "protocolCommit": "c3fd61feef3c56746df58be6065a53a81ceec0a4",
       "title": "Submission PR #179",
-      "status": "verifying",
+      "status": "invalid",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-179-7b78c182d3e4-4c8019516297.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52532312144",
-      "updatedAt": "2026-12-29T13:40:57.636Z",
+      "updatedAt": "2026-12-29T13:44:26.669Z",
       "commentId": 8187322140,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-178-8657e94c0dba-371a711d1f20",
