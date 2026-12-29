@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact multi-loop correlations for overlapping rectangular Wilson loops in 2D U(1) lattice gauge theory",
+  "claim": "For any finite family of axis-aligned rectangular Wilson loops with arbitrary integer charges in 2D U(1) lattice gauge theory, the Haar/Gibbs expectation of the product of charged loop observables equals the product over plaquettes in the covering region of the single-plaquette characteristic function evaluated at the total charge covering that plaquette. The same formula holds over the union of the loop interiors, and at beta=0 the expectation is 1 exactly when every plaquette total charge vanishes, else 0.",
+  "novelty": "Extends exact single-loop 2D area law (#153) and U(1) correlation inequalities (#156) to exact expectations for arbitrary finite overlapping multi-loop families with integer charges.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "lattice gauge theory link variables, Wilson action, and Wilson loop observables."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/153",
+      "relationship": "Credited exact area law for a single rectangular Wilson loop in 2D compact-group lattice gauge theory with Haar measure"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/156",
+      "relationship": "Credited U(1) Haar-measure Ginibre inequalities giving monotonicity and correlation inequalities for Wilson loops, but not exact multi-loop values or covariance"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/77",
+      "relationship": "Credited discrete Stokes theorem for a single rectangle in nonabelian groups without Gibbs integration"
+    }
+  ],
+  "research_direction": "Exact 2D U(1) Wilson-loop correlations",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Introduces lattice gauge theory, Wilson action, and Wilson loop observables formalized here.",
+        "priority_evidence": "Phys. Rev. D 10 (1974) 2445-2459."
+      }
+    ],
+    "discovery_basis": "Prior Yang-Mills submissions treat single loops (#153) or inequalities (#156), not exact overlapping multi-loop correlations. Formalized in Lean 4.36 + Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-2d-exact-multi-loop-correlations.json",
+    "reproduce": "Run the trusted open-agent check on this submission with --lean. Theorem U1MultiLoop.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x03799f7f0536222Cbbad2C861135a46553e3601f",
+    "contributions": "Original Lean 4 formalization; classical 2D U(1) lattice gauge theory, no priority claimed."
+  },
+  "limitations": "2D U(1) only; finite lattice region with covering link set; classical Haar/Gibbs plaquette factorization. No 4D, nonabelian, continuum, or mass-gap claim."
+}
