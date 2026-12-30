@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact worm algorithm on dual current configurations: defect motion, closure, detailed balance and sector weight bound",
+  "claim": "Kernel-verified Lean: finite graph sites/links src/dst, dual current configuration k:Fin m->ZMod2, mod2 divergence, head/tail defect sector, configuration weight from link fugacities 0<x<1, worm toggle move, sector weight sum over all sector configurations. Proves toggle moves head defect a->c tail fixed sector preserved; closure c=b gives divergence-zero closed current; parity sum div=0 defects paired; exact weight ratio wt(tog)=wt*rat wt>0; sharp acceptance =x adding link, =1 removing, 0<accept<=1; detailed balance flux equality; neighbouring sector weight bound secWt c b <= max x x^-1 secWt a b via toggle bijection over whole sector. Lean4.36 clean axioms allowed export 652,125.",
+  "novelty": "Worm/worldline/wolff/multihit/cabibbo/hasenbusch/reweight 0 in 111 merged, no open worm titles. Object-level configuration/defect dynamics answering #175 critique (no config/kernel defined). Avoided HYP/heatbath variants. Classical Prokofev-Svistunov worm, formalization credit, dependencies [].",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Worm_algorithm",
+      "relationship": "Classical worm algorithm dual current formulation formalized. No priority."
+    }
+  ],
+  "research_direction": "Worm algorithm: dual current defect dynamics and sector weights",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Worm_algorithm",
+        "title": "Worm algorithm",
+        "authors": [
+          "Prokof'ev",
+          "Svistunov"
+        ],
+        "relationship": "Classical Prokofev-Svistunov worm algorithm in dual current representation; defect dynamics formalized exactly.",
+        "priority_evidence": "Prokof'ev-Svistunov 2001 worm algorithm for classical statistical models; dual current representation classical."
+      }
+    ],
+    "discovery_basis": "Worm 0/111 merged. Export 652,125."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/worm-dual-current-exact.json",
+    "reproduce": "Trusted check; local lean clean trust0 axioms allowed export 652,125<2M."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "AI-assisted (Muse) under account holder. Classical worm, no discovery."
+  },
+  "limitations": "Finite abstract graph fugacities inputs; sector ratio=spin correlation, ergodicity/mixing/mass gap not claimed. Formalization only."
+}
