@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact decimation renormalization for Z/2 lattice Yang-Mills: blocked effective action, partition and Wilson preservation, coupling recursion",
+  "claim": "For a finite cell complex (stars and plaquette boundaries meeting evenly), Z/2 link configurations U, act = sum_p hol p, coupling beta, Wilson weight exp(beta act U), and blocked S U = average weight over flips of subsets of S, effAct = log blocked, DecimationRG.result proves: blocked is positive, between exp(-|beta| |P|) and exp(|beta| |P|), exp(effAct) = blocked; blocked and effAct depend only on retained links and are gauge invariant; sum_U blocked S U = Z exactly, and Wilson loops disjoint from S keep their Gibbs numerator, hence expectation; blocking all links gives constant Z / 2^|L|, and staged blocking of disjoint sets equals blocking their union; the series (Migdal-Kadanoff) step is exact: exp(b1 a + b2 b) + exp(-(b1 a + b2 b)) = pref b1 b2 exp(decB b1 b2 (a b)) for signs a, b, with th(decB b1 b2) = th b1 th b2, |th(decB b1 b2)| at most |th b1|, decB = 0 iff b1 = 0 or b2 = 0, and th(iterB b n) = (th b)^(2^n), flow to strong coupling; integrating out a link in exactly two plaquettes p, q merges them: blocked {e} U = exp(beta (act U - hol p - hol q)) (pref beta beta / 2) exp(decB beta beta (hol p hol q)), hol p hol q being the loop sign of bnd p xor bnd q, without e.",
+  "novelty": "First renormalization / decimation / blocking statement on this track: checked live 2026-12-15 against all 94 yang-mills PRs, research tree (121 paths), changelog, bricks, archive, milestones: renormalization, decimation, kadanoff, blocking, coarse graining, bond moving, coupling recursion, effective action, slug zero hits; migdal only pr-42/pr-47 citing Migdal 1975 for the 2D exact solution, no blocking. pr-85 duality and pr-89 surface sums (exact anchor) integrate out no links, state no effective action or recursion; pr-92 differentiates in beta. Figure searches (6,177,945, 25,245) nothing except spaced tokenisation hits. No priority for decimation itself claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/RevModPhys.46.77",
+      "relationship": "Wilson and Kogut 1974, the renormalization group and the epsilon expansion; classical source for blocking and coupling recursion, formalized here for finite Z/2 lattice gauge theory, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited exact 2D Wilson loops citing Migdal 1975; no decimation or effective action stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited strong-coupling surface expansion; partition and Wilson surface sums used as exact anchors here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/85",
+      "relationship": "Credited Wegner duality; dual Ising sums, no link integration, blocked action or coupling recursion."
+    }
+  ],
+  "research_direction": "Exact decimation renormalization: blocked effective action and Migdal-Kadanoff coupling recursion",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/RevModPhys.46.77",
+        "title": "The renormalization group and the epsilon expansion",
+        "authors": [
+          "K. G. Wilson",
+          "J. Kogut"
+        ],
+        "relationship": "Classical source for renormalization-group blocking, formalized here as an exact finite-complex bundle for Z/2 lattice gauge theory.",
+        "priority_evidence": "1974 Reviews of Modern Physics publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited ground; its surface sums for the partition sum and Wilson numerator were used as exact anchors.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Audited all 94 yang-mills PRs, research tree (121 paths), changelog, bricks, archive, milestones 2026-12-15: zero hits for renormalization, decimation, kadanoff, blocking, coarse graining, coupling recursion, effective action; migdal only a citation in pr-42/pr-47. Exact rational arithmetic before proving: 6,177,945 counted checks, zero mismatches, 2D torus L=2, cube, abstract complex, ring and two-plaquette strip: partition/Wilson preservation, retained-link and gauge invariance, bounds, staged blocking, merged-plaquette formula, tanh recursion and iteration, against credited pr-89 surface sums at every coupling. No credited declarations imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-exact-decimation-renormalization.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-exact-decimation-renormalization.json --lean. The selected theorem is DecimationRG.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The decimation and Migdal-Kadanoff constructions are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Z/2 only, finite abstract complex, supplied stars/boundaries, even incidence, not a 4D torus. Blocked action exact but generally many-body; no truncation, bond-moving approximation, continuum limit, beta function or mass-gap consequence. Iteration flows to beta = 0; no finite-coupling fixed point claimed. Nonabelian blocking needs representation/Haar data not stated."
+}
