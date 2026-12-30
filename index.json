@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "2D lattice gauge theory on the torus, every finite group: exact Wilson loops, infinite-volume limit to the plane law, area law with wrap-around",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-182-4e71ce78b6b9-339a07ca1263"
+      ],
       "report": "reports/pr-183-47904e983e81-cb14f3519538.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52732907282",
-      "updatedAt": "2026-12-30T10:48:39.311Z",
+      "updatedAt": "2026-12-30T10:48:46.073Z",
       "commentId": 8218222029,
       "needsResume": true
     },
