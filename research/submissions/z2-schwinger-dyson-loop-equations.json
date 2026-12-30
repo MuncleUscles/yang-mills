@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Schwinger-Dyson loop equations for Z/2 lattice Yang-Mills: plaquette-insertion covariance, free-energy convexity and variance identity",
+  "claim": "For a finite cell complex with links L, plaquettes P and plaquette boundaries bnd p (a finset of links), Z/2 link configurations U : L -> Bool with plaquette holonomy signs hol p = prod_{e in bnd p} sgn (U e), total holonomy act = sum_p hol p, Wilson weight exp(beta * act), partition sum Z(beta) and Gibbs expectation, SchwingerDyson.result proves as one bundle at every real coupling beta, for every Wilson loop C (a finset of links) and every plaquette q: (1) Z(beta) > 0; (2) free-energy derivative d/dbeta log Z(beta) = <act>; (3) Wilson loop equation d/dbeta <loopSign C> = sum_p (<loopSign C * hol p> - <loopSign C><hol p>), the sum over plaquette insertions; (4) plaquette equation d/dbeta <hol q> = sum_p (<hol q * hol p> - <hol q><hol p>); (5) d/dbeta <act> = <act^2> - <act>^2, the variance; (6) the variance lies in [0, |P|^2]; (7) the specific-heat quantity beta^2 * variance is nonnegative; (8) <act> is monotone in beta; (9) log Z is convex on the whole real line; (10) |<loopSign C>| <= 1, |<act>| <= |P| and the loop-equation right-hand side is at most 2|P| in absolute value. Link configurations, plaquette holonomies, the Wilson loop, the Wilson weight, the partition sum and Gibbs expectation are in the statement throughout.",
+  "novelty": "First Schwinger-Dyson, loop-equation, Makeenko-Migdal, susceptibility or specific-heat statement on this track: checked live 2026-12-15 against all 90 open and merged yang-mills PRs, the research tree (119 paths), changelog, bricks, archive and milestones: loop equation, schwinger-dyson, makeenko-migdal, susceptibility, specific heat, free energy convexity, fluctuation response, covariance identity, coupling derivative and variance identity return zero title/tree/search hits, slug zero. Adjacent credited work read and distinguished: pr-89 (strong-coupling surface expansion) evaluates the partition sum and Wilson numerator as spanning-surface sums in t = tanh beta with an area-law bound, with no coupling derivative, covariance or convexity; pr-85 (Wegner duality) states dual Ising sums and the coupling transform, no derivative identity; pr-41 constructs finite-group Gibbs states with Elitzur/centre invariance, no response function; pr-42 evaluates finite-abelian 2D Wilson loops in closed form, no loop equation. This is the coupling-response kernel itself, on an arbitrary finite cell complex at any real coupling: the plaquette-insertion covariance form of the loop equation, free-energy convexity and the variance identity that susceptibility, specific-heat and phase-transition diagnostics build on. Figure searches for the anchor count (37,550 / 37550 / 37 550) and canonical size (23,982 / 23982 / 23 982) return nothing on this ground except spaced-form tokenisation hits on pr-37/pr-23. No priority for the Schwinger-Dyson equations themselves is claimed; the contribution is the exact finite bundle formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRev.75.1736",
+      "relationship": "Schwinger 1949, quantum electrodynamics and the Schwinger-Dyson equations; classical prior art, formalized here for finite Z/2 lattice gauge theory, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0370-2693(80)90342-8",
+      "relationship": "Makeenko and Migdal 1980, loop equations for Wilson loops; classical prior art for the plaquette-insertion form stated here in finite volume."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge theory; classical source for link variables, plaquette holonomies and the Wilson weight differentiated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited strong-coupling surface expansion; surface sums and area-law bound, no coupling derivative or covariance identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states, Elitzur and centre invariance; constructs the Gibbs measure, no response function."
+    }
+  ],
+  "research_direction": "Lattice Schwinger-Dyson equations: plaquette-insertion covariance, free-energy convexity, variance and specific heat for Wilson weights",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0370-2693(80)90342-8",
+        "title": "Quantum chromodynamics as dynamics of loops",
+        "authors": [
+          "Yu. M. Makeenko",
+          "A. A. Migdal"
+        ],
+        "relationship": "Classical source for Wilson loop equations, formalized here as an exact finite-volume plaquette-insertion covariance identity for Z/2 lattice gauge theory.",
+        "priority_evidence": "1980 Physics Letters B publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited surface-expansion ground on this track, distinguished in the novelty field; its partition and Wilson surface sums were used as the exact anchor for this build.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "We audited all 90 open and merged yang-mills PRs, the research tree (119 paths), changelog, bricks, archive and milestones on 2026-12-15 and found the coupling-response sector untouched: zero hits for loop equation, schwinger-dyson, makeenko-migdal, susceptibility, specific heat, fluctuation response and covariance identity, while credited pr-89 evaluates surface sums, pr-85 states duality, pr-41 constructs Gibbs states and pr-42 evaluates 2D Wilson loops, none with a coupling derivative. The statement contains link configurations, plaquette holonomies, the Wilson loop, the Wilson weight, the partition sum and Gibbs expectation themselves. Verified in exact rational arithmetic before proving: 37,550 counted checks, zero mismatches, on the 2D torus at L=2, the cube and three abstract complexes, at ten couplings q = exp(beta) including below and above one, covering the free-energy derivative, loop and plaquette covariance sums term by term, the variance identity and bounds, and validated against the credited pr-89 spanning-surface sums for the partition sum and Wilson expectation at every coupling. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-schwinger-dyson-loop-equations.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-schwinger-dyson-loop-equations.json --lean. The selected theorem is SchwingerDyson.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Schwinger-Dyson and Makeenko-Migdal equations are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Z/2 gauge group only, on a finite abstract cell complex: plaquette boundaries are supplied as link finsets, not constructed for a concrete 4D torus, and no Bianchi structure is assumed or needed. The loop equation is the coupling-derivative (plaquette-insertion covariance) form in finite volume; the continuum Makeenko-Migdal area-derivative form, large-N factorisation, infinite-volume limits, susceptibility critical exponents, a phase-transition or mass-gap consequence are not proved. The variance bound |P|^2 and loop-equation bound 2|P| are crude volume bounds, not sharp. Nonabelian response functions need character and Haar data not stated here."
+}
