@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact parallel tempering replica exchange: detailed balance, Gibbs stationarity, sharp acceptance threshold and penalty",
+  "claim": "Kernel-verified Lean: Gibbs weight exp(-b s) for Wilson-action configurations, replica pair product weight, swap ratio, acceptance min 1 ratio. For b1<b2, actions >=0 proves exact ratio identity, detailed balance of swap flux (Gibbs-stationary replica exchange), orbit stationarity, 0<accept<=1, exact threshold accept=1 iff sx<=sy (hotter replica holds lower action), exact penalty exp(-(b2-b1)(sx-sy)) in unfavourable ordering, quantitative lower bound exp(-(b2-b1)|sx-sy|), equal actions always swap. Lean 4.36 clean axioms allowed export 953,379 nodes.",
+  "novelty": "Tempering/worm/wolff/multihit/reweight counts 0 in 111 merged records, no open tempering titles; over-relaxation/HMC already present avoided. First formalization standard lattice technique, pattern of credited #168/#169/#174. Classical Swendsen-Wang/Geyer parallel tempering, formalization credit, dependencies [].",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Parallel_tempering",
+      "relationship": "Classical replica exchange; exact detailed balance/threshold formalized. No priority claimed."
+    }
+  ],
+  "research_direction": "Parallel tempering: replica exchange detailed balance and acceptance",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Parallel_tempering",
+        "title": "Parallel tempering",
+        "authors": [
+          "Swendsen-Wang",
+          "Geyer"
+        ],
+        "relationship": "Classical technique formalized.",
+        "priority_evidence": "Swendsen and Wang 1986 replica Monte Carlo; Geyer 1991 Markov chain Monte Carlo maximum likelihood / parallel tempering. Classical technique, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Tempering 0/111 merged. Export 953,379."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-tempering-exact.json",
+    "reproduce": "Trusted check; local lean clean trust0, axioms allowed, export 953,379<2M."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "AI-assisted (Muse) under account holder. Classical PT, no discovery."
+  },
+  "limitations": "Replica pair with Wilson actions as inputs; no mixing-time/continuum/mass-gap claim. Formalization only."
+}
