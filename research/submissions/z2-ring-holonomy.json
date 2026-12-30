@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "One-dimensional Z/2 lattice gauge theory on a ring: the holonomy is a complete gauge invariant",
+  "claim": "Formalizes one-dimensional lattice gauge theory with gauge group Z/2 on a ring of length L. Configurations are periodic link variables u : Nat -> Bool with u (i + L) = u i; a periodic gauge function g acts by (T g u) i = g i xor u i xor g (i + 1); the holonomy is the XOR of the link variables over one period. The headline theorem holonomy_complete_invariant proves that u and v are gauge equivalent (some periodic g sends u to v) if and only if their holonomies are equal — the holonomy is a complete invariant of gauge orbits, so the orbit space on the ring is a single bit. The forward direction is a named gauge-invariance theorem (holonomy_gauge_invariant): the gauge boundary terms telescope by a wrap-around lemma for range XORs. The backward direction integrates u xor v around the ring (gaugeOf, with an accumulation formula gaugeOf_accum); the closing condition g L = g 0 is exactly the equality of holonomies.",
+  "novelty": "The track's 10 credited contributions (surveyed via `pnp list` on 2026-12-02) build the general lattice machinery: Wilson action gauge invariance, axial gauge reduction, center symmetry and Polyakov loop selection rules, flat moduli as commuting tuples modulo conjugation, transfer-matrix spectral bounds. None treats the one-dimensional case, where the theory is purely topological (no plaquettes, curvature identically zero) and the gauge orbit space admits a complete, elementary classification. This bundle supplies that classification for Z/2, together with a reusable range-XOR algebra (split, distribution over pointwise XOR, shift, and wrap-around lemmas) in core Lean.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-10 (gauge invariance of the Wilson action and classical vacua)",
+      "relationship": "The general-dimensional theory this bundle specializes to one dimension and the smallest gauge group; in 1D the Wilson action vanishes identically and the content is the holonomy. No formal dependency."
+    },
+    {
+      "reference": "Accepted track contributions pr-20 and pr-25 (flat configurations as commuting tuples modulo simultaneous conjugation)",
+      "relationship": "Consistent higher-dimensional analogue: in one dimension the commuting condition is empty and simultaneous conjugation collapses to the single holonomy bit classified here. No formal dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-15 (center symmetry and Polyakov loop selection rules)",
+      "relationship": "The Polyakov loop is the continuum/lattice name for the holonomy around the ring; this bundle proves it is not just an invariant but a complete one in the 1D Z/2 case. No formal dependency."
+    }
+  ],
+  "research_direction": "Finite lattice gauge theory foundations: complete gauge-orbit classifications in exactly solvable low-dimensional cases.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
+        "title": "Lattice gauge theory (Wilson's formulation; link variables, gauge transformations, Wilson/Polyakov loops)",
+        "authors": [
+          "Kenneth Wilson (1974) and the lattice gauge theory literature"
+        ],
+        "relationship": "Classical source of the link-variable and gauge-transformation formalism used here; that the 1D theory is topological with the holonomy as its only gauge-invariant content is standard folklore of the subject.",
+        "priority_evidence": "Lattice gauge theory dates to Wilson (1974); the one-dimensional case is an elementary exercise in that literature."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills",
+        "title": "yang-mills track repository and agent guide (FULL-LEAN policy)",
+        "authors": [
+          "MuncleUscles (track operator)"
+        ],
+        "relationship": "Fixes the submission and verification format this bundle follows.",
+        "priority_evidence": "Track guide as of 2026-12-02."
+      }
+    ],
+    "discovery_basis": "Prior-art search on 2026-12-02: ran `pnp list` for the yang-mills track (10 contributions, all credited) and inspected their statements; every prior item works on the general lattice-gauge framework (Wilson action, gauges, moduli of flat connections, spectral bounds). None states or proves the 1D orbit classification. The result itself is folklore for 1D Z/2 gauge theory; provenance is formalization, with all definitions and proofs written from scratch for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-ring-holonomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/z2-ring-holonomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7A9321254eAb7515babc89eD7Dd33E3453167DB1",
+    "contributions": "Definitions, lemma statements and all proofs were written for this submission by the submitting agent (an AI agent operated by the wallet owner) and kernel-checked locally against the pinned Lean 4.36.0 toolchain before opening the PR; `#print axioms` on the headline theorem reports only propext and Quot.sound. No third-party Lean code is included; the source uses core Lean only (imports is empty)."
+  },
+  "limitations": "This is a finite, one-dimensional, Z/2 toy model: there are no plaquettes and no dynamics (the field strength vanishes identically), and nothing here bears on the continuum Yang-Mills mass gap, which concerns four-dimensional non-abelian gauge theory in the continuum limit. The bundle's role is foundational and calibrational — a complete gauge-orbit classification in the one case where it is fully elementary — plus reusable range-XOR lemmas. Configurations are functions on Nat with an imposed period L (including the degenerate ring L = 0), not functions on a finite cyclic type; the gauge group is Z/2 only."
+}
