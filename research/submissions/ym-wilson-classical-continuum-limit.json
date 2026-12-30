@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Classical continuum limit of pr-10's Wilson action for U(n): with Cayley links of a smooth field it is the Yang-Mills Riemann sum up to O(a) per volume",
+  "claim": "Let a > 0, aM <= 1, and let A_mu : R^d -> M_n(C) be anti-Hermitian with entrywise l1 norm n1 A <= M, with derivative data D mu nu (standing for d_mu A_nu), n1 D <= M^2 and Taylor remainder n1(A_nu(y + a e_mu) - A_nu(y) - a D mu nu y) <= M^3 a^2, periodic under y -> y + aL e_nu. For every group G, unitary representation rho (pr-10's IsUnitaryRep) and pr-10 link configuration U on the L^d torus whose links are the Cayley transforms of (a/2) A_mu at the lattice points pt a x = a x, i.e. (1 - (a/2)A_mu(ax)) rho(U x mu) = 1 + (a/2)A_mu(ax), CL.result proves |wilsonAction rho U - sum_x sum_{mu<nu} (a^4/2) fsq(F_mu nu(ax))| <= 24000 (aM)^5 d^2 L^d, where F_mu nu = D mu nu - D nu mu + [A_mu, A_nu] is the field strength and fsq F = sum |F_ij|^2 = tr F*F. In d = 4 the bound is 24000 d^2 M^5 a (aL)^4: for fixed M the Wilson action differs from the Riemann sum of the Yang-Mills action 1/2 int tr F*F by O(a) times the physical volume. Proof steps (lemmas): ce, a link with (1 - Z)V = 1 + Z is 1 + 2Z + 2Z^2 + O(4 n1(Z)^3); pm, the plaquette is 1 + a^2 F + O(214 (aM)^3) (second-order product expansions, recentred so the first-order terms cancel); we, from pr-10's 2 wilsonWeight = frobDistSq, |wilsonWeight P - (c^2/2) fsq F| <= c n1(F) e + e^2/2 when n1(P - 1 - cF) <= e.",
+  "novelty": "First record relating pr-10's lattice action to a continuum connection. pr-10 (credited 400) states as its limitation '...and no continuum limit, so it does not address the existence or mass-gap parts of the Clay problem'; its judge: 'No quantum measure, continuum construction, correlation decay or positive mass gap is established'; 13 later verdicts say 'no continuum limit' verbatim. This addresses the classical (tree-level) part of that gap, not the quantum continuum limit: the naive continuum limit of the Wilson action with explicit constants, where the link, plaquette and weight expansions are proved and only first-order smoothness of A is assumed. Honest scope: the result is Wilson's (1974); the contribution is the formal statement on the credited model with explicit O(a) error. Search of all 151 PRs (2026-12-25): no record mentions lattice spacing, field strength, Riemann sums or a continuum limit other than as a limitation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited Wilson lattice action (pr-10): Site, e, LinkConfig, plaquette, wilsonWeight, wilsonAction, IsUnitaryRep, frobDistSq. Imported dependency; result clause 3 (2 wilsonWeight = frobDistSq) is used."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson (1974): lattice action and its naive continuum limit, here formalised with explicit error."
+    }
+  ],
+  "research_direction": "Continuum limit: classical limit of the Wilson lattice action",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Defines the lattice action whose classical continuum limit is formalised.",
+        "priority_evidence": "Phys. Rev. D 10 (1974)."
+      }
+    ],
+    "discovery_basis": "pr-10's limitation and verdict name the missing continuum limit. Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-wilson-classical-continuum-limit.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-wilson-classical-continuum-limit.json --lean (dependency pr-10 fetched by exact bundle hash). Theorem CL.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-10-51d3068eb273-4b9f0e7dcbd1",
+      "use": "Contribution.result is cited first in the root proof; its clause 3 (2 wilsonWeight = frobDistSq for unitary matrices) turns the plaquette expansion into the weight estimate; plaquette, wilsonAction, IsUnitaryRep and LinkConfig are its definitions.",
+      "importance": "Essential: the statement is about pr-10's action and the weight identity is its theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the expansion lemmas, the error constants, the Lean code and this record. No third-party code was copied."
+  },
+  "limitations": "Classical only: no quantum measure, no renormalisation, no mass gap or Clay claim. Links are Cayley transforms, which are unitary but in general not of determinant 1, so SU(n) links (and exp(aA)) are not covered. Smoothness is given as data, a first-order Taylor bound with derivative matrices D, since pr-10's imports have no calculus; D is not proved to be the derivative; by the theorem itself, any two D satisfying the hypothesis give sums within twice the bound. The Riemann sum is not shown to converge to the integral. The constants 214 and 24000 are far from optimal: the bound is below the leading term only for aM below about 10^-4."
+}
