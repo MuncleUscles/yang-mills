@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Faddeev-Popov gauge fixing with Haar measure for every compact group: any leaf-ordered forest, and a maximal tree of the periodic lattice (comb and axial gauge)",
+  "claim": "Theorem HFP.result, Mathlib only, no dependency. A graph has a finite link set E, sites S and source and target maps s, t; a link field is U : E -> G, a gauge transformation g : S -> G acts by (g.U)_l = g(s l) U_l g(t l)^-1, pm m is the product of m over the links, and fix T U sets every link of T to 1. G is any group with a measurable structure and measurable multiplication, m any left and right invariant probability measure (the Haar measure of a compact group, e.g. U(1), SU(N)). Leaf s t T r v (a forest in leaf order): every link l of T has a pendant endpoint v l, different from its other endpoint, that no other link of T of rank r at most r l touches. (1) Every gauge transformation preserves pm m. (2) Faddeev-Popov identity: for every such T and every measurable gauge-invariant F >= 0, the integral of F against pm m equals the integral of F o fix T (Lebesgue integrals with values in [0, inf]). (3) On the periodic lattice (Z/LZ)^d, L >= 2, with links (x, mu) from x to x + e mu, for every direction tau the set Tr = Cb u Ax is such a forest and its pendant-vertex map is a bijection from Tr onto the sites other than 0, so Tr is a maximal tree (L^d - 1 links). Ax: the tau-links off the last slice x_tau = L - 1 (axial gauge). Cb: a comb of the slice x_tau = 0, the i-links (i != tau) with x_j = 0 for j > i, j != tau, off x_i = L - 1. (4) For every class function f, the lattice action Sf = sum_x sum_(mu<nu) f(U_p), every weight Phi with Phi(Sf) measurable and every measurable gauge-invariant O >= 0: the integral of O Phi(Sf) is unchanged when U is replaced by fix Tr U, and by fix Ax U. So Haar-Wilson integrals and Gibbs expectations (their ratios) of gauge-invariant observables may be computed with every link of a maximal tree, or every axial link, set to 1. Proof: sorting T by rank gives, for every field y, a gauge transformation g with g.y = 1 on T, built from the links of T only. Split the links into T and its complement with lmarginal_union (Tonelli for product measures). On each fibre g multiplies every remaining link by constants on the left and the right, which preserves their product measure by bi-invariance, and F(U) = F(g.U); no induction over integrals is needed. For (3) the rank sum_j val(x_j) rises by exactly one along every tree link, and a site of the slice x_tau = 0 is the target of the comb link at its largest nonzero coordinate.",
+  "novelty": "Closes a gap named in four credited records of other wallets and in our #155. #12 (axial gauge): \"It does not prove the Faddeev–Popov identity for the Haar/Wilson measure (Fubini and Haar invariance are not formalized)\"; \"Gauge fixing of spatial links (a full maximal-tree gauge) and the residual τ-independent gauge freedom are not treated\". #78 (comb gauge): \"on the torus a maximal tree leaves Polyakov-loop data, which is not treated here. No Faddeev-Popov identity, Haar measure\". #103 and #123 (finite-group tree identities): \"Finite group with counting measure only: no Haar measure on SU(N)\"; #123 also \"nor is a concrete lattice tree beyond the three-site path anchor\". Our #155: \"trees of paths that share sites (full axial or maximal-tree gauge fixing) are not covered\". New: the measure identity for every bi-invariant probability measure and every forest given in leaf order, and an explicit maximal tree of the periodic lattice. The LGT library (mrdouglasny/LGT) states faddeevPopov only as a pass-through on its hypothesis hFP. Our #182 (credited) fixes the axial gauge (a maximal tree) of the 2D torus at link level for finite groups with counting sums; here any compact group with Haar measure, any forest, every d. Clause (1) is not new: our #155 proves it in its file and open #151 states it. Shared code, disclosed: of our 188 code lines (25 characters or more), 2 are pr-10's definition lines of Site and e, restated word for word, and 1 is pr-10's rewriting line in the plaquette covariance lemma; no other line is shared, nothing is imported, none is in our records. Text search of the 118 records, the 36 open heads with records, the older open heads and rejected titles on 30 December 2026 (Faddeev, gauge fixing, maximal tree, spanning tree, axial, temporal, comb, forest): every match was read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/12",
+      "relationship": "Another wallet, credited: axial gauge at configuration level; names the Haar Faddeev-Popov identity and the maximal-tree gauge as not done. Its Site and e lines follow pr-10, nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/78",
+      "relationship": "Another wallet, credited: comb gauge on the open quadrant lattice; no torus, no Haar measure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/103",
+      "relationship": "Another wallet, credited: Faddeev-Popov identity for finite groups with counting measure in star variables."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/123",
+      "relationship": "Another wallet, credited: the finite-group identity on an abstract rooted spanning tree; no Haar measure, no concrete lattice tree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/155",
+      "relationship": "Ours, credited: Elitzur's theorem with Haar measure for families of paths with separate start sites; it proves clause (1) inside its file and names tree gauge fixing as not covered."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/151",
+      "relationship": "Another wallet, open, no verdict on 30 Dec 2026: centre twists and, for right-invariant m, gauge transformations preserve the Haar product measure (our clause 1); no gauge fixing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/182",
+      "relationship": "Ours, credited: axial gauge (a maximal tree) of the 2D torus at link level, finite groups with counting sums; here Haar measure on any compact group, any forest, every d."
+    }
+  ],
+  "research_direction": "Gauge fixing with Haar measure: tree and axial gauges for lattice Yang-Mills integrals with compact gauge groups",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.15.1128",
+        "title": "Gauge fixing, the transfer matrix, and confinement on a lattice",
+        "authors": [
+          "Michael Creutz"
+        ],
+        "relationship": "Classical maximal-tree and axial gauge fixing of lattice gauge theory with Haar measure, formalised here.",
+        "priority_evidence": "Phys. Rev. D 15 (1977) 1128; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in the limitations of credited #12, #78, #103, #123 and our #155. Search as in the novelty field; every match was read. Mathlib fc4f59e5 has no gauge-fixing identity; in the LGT library (mrdouglasny/LGT) it is a hypothesis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/haar-gauge-fixing-forests-maximal-tree-torus.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/haar-gauge-fixing-forests-maximal-tree-torus.json --lean. Theorem HFP.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical (Creutz 1977); no priority is claimed."
+  },
+  "limitations": "Bi-invariance of m is a hypothesis: it holds for the Haar measure of every compact group (unimodularity), which is not proved here. Measurable multiplication is assumed; no topology is used. Integrals are Lebesgue integrals of functions with values in [0, inf]: signed or complex observables need a split into parts, and the ratio form of Gibbs expectations is a corollary, not a clause. In (2) the forest enters through a leaf order (rank and pendant endpoint); that every forest of a finite graph has one is standard and not formalised, but (3) supplies it for the explicit maximal tree of the periodic lattice. The residual gauge freedom (constant after Tr; time-independent after Ax), the identification of the remaining links with Polyakov loops, Gribov questions and the Faddeev-Popov determinant (trivial for tree gauges) are not treated. Finite volume only: no infinite-volume or continuum limit, no mass gap, no Clay claim. The mathematics is classical (Creutz 1977); no priority is claimed; the source was not re-read."
+}
