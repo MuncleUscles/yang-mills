@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-183-47904e983e81-cb14f3519538",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-182-4e71ce78b6b9-339a07ca1263",
+            "points": "33",
+            "reason": "Concrete proof-body reuse exceeds citation or import: the downstream proof applies the earlier torus partition formula for its first clause; its observable gauge reduction uses the earlier gauge-transformation equivalence, plaquette covariance, axial-gauge fixing and fibre-counting result; its gluing proof also uses the earlier path, convolution and chain-splitting lemmas. Replacing these artifacts would require rebuilding meaningful formal infrastructure. However, this is reusable formalization of classical mathematics, supporting modest infrastructure impact rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "The earlier artifact supplies a complete standalone partition-function and Polyakov-loop development; the downstream result adds rectangular-loop gluing and quantitative limiting estimates, so the evidence supports meaningful extension rather than merely artificial splitting or duplication. The dependency is one-way, with no demonstrated circular attribution. Award one band only: 33 points from the existing 100-point reserve, returning 67 to the downstream contributor. The 400-point upfront payout and fixed 500-point total remain unchanged; no recursive propagation occurs. Identity and account arrangements do not affect this assessment."
+      },
       "dependencies": [
         "pr-182-4e71ce78b6b9-339a07ca1263"
       ],
       "report": "reports/pr-183-47904e983e81-cb14f3519538.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/52732907282",
-      "updatedAt": "2026-12-30T11:07:37.898Z",
+      "updatedAt": "2026-12-30T11:07:44.320Z",
       "commentId": 8218222029,
       "needsResume": true
     },
