@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Spherical functions are complete for every finite group: one per conjugacy class, a basis of class functions, so the 2D genus-g law holds for every class weight",
+  "claim": "Theorem Comp.result, Mathlib only, no dependency, over every algebraically closed field K of characteristic 0 ([IsAlgClosed K] [CharZero K]) and every finite group G (nonabelian allowed). Definitions restated word for word: Sph phi (#124): phi 1 = 1 and sum_g phi(x g y g^-1) = |G| phi(x) phi(y); Cl u (#124): u(g x g^-1) = u(x); pr phi psi = sum_g phi(g) psi(g^-1), cm a b = a b a^-1 b^-1, cp w n the (n+1)-fold convolution power, hd f X = sum_(a,b) f(X [a,b]) one handle, tg g f = (hd^g f)(1) the reduced genus-g sum (#126). There is a finite set P of functions G -> K with: (1) phi in P iff Sph phi: the solutions are finitely many and P lists all of them; (2) |P| = the number of conjugacy classes of G; (3) each phi in P is a class function, pr phi phi != 0, and pr phi psi = 0 for phi != psi; (4) P is linearly independent; (5) completeness: every class function u satisfies u(x) = sum_(phi in P) pr u phi / pr phi phi * phi(x); (6) Plancherel: sum_(phi in P) 1 / pr phi phi = 1; (7) for every class u and phi in P: sum_b u(b) phi(b^-1 x) = pr u phi * phi(x); (8) for EVERY class weight w and all n, g: tg g (cp w n) = sum_(phi in P) (pr w phi)^(n+1) (|G| pr phi phi)^g / pr phi phi, the reduced genus-g partition function with N = n+1 plaquettes (g = 1: the torus |G| sum lambda^N, lambda = pr w phi). Proof, from Sph alone, no representation theory: the class sums act on functions by commuting convolution matrices; Cayley-Hamilton and a root of a monic polynomial give an eigenvector inside every invariant set, Finset induction a common one, and a nonzero class common eigenvector m gives the solution m / m(1). |G| phi(y) is a root of a characteristic polynomial, so the solutions are finite. pr phi phi != 0 because otherwise the matrix phi(x^-1 z) squares to 0 while its trace is |G|. For a class u the remainder u - sum (pr u phi / pr phi phi) phi is class and orthogonal to every solution; if nonzero it would contain a solution orthogonal to itself. The indicator of 1 gives (6) and, through the commuting-pair count |G| #classes (Mathlib), (2); (8) follows since handles and convolution act diagonally on P.",
+  "novelty": "Closes the completeness gap named in four credited records of another wallet. #124: \"that the solutions of Sph are exactly the normalised irreducible characters is not formalised, and neither is the completeness of characters. So there is no torus or general partition-function expansion\"; #126: \"Completeness (that the solutions span the class functions) is not proved, so the expansion is not shown for an arbitrary class weight\", also \"pr phi phi != 0 is not proved for a general solution\" and \"N = 0 (counting commuting pairs) needs completeness\"; #135 \"takes Sph as a hypothesis (that its solutions are the normalised irreducible characters is not formalised, as in pr-124)\"; #128 (Sph as a hypothesis): \"their existence for a general G is not formalised\". Here the solutions exist, there are exactly #classes of them, they form an orthogonal basis of the class functions with explicit coefficients, pr phi phi != 0, and #126's torus and genus-g sums hold for every class weight with no span hypothesis; #108 (S3): \"does not state the general finite-group character formula\". New: the existence and count of the solutions and their completeness over every algebraically closed field of characteristic 0, by a common-eigenvector argument with no representation theory, Schur lemma or Peter-Weyl; Mathlib fc4f59e5 has character orthonormality but not completeness or the count. Shared code, disclosed: of our 262 code lines (25 characters or more), 9 are the definition lines of Sph, Cl (#124) and pr, cm, cp, hd, tg (#126), restated word for word; 1 is the statement of our lemma hds, #126's hd_sph identity, with our own proof; 3 are generic tactic or section lines; no proof line is copied, nothing is imported, none is in our records. Text search of the 117 records, the 35 open heads with records, the older open heads and rejected titles on 30 December 2026 (completeness, spherical function, irreducible character, conjugacy classes, Mednykh, Plancherel, genus-g): every match was read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/126",
+      "relationship": "Another wallet, credited: orthogonality of spherical functions and torus and genus-g sums on their span; names completeness and pr phi phi != 0 as not proved. Its definitions pr, cm, cp, hd, tg are restated, nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Another wallet, credited: the equation Sph and the convolution lemma; names the completeness of characters as not formalised. Sph and Cl are restated, nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Another wallet, credited: window laws of the open 2D lattice; takes Sph as a hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Another wallet, credited: Wilson-loop states of the Kogut-Susskind Hamiltonian; Sph as a hypothesis, existence for a general G not formalised."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/108",
+      "relationship": "Another wallet, credited: S3 torus law from three eigenvalues; the general finite-group formula is not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/150",
+      "relationship": "Another wallet, open, no verdict on 30 Dec 2026: exact Polyakov-loop correlator on the 2D cylinder, Sph as a hypothesis; says correlators of other characters \"need completeness of the Sph solutions, which is not proved\". 2 generic lines (a section line and a tactic line) are shared, no proof line."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: character expansion of nonabelian lattice gauge theory on closed surfaces for every finite group",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solution of two-dimensional gauge theory on closed surfaces by the character expansion, whose completeness for finite groups is formalised here.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368; Frobenius 1896 and Mednykh 1978 earlier; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in the limitations of credited #124, #126, #135 and #128. Search as in the novelty field; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT) were searched: no completeness of characters or spherical functions there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/spherical-functions-complete-every-finite-group.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/spherical-functions-complete-every-finite-group.json --lean. Theorem Comp.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical (Frobenius 1896); no priority is claimed."
+  },
+  "limitations": "The solutions of Sph are not identified with the normalised irreducible characters of representations: no representation is built and Mathlib's FDRep characters are not used, so pr phi phi = |G|/d^2, integrality and Schur orthogonality in the d-form are remarks, not formalised. K must be algebraically closed of characteristic 0 (over Q the count fails, e.g. Z/3); the clauses hold for every such K, not only for C. The genus-g sums are #126's reduced sums over the cycle holonomies: the link-level gauge fixing of a lattice surface of genus g and its free-link and gauge-volume prefactors are not formalised here; N >= 1 plaquettes in (8). Finite groups with counting measure, two dimensions: no Haar measure on SU(N), no continuum or infinite-volume limit, no mass gap or Clay claim; in d >= 3 plaquettes do not factor. The mathematics is classical (Frobenius 1896; Mednykh 1978; Witten 1991, 1992); no priority is claimed; the sources were not re-read."
+}
