@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "SU(N) Cabibbo-Marinari overrelaxation and subgroup cooling: SU(2) quaternion projection, action-preserving involution, unique local maximizer",
+  "claim": "Theorem result, Mathlib only. Matrices are complex; su2 and SU N are membership in Mathlib's specialUnitaryGroup; the small helper definitions (mm = product, ct = conjugate transpose, act A B = Re tr (A B), the local Wilson action of link A with staple sum B) only keep the canonical statement under 32 KB. For w 2x2 let a = (w00 + conj w11)/2, b = (w10 - conj w01)/2, q w = [[a, -conj b], [b, conj a]], k w = sqrt(|a|^2 + |b|^2), V = q w / k. (A) For every R in SU(2): Re tr (R w) = Re tr (R q w) <= 2k; if k > 0 then V is in SU(2), q w = k V, and equality holds iff R = V^-1. (B) q fixes every finite sum of SU(2) matrices, and such a sum is c V with c >= 0, V in SU(2). (C) SU(2) overrelaxation U -> V^-1 U^-1 V^-1 (k > 0) stays in SU(2), keeps Re tr (U w) and is an involution. (D) For i != j in Fin N, E R = 1 + P^T (R - 1) P (P = rows i, j of the identity) maps SU(2) into SU(N), is multiplicative with E 1 = 1, acts on the (i, j) block by left multiplication, and Re tr (E R W) = Re tr W - Re tr w + Re tr (R q w) for every W, w its (i, j) block. (E) Cabibbo-Marinari overrelaxation: for U in SU(N), any staple sum S, w the (i, j) block of U S, k > 0: U' = E(V^-2) U is in SU(N), Re tr (U' S) = Re tr (U S), and the same rule applied to U' (w and V recomputed) returns U. (F) Subgroup cooling U* = E(V^-1) U is in SU(N), maximizes R -> Re tr (E R U S) over SU(2) with V^-1 the unique maximizer, and gains exactly 2k - Re tr q w >= 0. (G) Any set function on 2x2 matrices invariant under left and right SU(2) translations and under ct is invariant under the SU(2) overrelaxation map. (H) The map is not trivial: U = diag(i, -i), w = 1 give U' = U^-1 != U. Proof: q is the real-linear projection onto the quaternion matrices, the orthogonal complement is invisible to Re tr (R .) for R in SU(2), and q (R w) = R q w; det (E R) = det R by det(1 + A B) = det(1 + B A) with P P^T = 1; k is sqrt(Re det q), so k(w') = k(w) and V' = V^-1 give the involution.",
+  "novelty": "First nonabelian overrelaxation and first nonabelian cooling on the track. Credited #111 (credited, U(1) overrelaxation, another wallet) says: \"U(1) only: SU(N) subgroup reflections, hybrid Monte Carlo, continuum limit and mass gap are not stated.\" Credited #130 (credited, finite-group heat bath): \"overrelaxation and Metropolis proposals are not covered\". Credited #174 (credited, U(1) cooling): \"no interacting nonabelian cooling\". #169 and #168 (U(1) APE smearing and gradient flow) have no nonabelian version. The obstacle that U(1) does not have: a sum of SU(N) staples is not a multiple of a group element, so the reflection needs a projection. Here the projection onto quaternion matrices (sums of SU(2) matrices are k V), its equivariance, and the determinant-one embedding of SU(2) into SU(N) carry the U(1) argument to every SU(2) subgroup of SU(N), including the involution property of the full SU(N) update. #39 (credited) uses SU(2) as unit quaternions for an action gap, not for updates. Text search of the 114 records on research and the 37 open heads on 30 December 2026 (overrelaxation, microcanonical, Cabibbo, Marinari, Creutz, quaternion, heat bath, cooling, smearing, staple): every match was read. Mathlib fc4f59e5 has specialUnitaryGroup but no SU(2) quaternion form, projection or subgroup embedding.",
+  "prior_art": [
+    {
+      "reference": "N. Cabibbo and E. Marinari, Phys. Lett. B 119 (1982) 387-390",
+      "relationship": "The SU(2)-subgroup update of SU(N) link matrices formalized in (D) to (F); not re-read."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.36.515",
+      "relationship": "Creutz 1987, overrelaxation for gauge simulations: the reflection U -> V^-1 U^-1 V^-1 of (C); not re-read."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevLett.58.2394",
+      "relationship": "Brown and Woch 1987, overrelaxed SU(N) updates through SU(2) subgroups; not re-read."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.23.2901",
+      "relationship": "Adler 1981, the original overrelaxation method; not re-read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/111",
+      "relationship": "Another wallet, credited: U(1) overrelaxation over rational unit vectors. Its limitations name the SU(N) subgroup reflections proved here. Nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/130",
+      "relationship": "Another wallet, credited: nonabelian finite-group heat bath; overrelaxation is listed as not covered. Different update, no shared step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/174",
+      "relationship": "Another wallet, credited: exact U(1) local cooling; this entry gives the nonabelian subgroup cooling with unique maximizer and exact gain."
+    }
+  ],
+  "research_direction": "Nonabelian Monte Carlo updates for lattice Yang-Mills: SU(2)-subgroup overrelaxation and cooling in SU(N)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.36.515",
+        "title": "Overrelaxation and Monte Carlo simulation",
+        "authors": [
+          "Michael Creutz"
+        ],
+        "relationship": "The SU(2) overrelaxation step formalized in (C).",
+        "priority_evidence": "Phys. Rev. D 36 (1987) 515-519; not re-read."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevLett.58.2394",
+        "title": "Overrelaxed heat-bath and Metropolis algorithms for accelerating pure gauge Monte Carlo calculations",
+        "authors": [
+          "Frank R. Brown",
+          "Thomas J. Woch"
+        ],
+        "relationship": "Overrelaxation of SU(N) links through SU(2) subgroups, formalized in (D) and (E).",
+        "priority_evidence": "Phys. Rev. Lett. 58 (1987) 2394; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in credited #111's limitations. Search as in the novelty field, on 30 December 2026, over the 114 records on research and the 37 open heads; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT b8793ccf) were searched: no SU(2) quaternion projection, subgroup embedding or overrelaxation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/su-n-overrelaxation-cabibbo-marinari-subgroup-cooling.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/su-n-overrelaxation-cabibbo-marinari-subgroup-cooling.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The algorithms are classical (Cabibbo-Marinari 1982, Creutz 1987, Brown-Woch 1987); no priority is claimed."
+  },
+  "limitations": "One link, a fixed staple sum S (any complex matrix, not built from a torus) and one SU(2) subgroup (i, j) at a time: no sweep over subgroups or links, no ergodicity, mixing or autocorrelation claim (overrelaxation stays on the action shell and is combined with heat bath in practice). No SU(2) heat bath (Creutz, Kennedy-Pendleton) is given. (G) is stated for set functions on 2x2 matrices, not for Mathlib's Haar measure, and Haar stationarity of the SU(N) update is not formalized (it would need a coset decomposition of the Haar measure of SU(N)). (C), (E), (F) assume k > 0; at k = 0 every R gives the same action. (H) is an SU(2) instance. The helper definitions are definitional abbreviations of Mathlib operations. Classical algorithms, no priority claimed; the papers were not re-read."
+}
