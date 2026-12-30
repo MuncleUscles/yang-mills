@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Minimal excitations in every dimension, any group: non-flat lattice gauge fields have >= 2(d-1) excited plaquettes for d >= 4, L >= 3; S >= 6 delta in 4D",
+  "claim": "MinExc.result, on credited pr-10's periodic lattice (Z/LZ)^d (Site, LinkConfig, plaquette, latticeAction), for every group G and every L >= 3, with Ex U the set of excited plaquettes (x, mu, nu), mu < nu, plaquette U x mu nu != 1 (counted by Set.ncard): (1) for d >= 2 and g != 1, a field equal to g on one link and 1 elsewhere has exactly 2(d-1) excited plaquettes; (2) for d >= 3, every non-flat field (some plaquette != 1) has at least 2d-3 excited plaquettes; (3) if moreover d >= 4 or L >= 4, it has at least 2(d-1), so the minimum is exactly 2(d-1) for every nontrivial group, abelian or not; (4) in the same range, every weight f >= 0 with f(g) >= delta >= 0 for g != 1 gives latticeAction f U >= 2(d-1) delta for every non-flat U (6 delta in d = 4). So pr-55's nonabelian L = 3 exception (3 excited plaquettes in d = 3) has no analogue for d >= 4. Proof. (a) pr-55's top_eq, stated for general d, gives the cube lemma: every elementary cube that contains an excited plaquette p contains a second one. (b) For each direction rho outside p's plane, the two cubes p x [0, +e_rho] and p x [0, -e_rho] give 2(d-2) cubes around p. Picking a second excited face in each is injective for L >= 3. This is shown with a level invariant: the coordinates a face reaches in direction rho. A face of the rho-cubes other than p reaches x_rho + 1 or x_rho - 1, while a cube of another direction reaches only x_rho there. Hence |Ex| >= 2d-3. (c) If |Ex| = 2d-3, the injection built at any excited face q is a bijection onto Ex minus q, so every two excited faces share a cube. The faces picked in the +e_rho and -e_rho cubes of p reach rho-levels x_rho + 1 and x_rho - 1. These fit in one cube's two levels {c, c+1} only if 3 = 0 in Z/L, i.e. L = 3. Then the + face is the parallel face p + e_rho. For d >= 4 a second direction sigma gives p + e_rho and p + e_sigma, and these share no cube. (d) The single-link field is counted directly, and the action bound sums f over Ex.",
+  "novelty": "Closes the gap named in credited pr-55's limitations (MuncleUscles, 600): 'Only d = 3 (and the 2D facts); higher d is not treated (there the abelian minimum would be 2(d−1))'. Here the minimum 2(d-1) is proved for every group, abelian or not, for all d >= 4 at L >= 3 (for d = 3 the statement recovers pr-55's bounds, 3 at L >= 3 and 4 at L >= 4, by the new argument; that case is pr-55's and is not claimed). That includes the four-dimensional bound S >= 6 delta off the flat set; the 3D follow-ups #59 and #60 give no such estimate (#60 verdict: 'No continuum construction, four-dimensional estimate, or quantum Yang–Mills mass gap follows'). New argument: pr-55's counting is written for d = 3, with faces indexed by their normal in Fin 3 and the cube-adjacency equations e_i + e_j = e_k, e_i + e_j + e_k = 0 worked out for three normals. This record replaces it by three steps that work in every d: the 2(d-2)-cube injection; the observation that equality turns the injection into a bijection, so every two excited faces share a cube; and a level-set argument that rules this out. The last step also shows that pr-55's L = 3 nonabelian 3-plaquette column has no analogue in d >= 4. Reused from pr-55's bundle: top_eq, conj_eq_one, e_apply, e_ne_zero, one_ne, two_ne, three_ne. PlaqGap.result is cited first in the root proof. Not claimed (as pr-55 already credits): Batrouni's nonabelian Bianchi constraint, and the abelian folklore that the cheapest excitation is one flipped link with 2(d-1) plaquettes. Search of all 147 yang-mills PRs (2026-12-24): #55, #59 and #60 treat d = 3 only, and no record counts excited plaquettes in d >= 4.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/55",
+      "relationship": "Credited minimal excitations in d = 3 (pr-55). Imported dependency: PlaqGap.result is cited first; top_eq, conj_eq_one, e_apply, e_ne_zero, one_ne, two_ne, three_ne are used. Its named higher-d gap is closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited Wilson lattice action (pr-10): Site, e, LinkConfig, plaquette, plaquette_swap, plaquette_self, latticeAction; in the closure through pr-55."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/59",
+      "relationship": "Credited classification of four-plaquette supports in d = 3 on pr-55; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/60",
+      "relationship": "Credited first two support sizes in d = 3 on pr-55; not used."
+    },
+    {
+      "reference": "G. G. Batrouni, Plaquette formulation and the Bianchi identity for lattice gauge theories, Nucl. Phys. B 208 (1982) 467-483, https://doi.org/10.1016/0550-3213(82)90231-0",
+      "relationship": "Nonabelian Bianchi identity on elementary cubes, the source of the cube lemma (proved in pr-55)."
+    },
+    {
+      "reference": "J. B. Kogut, An introduction to lattice gauge theory and spin systems, Rev. Mod. Phys. 51 (1979) 659",
+      "relationship": "Abelian folklore: excitations are closed dual surfaces, cheapest = one flipped link. The bound here is for every group."
+    }
+  ],
+  "research_direction": "Lattice regularization route: exact combinatorial structure of the Wilson action near the flat set for arbitrary gauge groups, in the physical dimension",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/55",
+        "title": "Minimal excitations of 3D lattice gauge fields for every group",
+        "authors": [
+          "MuncleUscles (pr-55)"
+        ],
+        "relationship": "The d = 3 result and the cube lemma extended here.",
+        "priority_evidence": "Credited, yang-mills PR #55, December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0550-3213(82)90231-0",
+        "title": "Plaquette formulation and the Bianchi identity for lattice gauge theories",
+        "authors": [
+          "G. G. Batrouni"
+        ],
+        "relationship": "Nonabelian Bianchi constraint on elementary cubes behind the cube lemma.",
+        "priority_evidence": "Nuclear Physics B 208 (1982) 467-483."
+      }
+    ],
+    "discovery_basis": "pr-55's limitation names higher d as open. Working out the cube count around one excited plaquette in general d gave 2d-3, and the equality case forces all excited faces to share cubes pairwise, which the level invariant rules out for d >= 4. Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-minimal-excitation-all-d.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-minimal-excitation-all-d.json --lean (dependency pr-55 fetched by exact bundle hash, with its closure pr-10). Theorem MinExc.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-55-d7f94486e202-23b6e54096b9",
+      "use": "PlaqGap.result is cited first in the root proof; pr-55's cube lemma top_eq (with conj_eq_one) gives the cube step in every dimension, and its lattice lemmas e_apply, e_ne_zero, one_ne, two_ne, three_ne are used throughout.",
+      "importance": "Essential: the cube lemma is the local input of the counting argument, and the record extends pr-55's d = 3 result to every d."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the cube-counting argument for general d, the Lean code and this record. pr-55's cube lemma and lattice lemmas are imported with credit; no third-party code was copied."
+  },
+  "limitations": "Counts and a gap-weight bound only: no measure, transfer matrix, continuum limit or mass gap, and the Clay problem remains open. For d = 3 the bounds (3 at L >= 3, 4 at L >= 4) are pr-55's and are only recovered here; pr-55's abelian L = 3 value 4 and its nonabelian 3-plaquette column are not re-proved. L = 2 is excluded. Minimal supports in d >= 4 are not classified (the d >= 4 analogue of #59), and the next excitation numbers (the analogue of #60) are not treated. As in pr-55, the action bound uses only a gap delta of the weight away from 1; for continuous groups f(g) -> 0 as g -> 1, so delta = 0 and the bound is then vacuous."
+}
