@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "SU(2) hybrid Monte Carlo with matrix momenta: Cayley leapfrog in SU(2), su(N) force projection, exact reversibility and acceptance symmetry",
+  "claim": "Theorem result, Mathlib only. One link U with a fixed staple sum S (any complex matrix), coupling beta; su X means traceless anti-Hermitian, SU is Mathlib's specialUnitaryGroup; small helper definitions (mm, rs, rtr, act, two) only keep the canonical statement under 32 KB. Kinetic energy K(P) = -(1/2) Re tr(P P), H(U, P) = K(P) - beta Re tr(U S). Force TA M = (M - M^H)/2 - (tr((M - M^H)/2)/N) 1. Leapfrog with drift D: P1 = P - (h/2) beta TA(U S), U' = D(h P1) U, P' = P1 - (h/2) beta TA(U' S); flipped step T(U, P) = (U', -P'). (1) The Cayley map cay X = (1 + X/2)(1 - X/2)^-1 sends su(2) into SU(2), keeps SU(2) under left multiplication, cay(-X) = (cay X)^-1, cay 0 = 1. (2) For every N and every complex M: TA M is in su(N); the gradient identity Re tr(X M) = Re tr(X TA M) for every X in su(N); TA X = X and K(X) >= 0 on su(N). (3) For every N and every drift D with D X in SU(N) and D(-X) D X = 1 on su(N), all h, beta, S and (U, P) in SU(N) x su(N): T(U, P) stays in SU(N) x su(N), T(T(U, P)) = (U, P), and the Metropolis acceptance a(x) = min(1, exp(H x - H(T x))) lies in (0, 1] with exp(-H x) a(x) = exp(-H(T x)) a(T x). (4) The same for SU(2) with D = cay, unconditionally. (5) If D 0 = 1, the unflipped leapfrog step with h = 0 is the identity; at beta = 0 or S = 0 the unflipped step leaves the momentum unchanged and H(T x) = H(x). (6) Existence clause: for SU(2) with D = cay some h, beta, S and (U, P) in SU(2) x su(2) have T moving the link, changing H, and raising Re tr(U S). The proof's witness is U = 1, P = 0, S = diag(i, -i), h = 2, beta = 1: the link goes to diag(-i, i), H from 0 to -1, and Re tr(U S) from 0 to 2. The sign of the kick (minus) is the one of Hamilton's equations for U' = D(h P) U; the witness shows the flow increases Re tr(U S).",
+  "novelty": "First nonabelian hybrid Monte Carlo on the track. Credited #112 (credited, another wallet, U(1) Cayley leapfrog) says: \"U(1) only: SU(N) HMC with matrix momenta, pseudofermions, continuum limit and mass gap are not stated.\" New here: matrix momenta in su(N); the force as the su(N) projection TA with the gradient identity for every N, which is what makes TA the derivative of the Wilson action along su(N); the Cayley drift in SU(2) (determinant one holds for N = 2 only); and link membership, exact reversibility and the acceptance symmetry for every N and every drift with the two group properties. Our #178 (credited) is a different update (microcanonical overrelaxation through SU(2) subgroups); nothing is imported, and the line check finds only four helper definitions (MN, SU, mm, rtr) and two tactic lines in common with it. Text search of the 119 records on research and the 36 open heads on 30 December 2026 (HMC, hybrid Monte Carlo, leapfrog, molecular dynamics, Cayley transform, matrix momenta): every match was read. Mathlib fc4f59e5 has the matrix exponential but no Cayley transform, su(N) projection or leapfrog.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0370-2693(87)91197-X",
+      "relationship": "Duane, Kennedy, Pendleton and Roweth 1987, hybrid Monte Carlo: the leapfrog-plus-Metropolis sampler formalized here for an SU(2) link with matrix momenta; not re-read."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1206.1901",
+      "relationship": "Neal 2011, MCMC using Hamiltonian dynamics: reversibility of the flipped leapfrog step and the Metropolis correction; not re-read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/112",
+      "relationship": "Another wallet, credited: U(1) HMC with a Cayley drift over rational unit vectors. Its limitations name the SU(N) HMC with matrix momenta begun here. Nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/178",
+      "relationship": "Ours, credited: SU(N) Cabibbo-Marinari overrelaxation and subgroup cooling, a different (microcanonical) update; only four helper definitions (MN, SU, mm, rtr) are the same, nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/111",
+      "relationship": "Another wallet, credited: U(1) overrelaxation; listed with HMC among the samplers of credited #90's limitations."
+    }
+  ],
+  "research_direction": "Nonabelian Monte Carlo updates for lattice Yang-Mills: hybrid Monte Carlo with su(N) momenta",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0370-2693(87)91197-X",
+        "title": "Hybrid Monte Carlo",
+        "authors": [
+          "S. Duane",
+          "A. D. Kennedy",
+          "B. J. Pendleton",
+          "D. Roweth"
+        ],
+        "relationship": "The HMC sampler whose leapfrog step, reversibility and Metropolis correction are formalized here for SU(2) links.",
+        "priority_evidence": "Phys. Lett. B 195 (1987) 216-222; not re-read."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1206.1901",
+        "title": "MCMC using Hamiltonian dynamics",
+        "authors": [
+          "Radford M. Neal"
+        ],
+        "relationship": "Reversibility of the momentum-flipped leapfrog step and the Metropolis acceptance for a deterministic involutive proposal.",
+        "priority_evidence": "arXiv:1206.1901, Handbook of Markov Chain Monte Carlo (2011); not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in credited #112's limitations. Search as in the novelty field, on 30 December 2026, over the 119 records on research and the 36 open heads; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT b8793ccf) were searched: no Cayley transform, su(N) force projection, leapfrog or HMC."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/su2-hmc-cayley-leapfrog-matrix-momenta.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/su2-hmc-cayley-leapfrog-matrix-momenta.json --lean. Theorem result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The algorithm is classical (Duane, Kennedy, Pendleton and Roweth 1987); no priority is claimed."
+  },
+  "limitations": "The concrete algorithm is SU(2): the Cayley map is not in SU(N) for N >= 3, and the exponential drift did not fit the 2,000,000-node bound (Matrix.exp_neg alone costs 1.8 million nodes; det(exp X) = exp(tr X) is not in Mathlib). For N >= 3 clauses (2) and (3) hold for every drift with the two group properties, which exp has but which is not plugged in; the trivial drift D = 1 also has them. One link with a fixed staple sum, one leapfrog step: no trajectory composition, momentum refresh, systematic sweep or full lattice. Liouville volume preservation of the step is not proved, so detailed balance with respect to Haar times Gaussian measure is not complete: the acceptance symmetry is its algebraic core. No step-size error bound or acceptance-rate estimate; no pseudofermions, continuum limit or mass gap. Classical algorithm, no priority claimed; the sources were not re-read."
+}
