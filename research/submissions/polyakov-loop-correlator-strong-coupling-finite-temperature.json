@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Finite-temperature confinement at strong coupling: Polyakov-loop correlators decay exponentially, compact groups with Haar measure, every dimension",
+  "claim": "Theorem YMP.result, Mathlib only. G is a group with measurable product and inverse, mu a right-invariant probability measure (Haar measure of a compact group); z central; phi measurable with 1 <= phi <= 1 + eps (strong coupling); theta > 0. The Gibbs mean <F> = int F Psi / int Psi with Psi the product over a finite plaquette set Lam of phi(holonomy), links of a finite set B independent with law mu, the others frozen at any boundary field U0 (as in #157). Bd: for every lam <= 1 with eps (1+theta)^kappa <= lam theta, |<F>| <= M (1+theta)^m lam^A. (1) Engine, any complex (boundary words bd, any Lam, B, U0, support set S): if every link of Lam is in B, each plaquette touches at most kappa plaquettes of Lam, no plaquette pairs nonzero with two of the integer cochains sigma_i (i in a finite type I), and F is measurable, |F| <= M, depends only on the links in S and sums to 0 over the twists U_l -> U_l z^(m sigma_i(l)), m = 0..n, for every i, then |<F>| <= M (1+theta)^(number of plaquettes touching S) lam^|I|. (2) Polyakov-loop correlator: on Fin T x Z^k (T >= 1 time slices, periodic time; k free spatial dimensions, d = k + 1), any finite Lam and B containing both loops and every link of Lam, any U0, spatial sites x, y with x_e + r <= y_e in a direction e, P_x the ordered product of the T time-like links over x, chi, psi : G -> C measurable with norm <= M, chi(g z) = zeta chi(g), zeta != 1, zeta^(n+1) = 1: |<Re(chi(P_x) conj psi(P_y))>| <= M^2 (1+theta)^(8dT) lam^(rT) whenever lam <= 1 and eps (1+theta)^(16d) <= lam theta. psi = chi is the Polyakov-loop correlator. The prefactor does not depend on Lam, B, U0 or x, y beyond their distance: the static quark free energy grows at least linearly in r, slope log(1/lam), at every T. Proof: #157's induction on the plaquette set, run for an abstract observable; the r T cochains sigma_(s,t) equal 1 on the time-like links of slice t with e-th coordinate at most s, for x_e <= s < x_e + r: each pairs 1 with P_x, 0 with P_y, and only with the time-space plaquettes of slice t crossing s.",
+  "novelty": "Closes gaps named in credited records. Our #157 (credited): \"the periodic torus is covered only through clause 1, whose hypotheses are not checked for it\"; here the lattice periodic in time (free in space) is built and every hypothesis is discharged. #116 (credited, another wallet): \"Polyakov-loop correlators and string tension are not formalized\". Credited #15 (another wallet), our #155 and #151 (open, no verdict on 30 Dec 2026, another wallet) give only the selection rule <chi(P)> = 0 for one Polyakov loop; #150 (open, no verdict on 30 Dec 2026, another wallet) is the exact correlator on the two-dimensional cylinder for finite groups with counting measure (\"Two dimensions only\"). New here: the correlator bound in every dimension, for any compact group with Haar measure, any number of time slices, uniform in the spatial volume and boundary; and #157's engine generalised from f of one loop to any bounded observable with twist cancellation, which #157's clause 1 is a case of. Shared code, disclosed: 172 of our 295 code lines (25 characters or more) are in our #157 (engine, measure section, holonomy, unchanged), 3 generic lines in other wallets' records; the lattice, cochain and separation lemmas and the Polyakov step are new. Text search of the 120 records on research, the 36 open heads with records and the older open heads on 30 December 2026 (Polyakov, finite temperature, deconfinement, Borgs, Svetitsky, static quark): every match was read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/157",
+      "relationship": "Ours, credited: strong-coupling area law; its engine is generalised here, its periodic-torus gap closed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/116",
+      "relationship": "Another wallet, credited: names Polyakov-loop correlators as not formalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Another wallet, credited: selection rule <chi(P)> = 0 for one loop; no correlator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/150",
+      "relationship": "Another wallet, open, no verdict on 30 Dec 2026: exact correlator on the 2D cylinder, finite groups; here every dimension, Haar, strong coupling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/151",
+      "relationship": "Another wallet, open, no verdict on 30 Dec 2026: Haar selection rule <chi(P)> = 0; no correlator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/182",
+      "relationship": "Ours, credited: exact Polyakov-loop laws, 2D torus, finite groups."
+    }
+  ],
+  "research_direction": "Confinement at strong coupling: Polyakov-loop correlators and the static quark free energy at nonzero temperature",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-91/issue-3/Lattice-Yang-Mills-theory-at-nonzero-temperature-and-the-confinement/cmp/1103940613.full",
+        "title": "Lattice Yang-Mills theory at nonzero temperature and the confinement problem",
+        "authors": [
+          "C. Borgs",
+          "E. Seiler"
+        ],
+        "relationship": "Lattice gauge theory at nonzero temperature and its Polyakov-loop confinement criterion, the setting of this entry.",
+        "priority_evidence": "Commun. Math. Phys. 91 (1983) 329-380; not re-read."
+      }
+    ],
+    "discovery_basis": "The gaps are named in our credited #157's and credited #116's limitations. Search as in the novelty field; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT b8793ccf) were searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polyakov-loop-correlator-strong-coupling-finite-temperature.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/polyakov-loop-correlator-strong-coupling-finite-temperature.json --lean. Theorem YMP.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction, generalising the engine of our credited #157. The theorem is classical (Borgs and Seiler 1983); no priority is claimed."
+  },
+  "limitations": "Upper bound only: no lower bound, no string tension as a limit, no infinite-volume state (free spatial boundary, any finite volume, uniform bound). Strong coupling enters abstractly as 1 <= phi <= 1 + eps; the relation eps = e^(2 beta N) - 1 for Wilson's SU(N) action, and that tr on SU(N) satisfies the twist hypotheses, are by hand (as in #157). Periodic in time, free in space: the fully periodic torus is not treated. Loops separated along one direction (x_e + r <= y_e). #157's rectangle clause is not restated; its one-loop clause is a case of (1). Nothing about transfer-matrix flux sectors or a deconfinement transition. Lebesgue integrals, not Bochner (node bound). Classical (Borgs and Seiler 1983); no priority claimed; the source was not re-read."
+}
