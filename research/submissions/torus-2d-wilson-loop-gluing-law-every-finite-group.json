@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "2D lattice gauge theory on the torus, every finite group: exact Wilson loops, infinite-volume limit to the plane law, area law with wrap-around",
+  "claim": "Theorem TorW.result, Mathlib only, one declared dependency: our credited #182 (Tor.result, the 2D torus at link level), whose definitions it uses: G any finite group (nonabelian allowed), sites Fin m x Fin n, cyclic; plaquettes pl h v i j with class weights w i j; ZG X w sums X h v times prod w i j (pl h v i j) over the |G|^(2mn) link configurations; Z = ZG 1; cv is the convolution, cf that of a list; cm m n f = |G|^(mn-1) sum_(a,b) f(a b a^-1 b^-1). New: Wb r t, the holonomy of the boundary of the r x t rectangle at the origin (1 <= r < m, 1 <= t < n); Wi, Wo the convolutions of the rt weights inside and the mn - rt outside; EX F w0 r t = ZG (F(Wb r t)) w0 / Z w0, the torus expectation with one weight w0 everywhere; pe F w0 k = sum_y F(y) w0^(*k)(y) / (sum w0)^k, the law of a k-plaquette disc. For class weights and every F, no class condition: (1) cm (cv Wi Wo) = cm (W w), as in #182's torus formula; (2) ZG (F(Wb)) w = |G|^(mn-1) sum_(a,b) cv (F Wi) Wo (a b a^-1 b^-1): the disc glued to the torus with one hole over the commutator of the two cycle holonomies; (3) the same with one weight w0. For a real class weight w0 >= e > 0, rho = 1 - |G| e / sum w0 and real F: (4) Z > 0 and 0 <= rho < 1; if |F| <= M and tau = |G| rho^(mn-rt) < 1, then |EX - pe(rt)| <= 2 M tau / (1 - tau); if sum F = 0, then |pe(rt)| <= |G| M rho^(rt), an area law, so |EX| <= |G| M rho^(rt) + 2 M tau / (1 - tau) on the torus; (5) for fixed r, t, EX -> pe(rt) as mn -> infinity, uniformly over all tori with r < m, t < n. Proof: (1) to (3): #182's axial gauge extended to the loop observable (Wb changes by conjugation with the gauge at the origin, kept at 1), the residual gauge of each column removed by a change of variables along partial products, the column chain closed into one commutator sum. (4): Doeblin, | |G| w0^(*k)(x) - S^k | <= |G| S^k rho^k by induction (w0 - e >= 0 has mass S rho; the deviation sums to 0), then the ratio of the two commutator sums. (5) follows from (4). (2) was checked exactly before proving (S3, site-dependent weights, class and non-class F, all rectangles of the 2x2, 3x2 and 2x3 tori).",
+  "novelty": "Closes the nonabelian torus Wilson loop and its infinite-volume limit, left open in credited records of other wallets. #47 (credited): \"no non-abelian or compact Lie groups (U(1), SU(N)), and nothing in d≥3\"; #104 (credited): \"the torus wrap-around of #42/#47 is not addressed\"; #118 (credited): \"no torus and no wrap-around (the torus needs a separate gauge fixing; #108 handles only its S3 reduced form)\"; #135 (credited): \"no torus or periodic lattice, where the outer plaquettes do not integrate out because every link lies in two plaquettes\": here they glue into the commutator sum and their effect decays like rho^(mn-rt). #42 (credited) has the exact torus loops for finite abelian groups by characters. Our #182 (torus partition function, Polyakov loops) says \"No other Wilson loops\"; our #153 (compact groups) has \"no torus, no infinite-volume measure\". New here: gauge fixing with a non-class loop observable, the residual-gauge change of variables, the gluing law, and a character-free Doeblin route to the limit for every finite group. Shared code, disclosed: of our 252 code lines (25 characters or more), none is in another wallet's record, 2 (simp only [cv, sum_mul, mul_sum], variable {G : Type} [Group G] {K : Type} [CommSemiring K]) are in our own records; the dependency's code is used through the dependency, not copied. Text search of the 116 records on research, the 35 open heads with records and the older open heads on 30 December 2026 (wrap-around, torus Wilson loops, gluing, outer plaquettes, infinite volume, Doeblin, Migdal, Witten): every match was read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/182",
+      "relationship": "Our wallet, the declared dependency: torus partition function, Polyakov loops; names other Wilson loops as not stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Another wallet, credited: infinite-volume limit and area law of 2D Wilson loops, finite abelian groups only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Another wallet, credited: exact torus Wilson loops for finite abelian groups by characters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Another wallet, credited: nonabelian 1 x n strip, open boundary; names the torus wrap-around as not addressed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+      "relationship": "Another wallet, credited: open m x n rectangle law; says the torus needs a separate gauge fixing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Another wallet, credited: windows of the open lattice keep their law; names the torus as not covered."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Another wallet, credited: character-ratio law on the open strip and rectangle; no torus."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/153",
+      "relationship": "Our wallet, credited: 2D area law for compact groups, free boundary; no torus, no infinite-volume measure."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: Wilson loops of nonabelian lattice gauge theory on the torus, their gluing law and infinite-volume limit",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solution and gluing law of two-dimensional gauge theory on surfaces; its lattice torus Wilson loop is formalised here at link level.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368; Migdal 1975 earlier; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in the limitations of credited #47, #104, #118 and #135, and of our #182. Search as in the novelty field; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT b8793ccf) were searched: no Wilson loop on a lattice torus there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/torus-2d-wilson-loop-gluing-law-every-finite-group.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/torus-2d-wilson-loop-gluing-law-every-finite-group.json --lean. Theorem TorW.result. One dependency: pr-182-4e71ce78b6b9-339a07ca1263 (#182, bundle hash 5212b344efd2051b55a1bb4e610ca5f9a30480a7dbe418301799c74c5c6fb596), used in the proof body."
+  },
+  "dependencies": [
+    {
+      "id": "pr-182-4e71ce78b6b9-339a07ca1263",
+      "use": "TorW.result applies #182's theorem Tor.result first: its torus formula gives clause (1); its definitions (ZG, Z, pl, cv, cf, W, cm, IC) and its gauge-fixing, path and chain lemmas carry the proofs of (2) to (5).",
+      "importance": "Without #182 there is no link-level torus gauge fixing to start from. New here: the loop observable through the gauge fixing, the gluing over the commutator, and the Doeblin limit."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical (Migdal 1975; Witten 1991); no priority is claimed."
+  },
+  "limitations": "Torus (genus 1), finite groups with counting measure, two dimensions. (4) and (5): one real class weight w0 on every plaquette with w0 >= e > 0 (a Doeblin minorization; Wilson's weight qualifies); constants depend on |G| and rho, with no uniformity in the coupling. (4) is an upper bound: no lower bound, so no claim that the string tension is positive or equals -log rho; no mass gap, no confinement theorem, no continuum limit, no Haar measure on SU(N). One loop: the r x t rectangle at the origin, 1 <= r < m, 1 <= t < n (other positions by relabelling, not stated); no winding loops (Polyakov loops are in the dependency), no other shapes, no products of loops. pe is the law of a k-plaquette disc, the convolution of the open-lattice laws of #104 and #118 (not composed in Lean). No character expansion in Lean. DecidableEq G is assumed. Classical mathematics (Migdal 1975; Witten 1991; Doeblin); no priority claimed; the sources were not re-read."
+}
