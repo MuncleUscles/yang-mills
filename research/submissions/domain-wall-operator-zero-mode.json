@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Shamir domain-wall operator zero mode: eigen-equation, uniqueness, exact overlap",
+  "claim": "Kernel-verified Lean formalization with explicitly defined operators, r=1-M in (0,1): fifth-dimension Dirac dirac r v with left boundary row (D v)0=v0 and bulk rows (D v)(n+1)=v(n+1)-r v n; adjoint diracAdj r w n=w n - r w(n+1); transfer shift; left profile psi r n=sqrt(1-r^2)r^n, right wall phi r L n=psi r (L-1-n). Proves transfer eigen-equation transfer(psi)n=r psi n; Dirac equation dirac r psi (n+1)=0 all bulk with sole boundary source sqrt(1-r^2); adjoint equation diracAdj phi=0 for n+1<L; uniqueness: every bulk zero mode is scalar multiple of psi (one-dimensional zero-mode space); exact finite-L normalization sum=1-r^{2L}; exact two-wall overlap (1-r^2)L r^{L-1}<=L r^{L-1} as matrix element between left/right zero modes; strict exponential localization. Lean 4.36 pinned Mathlib clean, axioms allowed, export 779,657 nodes.",
+  "novelty": "Domain count 0 in 104 merged records; only matching open title is our rejected #170, whose jury objection (no operator/boundary/eigen-equation, mere geometric series) this directly answers with defined Dirac/adjoint/transfer operators, boundary conditions, eigen-equations and uniqueness - genuinely different statement. First operator-level DWF formalization in repo, dependencies []. Kaplan/Shamir classical, formalization credit.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9208025",
+      "relationship": "Kaplan 1992 DWF, Shamir 1993 finite L. Classical; operator zero mode formalized here. No priority claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/170",
+      "relationship": "Our rejected profile-only version; this adds operator definitions, eigen-equations, uniqueness per jury feedback."
+    }
+  ],
+  "research_direction": "Domain-wall fermions: operator zero mode, uniqueness, residual overlap",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/9208025",
+        "title": "A method for simulating chiral fermions on the lattice",
+        "authors": [
+          "David B. Kaplan"
+        ],
+        "relationship": "DWF construction, Shamir finite fifth dimension.",
+        "priority_evidence": "Kaplan 1992/Shamir 1993 classical."
+      }
+    ],
+    "discovery_basis": "Domain 0/104 merged; #170 jury feedback addressed operator-level. Export 779,657."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/domain-wall-operator-zero-mode.json",
+    "reproduce": "Trusted check; local lake env lean clean incl --trust=0 candidate, axioms allowed, export 779,657<2M."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "AI-assisted (Muse) under account holder: operator definitions, eigen/uniqueness proofs, checks. Classical DWF, no discovery."
+  },
+  "limitations": "Free/fixed-background fifth-dimension operator only; no interacting determinant/overlap operator/mass gap. Formalization credit only."
+}
