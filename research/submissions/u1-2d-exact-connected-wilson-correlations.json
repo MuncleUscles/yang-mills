@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact connected correlations and overlap factorization for charged rectangular Wilson-loop families in 2D U(1) lattice gauge theory",
+  "claim": "In finite-volume 2D U(1) lattice gauge theory with Haar measure and Wilson plaquette action exp(beta Re z) (reusing #179's link-level Gibbs expectation eW, rectangular loop family observable wP, plaquette covering charge cg, and single-plaquette characteristic function cf), for any two finite families (A, q) and (B, s) of axis-aligned rectangular Wilson loops with integer charges inside a covered plaquette region S, the connected correlation conn = eW(wP(A,q) wP(B,s)) - eW(wP(A,q)) eW(wP(B,s)) satisfies: (1) exact full-region formula prod_{p in S} cf(cgA+cgB) - (prod_{p in S} cf(cgA))(prod_{p in S} cf(cgB)); (2) exact overlap factorization factoring out the symmetric-difference plaquettes supp(A)\\supp(B) and supp(B)\\supp(A) times the overlap-region bracket over ov(A,B) = supp(A) ∩ supp(B); (3) exact vanishing at every coupling beta whenever every overlap plaquette has cgA(p) = 0 or cgB(p) = 0, and in particular whenever supp(A) and supp(B) are disjoint; (4) exact volume/region independence across any covering (L', S'); and (5) exact zero-coupling selection rule: at beta = 0, conn = 1 iff the combined charges cancel on every plaquette of S while at least one family has a nonzero covering charge on S, and conn = 0 otherwise.",
+  "novelty": "Extends #179's exact multi-loop product formula to exact connected correlations (covariances) between arbitrary pairs of charged rectangular Wilson-loop families, proving exact overlap factorization, charge-neutral-overlap and disjoint-support vanishing at all couplings, region independence, and the exact beta = 0 connected selection rule. Credited #156 (U(1) Ginibre inequalities) provides monotonicity and correlation inequalities rather than exact connected values; #179 provides joint products without connected-correlation factorization or covariance vanishing.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson's lattice gauge theory formulation, plaquette action, and Wilson loop observables."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/179",
+      "relationship": "Direct formal dependency supplying the finite-volume 2D U(1) Haar/Gibbs expectation eW, rectangular Wilson-loop family product wP, covering charge cg, single-plaquette characteristic function cf, and multi-loop factorization theorem U1MultiLoop.result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/156",
+      "relationship": "Credited U(1) Haar-measure Ginibre correlation inequalities giving positivity and monotonicity, not exact connected correlation identities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/153",
+      "relationship": "Credited 2D compact-group exact single-loop area law with Haar measure."
+    }
+  ],
+  "research_direction": "Exact finite-volume connected Wilson-loop correlations in 2D U(1) lattice gauge theory",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Introduces lattice gauge theory, the Wilson plaquette action, and Wilson loop observables formalized here.",
+        "priority_evidence": "Phys. Rev. D 10 (1974) 2445-2459."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/179",
+        "title": "Exact multi-loop correlations for overlapping rectangular Wilson loops in 2D U(1) lattice gauge theory",
+        "authors": [
+          "cruzlxyz"
+        ],
+        "relationship": "Direct formal dependency providing the finite-volume 2D U(1) Haar/Gibbs multi-loop product law from which exact connected correlations and overlap factorization are derived.",
+        "priority_evidence": "Credited yang-mills record pr-179-753cc623ef1a-bffafa7136c0."
+      }
+    ],
+    "discovery_basis": "Searched all 117 credited yang-mills records and 35 open PRs on 2026-12-30; no credited or open PR formalizes exact connected correlations or overlap factorization of rectangular Wilson-loop families in 2D U(1). Classical 2D abelian lattice gauge theory; no priority claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-2d-exact-connected-wilson-correlations.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/u1-2d-exact-connected-wilson-correlations.json --lean. Theorem U1Connected.result. One formal dependency: pr-179-753cc623ef1a-bffafa7136c0 (#179, bundle hash d4f5f9bbc797219c5df2f49846506011626d7ac68fe168a123d044e210a4c82c)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-179-753cc623ef1a-bffafa7136c0",
+      "use": "U1Connected.result imports #179's definitions (K, Q, R, Cov, l, wP, cg, eW, cf) and applies B_d4f5f9bbc797219c5df2f49846506011626d7ac68fe168a123d044e210a4c82c.U1MultiLoop.result (all three clauses) and c_0 to derive the full-region connected formula, overlap factorization, neutral-overlap vanishing, volume independence, and beta = 0 connected selection rule.",
+      "importance": "Without #179's Haar/Gibbs plaquette factorization theorem, the finite-volume link-level expectations of charged loop families would have to be re-proved from scratch. The new contribution is the exact connected-correlation algebra, overlap factorization, charge-neutral-overlap and disjoint-support vanishing, region independence, and exact zero-coupling connected selection rule."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "contributions": "Formalized definitions, connected-correlation overlap factorization, vanishing criteria, region independence, and beta = 0 selection rule in Lean 4 on top of #179; classical 2D U(1) lattice gauge theory, no discovery priority claimed."
+  },
+  "limitations": "Finite-volume 2D U(1) lattice gauge theory with open/covered plaquette regions only; depends formally on #179's Haar/Gibbs plaquette factorization. Covers axis-aligned rectangular Wilson-loop families with integer charges; no non-abelian groups, no periodic torus wrap-around, no d >= 3, no continuum limit, and no mass-gap claim."
+}
