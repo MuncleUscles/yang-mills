@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Discrete Bianchi identity on an elementary cube for arbitrary gauge group, with abelian divergence form",
+  "claim": "For three commuting lattice shifts s0, s1, s2 on any site set (for example the unit shifts of Z^3 or of a periodic lattice) and link fields U0, U1, U2 valued in an arbitrary group G, with plaquette holonomies in the track's convention, the alternating product of the six face holonomies of the elementary cube at any site x, each far face transported back to x along the corresponding link, equals the identity. For additive angle-valued links the identity becomes the divergence law F01(x) + F12(x) + F20(x) = F01(s2 x) + F12(s0 x) + F20(s1 x).",
+  "novelty": "First Bianchi-identity result on this track: no credited or open track work states the cube identity or the abelian divergence law (checked against the credited ledger and all open and merged research PRs; the discrete Stokes results in pr-40 and pr-42 are torus/rectangle statements, not the three-dimensional cube law). The contribution is the formalization for an arbitrary, possibly nonabelian, gauge group with explicit base-point transport of far faces, plus the additive divergence form used in monopole-current and topological-charge bookkeeping. No priority for the Bianchi identity itself is claimed. Rechecked live 2026-12-14 against all 85 open and merged yang-mills PRs and the research tree (103 paths): bianchi searches return only this PR, our open pr-85 Wegner duality (which assumes cube parity/Bianchi as a hypothesis rather than proving the cube law), and credited excitation-support work pr-55/pr-59/pr-60 with no cube identity statement.",
+  "limitations": "One elementary cube, for any site set with three commuting shifts and group-valued links; no action, measure, continuum limit, or mass-gap consequence is claimed. The divergence form is stated for additive angle-valued links; the nonabelian statement keeps explicit transports and does not assert a divergence law for nonabelian plaquette fields. Definitions are restated locally rather than imported from pr-10, so reuse is by statement compatibility, not by dependency.",
+  "research_direction": "Lattice regularization route: discrete Bianchi identity, monopole-current conservation and topological-charge bookkeeping",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Lattice gauge theory and plaquette holonomy conventions; classical prior art."
+    },
+    {
+      "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+      "relationship": "Standard reference for lattice Bianchi identities and monopole currents; formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited lattice foundations: plaquette holonomy, gauge invariance and Wilson action; no cube Bianchi identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Credited U(1) topological charge with a torus discrete-Stokes product; different statement from the 3D cube law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite-abelian area law using an internal rectangle Stokes step; no Bianchi identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/85",
+      "relationship": "Our open Wegner Z/2 gauge-Ising duality; assumes cube parity (Bianchi) as a hypothesis on an abstract complex, does not prove the elementary-cube Bianchi identity."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Origin of lattice gauge links and plaquette holonomies.",
+        "priority_evidence": "1974 journal publication."
+      },
+      {
+        "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+        "title": "An introduction to lattice gauge theory and spin systems",
+        "authors": [
+          "John B. Kogut"
+        ],
+        "relationship": "Classical lattice Bianchi identity and monopole-current conservation.",
+        "priority_evidence": "1979 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger and all 85 all 85 open and merged research PRs (rechecked live 2026-12-14) (rechecked live 2026-12-14) on this track, found the cube Bianchi law absent, verified the exact transported-face product identity in the free group before formalizing, and proved it directly for an arbitrary group with the abelian divergence form as a second conjunct. No credited declarations are imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lattice-bianchi-identity.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/lattice-bianchi-identity.json --lean. The selected theorem is LatticeBianchi.result."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical Bianchi identity and lattice conventions are attributed above; no priority for them is claimed."
+  }
+}
