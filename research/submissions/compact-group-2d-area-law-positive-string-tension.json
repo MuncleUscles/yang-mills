@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "2D lattice Yang-Mills for every compact gauge group with Haar measure: exact area law, and positive string tension for SU(N) at every coupling",
+  "claim": "YM2.result treats lattice Yang-Mills on Z^2 with Haar measure. G is a compact second-countable topological group and mu any Haar probability measure on G (so the normalised Haar measure). For a finite set S of plaquettes, a finite set L of links that contains the links of S, and a continuous weight w > 0 on G, the links in L are independent with law mu and gibbs mu L w S F = (mean of F prod_{p in S} w(U_p)) / (mean of prod_{p in S} w(U_p)). loop is the holonomy around the R x T rectangle with corner (x, y); chr r = tr r(g). AreaLaw mu w X d c says: for every finite S, every such L, every corner and all R, T with the rectangle inside S, the mean of X(loop) is d c^(R T), exactly. The constants stand before S, L and the rectangle, so they do not depend on volume or position. Let r be a continuous unitary representation of G by n x n complex matrices (r(1) = 1, r(ab) = r(a) r(b), r(a^-1) = r(a)^*) that is irreducible in Schur's form (n > 0, only scalar matrices commute with it). (1) For every continuous class weight w > 0: AreaLaw mu w (chr r) n c with c = (integral of w chr r) / (n integral of w). (2) If r is not trivial and w = exp(beta Re tr r(g)) is Wilson's weight, then for every beta > 0 there is a real c with 0 < c < 1 and AreaLaw mu w (chr r) n c: a strictly positive string tension -log c at every coupling, with no strong-coupling hypothesis. (3) SU(N), as Mathlib's specialUnitaryGroup with its group structure and subspace topology: for every N >= 2 and beta > 0 there is c with 0 < c < 1 such that, with weight exp(beta Re tr g), the Wilson loop tr U_loop has mean exactly N c^(R T) for every rectangle in every finite S. Compactness, continuity, irreducibility and non-triviality are proved here for SU(N), not assumed. Proof: resample one link of the product measure; the top link of the highest plaquette in a column lies in no other plaquette of S still to be integrated, so plaquettes peel off one at a time, and Schur averaging gives integral of w(g) chr r(a g b) = c (integral of w) chr r(a b).",
+  "novelty": "None of the 94 artifacts on the track's research branch (24 December 2026) uses Mathlib's measure theory: Gibbs expectations there are finite sums over finite groups (where Haar measure is counting measure), and the limitations of #104, #118, #124 and #135 each say 'no Haar measure on SU(N)'. This entry removes that restriction in two dimensions: the measure is a product of Haar measures and the group is any compact second-countable group, SU(N) included. Against the nearest record, #124: there the group is finite, weights and phi are rational, and the spherical-function equation Sph is a hypothesis; here irreducible unitary representations are the input, the averaging identity is proved from Schur's form of irreducibility, and 0 < c < 1 for the Wilson weight is proved, not left as a number to evaluate. #135's volume independence is obtained here for an arbitrary finite plaquette set S, not only a larger rectangle. Outside the track, the Lean repository mrdouglasny/LGT has product Haar measure for U(n) and proves plaquette correlation decay on a torus of dimension d >= 2 when beta < 1/(32 n (d-1)); at commit b8793ccf its Wilson-loop file is a stub, its Lean files state no area law, and its 2D theorem mass_gap_2d takes the decay bound as the hypothesis hBridge. So this is not the first Haar-measure lattice gauge theory in Lean; what is new is the exact Wilson-loop law and positive string tension at all beta > 0. The mathematics is classical (Wilson 1974, Migdal 1975, Gross-Witten 1980) and no priority for it is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974: link variables, plaquette weight, area law as the confinement criterion. The two-dimensional exact solution goes back to Migdal 1975."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited: classical exact solvability of 2D Yang-Mills for compact groups; formalised here in lattice form for rectangles."
+    },
+    {
+      "reference": "https://github.com/mrdouglasny/LGT",
+      "relationship": "Lean lattice gauge theory for U(n) with product Haar measure (commit b8793ccf): strong-coupling decay of plaquette correlations. No Wilson-loop expectation or area law. No code from it is used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Credited 1 x n strip for finite groups: exact law and Doeblin decay. Its limitation 'no Haar measure on SU(N)' is addressed here in two dimensions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+      "relationship": "Credited m x n rectangle law for finite groups with counting measure; here the rectangle sits in any finite plaquette set and the group is compact."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Credited sharp character-ratio law for finite groups, with the spherical-function equation as a hypothesis. Clause 1 is its compact-group counterpart, proved from irreducibility."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Credited volume independence of the finite-group law in larger rectangles; here for compact groups and any finite plaquette set containing the rectangle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Credited finite abelian Wilson loops on the torus and their infinite-volume limit; the torus and wrap-around are not treated here."
+    }
+  ],
+  "research_direction": "From finite groups to compact Lie groups: Haar-measure lattice Yang-Mills in two dimensions, exact Wilson loops and string tension at all couplings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Defines the lattice model, the plaquette weight and the area-law criterion formalised here.",
+        "priority_evidence": "Phys. Rev. D 10 (1974) 2445-2459."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solution of two-dimensional Yang-Mills for compact groups; the lattice rectangle case is formalised here.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368."
+      }
+    ],
+    "discovery_basis": "Reading of all records and verdicts in the track's evidence index on 2026-12-24: the Gibbs-measure records use finite groups and several name the missing Haar measure on SU(N). The Lean proof was written from scratch on Mathlib, with AI assistance and no track dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compact-group-2d-area-law-positive-string-tension.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/compact-group-2d-area-law-positive-string-tension.json --lean. Theorem YM2.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The mathematics is classical and attributed to Wilson, Migdal, Gross-Witten and Witten; no priority is claimed."
+  },
+  "limitations": "Two dimensions only: the proof uses that plaquettes of Z^2 can be integrated one at a time, which fails for d >= 3, so it gives no information about four-dimensional confinement. Lattice theory only: no continuum limit, no Osterwalder-Schrader reconstruction, no Hamiltonian, no mass gap and no Clay claim. S and L are finite with free boundary: no torus or wrap-around, and although loop means do not depend on S or L, no infinite-volume Gibbs measure is constructed. Integrals are written out by Lebesgue's definition, as positive part minus negative part with Mathlib's lintegral, separately for real and imaginary part. Every integrand here is continuous on a compact space, but the equality with Mathlib's Bochner integral is not restated: exported, that integral alone exceeds the track verifier's bound of 2,000,000 proof nodes in our count. The Haar measure is a hypothesis on mu (a probability measure with IsHaarMeasure); its existence is Mathlib's and is not repeated. Groups are second-countable (every compact Lie group is) and live in Lean's universe Type. Irreducibility is stated in Schur's form; its equivalence with having no invariant subspace is not formalised. The weight is one continuous strictly positive class function used on every plaquette. The area law is for rectangles only, not for general or self-intersecting loops. Clauses 2 and 3 use the same representation in the weight and in the loop; for a different irreducible loop representation clause 1 gives the exact law but no bound on c. The c of clauses 2 and 3 is not evaluated (no Bessel-function or Gross-Witten formula), and no bound uniform in N or beta is stated."
+}
