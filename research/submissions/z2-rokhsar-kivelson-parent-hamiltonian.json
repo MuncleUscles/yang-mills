@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Rokhsar-Kivelson parent Hamiltonian for Z/2 lattice Yang-Mills: square-root Gibbs ground state, quantum-classical correspondence and stoquasticity",
+  "claim": "For a finite cell complex (stars and plaquette boundaries meeting evenly), Z/2 link configurations U, holonomy signs, act = sum_p hol p, coupling beta, c_e(U) = exp(beta/2 (act(flip_e U) - act U)), psi0(U) = exp(beta/2 act U), Wilson weight exp(beta act U), and (H psi)(U) = sum_e (c_e(U) psi(U) - psi(flip_e U)) with the counting inner product, RokhsarKivelson.result proves: c_e > 0, c_e(flip_e U) c_e(U) = 1; psi0 > 0, psi0(flip_e U) = c_e(U) psi0(U), normSq psi0 = partition sum Z, H psi0 = 0; H is self-adjoint with exact energy identity inner(psi,H psi) = sum_e (1/2) sum_U c_e(U) (psi(U) - psi(flip_e U)/c_e(U))^2, hence positive semidefinite with energy at most 2|L| exp(|beta| |P|) normSq psi; H psi = 0 iff psi = k psi0 for some real k, so the ground state is unique up to scale; psi0 is gauge invariant and H preserves gauge-invariant wavefunctions; the quantum-classical correspondence H(psi0 f) = -psi0 (G f) for the single-link Glauber generator G with rates c_e, detailed balance weight(U) c_e(U) = weight(flip_e U) c_e(flip_e U), and sum_U weight(U) (G f)(U) = 0; for every Wilson loop sign, inner(psi0, loopSign psi0)/Z = its Gibbs expectation; H is stoquastic with exact entries: off-diagonal H(delta_T)(U) = -(number of links e with flip_e U = T) <= 0 for U != T, diagonal sum_e c_e(U).",
+  "novelty": "First Rokhsar-Kivelson / parent-Hamiltonian / Glauber statement on this track: checked live 2026-12-15 against all 93 yang-mills PRs, research tree (121 paths), changelog, bricks, archive and milestones: rokhsar, kivelson, parent hamiltonian, glauber, similarity transform and slug return zero hits; stoquastic returns only parked pr-93. Adjacent work distinguished: pr-90 classical Metropolis kernel, no Hamiltonian; pr-93 toric stabilizer Hamiltonian, flat ground space, no Gibbs ground state or Glauber generator; pr-86 Kogut-Susskind Hamiltonian, trivial kernel in its regime; pr-89 surface sums used as exact anchor; This is the RK kernel itself at any real coupling: unique square-root Gibbs ground state, exact energy identity, gauge invariance, stoquasticity and similarity to the classical generator. Figure searches (993,068 and 26,084) return nothing on this ground except a spaced hit on pr-27. No priority for the Rokhsar-Kivelson construction itself is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevLett.61.2376",
+      "relationship": "Rokhsar and Kivelson 1988, superconductivity and the quantum hard-core dimer gas; classical source for the RK parent Hamiltonian and square-root classical ground state, formalized here for finite Z/2 lattice gauge theory, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge theory; classical source for link variables and plaquette holonomies used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited Metropolis kernel; classical detailed balance and Gibbs stationarity, no Hamiltonian, ground wavefunction or similarity transform."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/93",
+      "relationship": "Parked toric-code stabilizer Hamiltonian; flat equal-amplitude ground space, no coupling-dependent square-root Gibbs state or Glauber generator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited strong-coupling surface expansion; partition and Wilson surface sums used as exact anchors here."
+    }
+  ],
+  "research_direction": "Rokhsar-Kivelson parent Hamiltonian: square-root Gibbs ground state and quantum-classical correspondence",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevLett.61.2376",
+        "title": "Superconductivity and the quantum hard-core dimer gas",
+        "authors": [
+          "D. S. Rokhsar",
+          "S. A. Kivelson"
+        ],
+        "relationship": "Classical source for the RK parent Hamiltonian, formalized here as an exact finite-complex bundle for Z/2 lattice gauge theory.",
+        "priority_evidence": "1988 Physical Review Letters publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+        "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited ground; its surface sums for the partition sum and Wilson numerator were used as exact anchors.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Audited all 93 yang-mills PRs, research tree (121 paths), changelog, bricks, archive and milestones on 2026-12-15: zero hits for rokhsar, kivelson, parent hamiltonian, glauber and similarity transform; pr-90, pr-93 and pr-86 have none of this ground state or similarity. Verified in exact rational arithmetic before proving: 993,068 counted checks, zero mismatches, on the 2D torus at L=2, the cube, an abstract complex and a single-plaquette ring, covering coefficient reciprocity, ground-state flip law and norm, self-adjointness, energy identity, detailed balance, generator similarity, gauge invariance, Wilson expectation and stoquastic entries, validated against the credited pr-89 surface sums at every coupling. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-rokhsar-kivelson-parent-hamiltonian.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-rokhsar-kivelson-parent-hamiltonian.json --lean. The selected theorem is RokhsarKivelson.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Rokhsar-Kivelson construction is attributed above; no priority for it is claimed."
+  },
+  "limitations": "Z/2 only, real wavefunctions, finite abstract complex with supplied stars/boundaries and even incidence, not a concrete 4D torus. No spectral gap, criticality or mass-gap consequence is proved, and the energy bound is crude. The Glauber rates c_e are not normalised to a stochastic kernel. Nonabelian RK Hamiltonians need representation and Haar data not stated here."
+}
