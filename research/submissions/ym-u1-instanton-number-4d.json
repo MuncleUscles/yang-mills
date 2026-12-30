@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "4D U(1) instanton number on pr-121's admissible fields: Lüscher's density sums to k01k23 - k02k13 + k03k12, S >= 16|Q|, and sectors are path-disconnected",
+  "claim": "Inst.result, on credited pr-121's admissibility Adm (|arg U_p| < pi/3 for every plaquette) and plane charge sc, pr-40's angle ag and weight wt, and pr-10's lattice (Z/LZ)^d, plaquette, e and latticeAction, with pr-121 declared. With th = ag(U_p), qd U x i j k l = (eps th_{mu nu}(x) th_{rho sigma}(x + e_mu + e_nu)) / 32pi^2 written with its six independent terms, and Q U = sum_x qd U x 0 1 2 3 (Lüscher's abelian lattice topological charge in d = 4), it proves: (1) for every L >= 1 and admissible U on (Z/LZ)^4 there are integers k_{mu nu} with sc U mu nu y = k_{mu nu} on every plane and Q U = k01 k23 - k02 k13 + k03 k12, an integer; and 16|Q U| <= S(U), the U(1) Wilson action sum_x sum_{mu<nu} (1 - Re U_p), with no volume factor; (2) in every dimension d, along every path gamma continuous on [0,1] with Adm (gamma t) for t in [0,1], every plane charge is constant: sc (gamma 0) = sc (gamma 1); (3) in d = 4, Q (gamma 0) = Q (gamma 1) along such paths; (4) for every L >= 3 there is an admissible U with Q U = 1 (flux one through the (0,1) and (2,3) planes), so the sectors are not all trivial. Proof: th is closed (pr-121's cube identity); a torus Leibniz rule and the homotopy tau_mu a - a = d(iota_mu a) make the pairing of th with each translate equal, and averaging over translates gives the formula; the bound sums pr-121's 8k^2 <= sum (1 - Re U_p) over six planes; arg is continuous off the cut, plus the intermediate value theorem. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Closes gaps named by two credited records. pr-121's limitations: 'no instanton number in d = 4. Q here is pr-40's charge for one orientation (mu,nu), not the 4D topological charge' and 'No configuration with k != 0 is constructed here'. The pr-40 verdict: the principal-angle charge 'does not establish disconnected topological sectors or invariance under arbitrary continuous deformations on the unrestricted configuration space; such language requires an admissibility restriction', and its limitations leave the 'Existence of nonzero sectors' to a hand computation. Here, under pr-121's admissibility: the 4D charge is defined (Lüscher's density), proved integer and equal to the cup product of the plane charges, bounded by the action uniformly in L, shown constant along every continuous admissible path, and attained with Q = 1. The integrality of the abelian lattice charge is classical (Lüscher 1999; it rests on Lüscher 1982); no priority is claimed for it. New are the formal statement in the pinned model and the route: no lattice cohomology or Poincaré lemma, only a torus Leibniz rule, a translation homotopy from pr-121's cube identity and averaging over translates. Search of all 148 PRs (2026-12-24): no other record has a 4D charge (instanton number) or path-constancy under admissibility (#40, #121 are per plane; #54, #65, #74 and #75 are 2D; #81 is a Ginsparg-Wilson trace identity without a geometric charge; open #76 is the group cube identity).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/121",
+      "relationship": "Our credited Lüscher admissibility record (pr-121). Imported dependency: Luscher.result is cited first; its plane-charge and per-plane bound clause and its exact cube identity are used; Adm, sc, ag_swap, const, card_F and sc_int are used. Its limitations name the 4D gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Credited U(1) topological charge (pr-40): ag, wt, card_site; in the closure through pr-121. Its verdict asks for disconnected sectors under an admissibility restriction, proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited lattice definitions (pr-10): Site, e, plaquette, latticeAction; in the closure through pr-121."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/54",
+      "relationship": "Credited 2D U(1) lattice instantons: 2D charge sectors with a twisted instanton; no 4D charge. Not imported."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-lat/9808021",
+      "relationship": "Lüscher, Topology and the axial anomaly in abelian lattice gauge theories, Nucl. Phys. B 538 (1999) 515: the abelian lattice topological density and its integrality, formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02029132",
+      "relationship": "Lüscher, Topology of lattice gauge fields, Commun. Math. Phys. 85 (1982) 39: admissibility makes lattice topological charge well defined."
+    }
+  ],
+  "research_direction": "Lattice regularization route: topological sectors of the U(1) Wilson action in four dimensions under Lüscher's admissibility",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/121",
+        "title": "Lüscher admissibility for U(1): slice-independent integer plane charge",
+        "authors": [
+          "filipmm (pr-121)"
+        ],
+        "relationship": "Plane charges and cube identity used; its 4D gap is closed.",
+        "priority_evidence": "Credited, yang-mills PR #121, December 2026."
+      },
+      {
+        "reference": "https://arxiv.org/abs/hep-lat/9808021",
+        "title": "Topology and the axial anomaly in abelian lattice gauge theories",
+        "authors": [
+          "Martin Lüscher"
+        ],
+        "relationship": "The density and its integrality.",
+        "priority_evidence": "Nucl. Phys. B 538 (1999) 515-529."
+      }
+    ],
+    "discovery_basis": "Gaps named in pr-121's limitations and the pr-40 verdict (scout 2026-12-24d). Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-u1-instanton-number-4d.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-u1-instanton-number-4d.json --lean (dependency pr-121 fetched by exact bundle hash, with its closure pr-40 and pr-10). Theorem Inst.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-121-5e8befe6f4df-64eeecb94e1c",
+      "use": "Luscher.result is cited first in the root proof; its clause 1 (one integer charge per plane, plane sum L^(d-2) k, per-plane action bound) and clause 2 (exact cube identity) are instantiated in d = 4 and used for the charge formula, the bound and the witness; Adm, sc, ag_swap, const, card_F and sc_int are used.",
+      "importance": "Essential: the 4D charge is built from pr-121's plane charges and closedness, under its admissibility."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the Leibniz and homotopy-averaging proof, the action bound, the continuity argument, the flux-one witness, the Lean code and this record. The density and integrality are Lüscher's, as attributed. No third-party code was copied."
+  },
+  "limitations": "U(1) only, on the periodic hypercubic lattice; no nonabelian (SU(2)) Lüscher charge or fibre bundle. The admissibility threshold pi/3 is pr-121's angle form, not Lüscher's norm form or the optimal bound, and is needed for every statement. The constant 16 in S >= 16|Q| is not sharp. The continuity clause is about paths inside the admissible set; it says nothing about paths that leave it, where the charge can jump (pr-40's verdict). Only charge 1 is constructed (every charge n is not). No measure, theta-vacua, continuum limit, mass gap or Clay claim."
+}
