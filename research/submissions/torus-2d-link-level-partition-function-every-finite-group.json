@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "2D lattice gauge theory on the torus at link level, every finite group: gauge fixing, Z = |G|^(mn-1) sum W([a,b]), exact Polyakov loops and correlator",
+  "claim": "Theorem Tor.result, Mathlib only, no dependency. G is any finite group (nonabelian allowed), K any commutative semiring, m, n >= 1. Sites (i, j) in Fin m x Fin n, cyclic; links h i j: (i, j) -> (i+1, j) and v i j: (i, j) -> (i, j+1); plaquette pl h v i j = h i j v (i+1) j (h i (j+1))^-1 (v i j)^-1 with its own weight w i j : G -> K. ZG X w sums X h v times the product of all w i j (pl h v i j) over all |G|^(2mn) link configurations; Z = ZG 1; ZO O w = ZG of O at the Polyakov loops P i = v i 0 ... v i (n-1). cf is the convolution product of a list, W that of all weights of a list of columns, kn f A B = sum_g f(g B g^-1 A^-1), cm m n f = |G|^(mn-1) sum_b kn f b b = |G|^(mn-1) sum_(a,b) f(a b a^-1 b^-1), IC: class function. For class-function weights: (1) link-level gauge fixing (axial gauge, a maximal tree) for every observable O of the Polyakov loops: ZO O w = |G|^(m(n-1)) sum_P O(P) prod_i kn W_i (P i) (P (i+1)), W_i the convolution of column i; O = 1 gives Z; (2) torus formula Z w = |G|^(mn-1) sum_(a,b) W(a b a^-1 b^-1), the commutator of the two cycle holonomies; (3) one Polyakov loop, any F: ZO (F(P 0)) w = |G|^(mn-1) sum_(a,b) F(b) W(a b a^-1 b^-1); (4) correlator of columns 0 and r != 0, any F, Psi: ZO (F(P 0) Psi(P r)) w = |G|^(mn-2) sum_(A,B) F(A) Psi(B) kn W1 A B kn W2 B A, W1, W2 the convolutions of columns 0..r-1 and r..m-1; (5) a class observable F of the plaquette at the origin: (2) with w 0 0 replaced by F w 0 0; (6) one class weight w0 everywhere: cm of its mn-fold convolution power; (7) the 1 x 1 torus, every weight: Z = sum_(a,b) w(a b a^-1 b^-1). Proof: for fixed v, h' i j = g i j h i j g (i+1) j^-1 with g i j = v i 0 ... v i (j-1) is a bijection of the horizontal links making each plaquette a conjugate of h' i j h' i (j+1)^-1 and the last row one of h' i (n-1) P(i+1) h' i 0^-1 P(i)^-1; each P has |G|^(n-1) vertical configurations; columns telescope into convolutions, and an open chain of k conjugation kernels is |G|^(k-1) kn of their convolution.",
+  "novelty": "Closes the torus gap named by credited records of two other wallets. #108 (credited): \"the corresponding link-level torus gauge fixing (maximal tree plus two cycle holonomies and plaquettes) is stated as interpretation, not formalised\"; #126: \"the link-level gauge fixing of a lattice surface and its free-link and gauge-volume prefactors are not formalised\" (here for the torus); #118: \"no torus and no wrap-around (the torus needs a separate gauge fixing; #108 handles only its S3 reduced form)\"; #135: \"no torus or periodic lattice, where the outer plaquettes do not integrate out because every link lies in two plaquettes\"; #124: \"So there is no torus or general partition-function expansion\" (torus here; no character expansion). Open #150 (open, no verdict on 30 Dec 2026): exact Polyakov correlator on the cylinder; \"The full torus (two periodic directions) is not treated; it needs the commutator of the two cycle holonomies on top of this\": done in (3), (4). #123 covers plaquettes crossing several extra links only as an invariant F; #42 is the abelian torus. New: the gauge fixing on the concrete periodic lattice for every finite group, the prefactor |G|^(mn-1), site-dependent class weights, exact Polyakov loops and correlator on the torus. Shared code, disclosed: of our 279 code lines (25 characters or more), 2 generic tactic lines (rw [Fin.prod_univ_castSucc], refine sum_congr rfl fun a _ => ?_) are in other wallets' records, 1 (simp only [one_mul] at this) in ours. Text search of the 115 records on research, the 36 open heads with records and the older open heads on 30 December 2026 (link-level, gauge fixing, torus partition, cycle holonomies, Migdal, Witten, genus): every match was read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/108",
+      "relationship": "Another wallet, credited: S3 reduced torus sum; names the link-level torus gauge fixing as not formalised."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/126",
+      "relationship": "Another wallet, credited: reduced torus and genus-g sums on spherical functions; names the link-level prefactors as not formalised."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/118",
+      "relationship": "Another wallet, credited: open m x n rectangle law; says the torus needs a separate gauge fixing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Another wallet, credited: outer plaquettes integrate out on the open lattice; names the torus as not covered."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/150",
+      "relationship": "Another wallet, open, no verdict on 30 Dec 2026: exact Polyakov-loop correlator on the 2D cylinder; names the torus as not treated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/123",
+      "relationship": "Another wallet, credited: tree gauge fixing with fundamental-cycle weights; plaquettes crossing several extra links only as an invariant F."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Another wallet, credited: nonabelian strip law (open boundary); the torus is not treated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Another wallet, credited: finite abelian torus by character expansion; here every finite group."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: link-level gauge fixing and partition function of nonabelian lattice gauge theory on the torus",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solution of two-dimensional gauge theory on closed surfaces; its lattice torus case is formalised here at link level.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368; Migdal 1975 earlier; not re-read."
+      }
+    ],
+    "discovery_basis": "The gap is named in the limitations of credited #108, #118, #124, #126 and #135. Search as in the novelty field; every match was read. Mathlib fc4f59e5 and the LGT library (mrdouglasny/LGT b8793ccf) were searched: no lattice gauge theory on the torus there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/torus-2d-link-level-partition-function-every-finite-group.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/torus-2d-link-level-partition-function-every-finite-group.json --lean. Theorem Tor.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction. The theorem is classical (Migdal 1975; Witten 1991); no priority is claimed."
+  },
+  "limitations": "Torus only: no genus g > 1, cylinder, open lattice or other surface. W stays a convolution: no character or representation expansion (with #126's span hypothesis or #108's S3 decomposition it gives their closed forms; not composed in Lean). Weights must be class functions, except in the 1 x 1 anchor. Expectations are numerators (no division). The plaquette observable of (5) is a class function of the plaquette at the origin. Polyakov loops: the vertical ones, based at (i, 0); closed forms for one loop and for columns 0 and r (other pairs by relabelling, not stated); three or more loops only in the form (1). No other Wilson loops. Finite groups with counting measure, finite volume, two dimensions: no Haar measure on SU(N), no continuum or infinite-volume limit, no mass gap or Clay claim; in d >= 3 plaquettes do not factor. DecidableEq G is assumed (unit of convolution). The mathematics is classical (Migdal 1975; Witten 1991, 1992); no priority claimed; the source was not re-read."
+}
