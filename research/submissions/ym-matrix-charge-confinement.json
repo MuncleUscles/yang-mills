@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Matrix-valued static charges on pr-86's Kogut-Susskind H, every finite group: energy >= alpha lam min(d, g), linear in d under N-ality, exact at beta = 0",
+  "claim": "For every finite group G and every matrix representation rho of G (Rep: rho (a b) = rho a rho b, rho 1 = I; products mm by explicit sums), on credited pr-86's Kogut-Susskind Hamiltonian H, KSRep.result proves, with credited pr-132's pj, low, Fx, Gir and pr-127's nq, P1: NI rho: no nonzero v has rho g v = v for all g. Ctr rho (nontrivial N-ality): a central z has rho z = zeta I, zeta != 1. Qr x y psi, for matrix-valued psi: psi (act h U) = rho (h x) psi U rho (h y)^-1. Okr k: for every set T of fewer than k links and every U, the gauge maps fixing U on T with h y = 1 fix no nonzero vector via rho (h x). Dst x y k: no set of fewer than k links joins x to y. Ch y x t: t is an oriented path from y to x. wr t U = rho (U l_k) ... rho (U l_1), the matrix Wilson line. en psi_ij = Re <psi_ij, H psi_ij>. (1) If lam >= 0, P1 S lam and Okr k, every entry of every psi with Qr has alpha lam k nq psi_ij <= en psi_ij, for every beta >= 0. (2) Dst k implies Okr k if Gir k and NI rho, or if Ctr rho (no girth). So k = min(d(x, y), g) for every rho without invariant vectors, k = d(x, y) under nontrivial N-ality. (3) Ctr implies NI. (4) NI implies sum over g of rho g = 0. (5) For a duplicate-free oriented path t from y to x: Qr (wr t), wr t 1 = I, and under NI, at beta = 0 and S = G \\ {1}, H (wr t)_ij = alpha |G| |t| (wr t)_ij. (6) At beta = 0, S = G \\ {1}: Okr k gives alpha |G| k nq psi_ij <= en psi_ij on Qr. So when Okr d(x, y) holds and a path of d(x, y) links joins y to x, the matrix charged sector's minimum energy is exactly alpha |G| d(x, y), attained entrywise by the matrix Wilson line (nonzero for n >= 1, as wr t 1 = I).",
+  "novelty": "Addresses the gap named by our credited pr-136 ('Only one-dimensional charges: chi is a nontrivial multiplicative character, so perfect groups (A5) have none, and higher-dimensional (matrix-valued) charges such as the SU(N) fundamental are not covered') and the 'one-dimensional characters' item of its verdict. Its item 'the girth cap without a center-detected charge' is answered only where a matrix charge, and no character, detects the center. Every representation without invariant vectors is now a static charge, e.g. the nontrivial irreducibles of A5. For Q8 and the dihedral group of order 8 (every character is trivial on the center) and the perfect SL(2,5) (no nontrivial character), pr-136 gives a girth-capped bound or none; their 2-dimensional representation sends the central involution to -I, so here the bound is linear in d(x, y) with no girth cap. Charges the center does not detect (A5, the adjoint) stay capped at the girth (screening). New relative to pr-136: (a) pr-136's twisted gauge with twist h0 x g (h0 x)^-1 gives h x = g for every g and h y = 1, so each column of the charged Hoeffding component on T is an invariant vector of rho and vanishes: no invariant vectors replaces chi (h x) != chi (h y); (b) sum_g rho g = 0 from invariant columns, without Schur's lemma or irreducibility, which makes the matrix Wilson line exact. Carried over from pr-136 (restated, not imported): Dst, Ch, the central cut gauge (with rho z = zeta I) and the open-line telescoping. Reused: pr-132's Hoeffding bound low and forest gauge fixing, pr-127's one-link constant, the Casimir x length mechanism (pr-128). Search of all PRs (2026-12-24): 'matrix-valued' only in pr-136's limitation; 'N-ality' and 'quark': none.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/136",
+      "relationship": "Our credited static-charge confinement for one-dimensional characters (pr-136, 500). Its limitation and verdict name matrix-valued charges and the girth cap as open. Not imported: Dst, Ch and its twisted and central cut gauges are restated here for matrix charges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+      "relationship": "Our credited physical electric gap (pr-132). Imported dependency: pj, pj_sh, onT, low, Fx, Gir; its root theorem is cited."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/127",
+      "relationship": "Our credited electric gap (pr-127): av, nq, P1, link and its clause 3 (P1 (G \\ {1}) |G|) are used; dependency of pr-132."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian (pr-86): ham, act, shift, pot and its clause 3 (quadratic form) are used; dependency of pr-127."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/128",
+      "relationship": "Our credited Wilson-loop states (pr-128): Casimir x length law for character loops. The matrix Wilson line here is its matrix analogue; the mechanism is reused, not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/138",
+      "relationship": "Our credited glueball versus torelon (pr-138): gauge girth min(4, N) on the periodic d-torus, so the girth-capped bound (2) is at most 4 alpha lam there. Not used."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind (1975): Hamiltonian lattice gauge theory; strong-coupling strings between static quarks in a representation, energy proportional to length and to the Casimir."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: confinement of static charges in arbitrary representations (N-ality) for the finite-group Kogut-Susskind Hamiltonian",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/132",
+        "title": "Physical electric gap of pr-86's Kogut-Susskind Hamiltonian",
+        "authors": [
+          "filipmm (pr-132)"
+        ],
+        "relationship": "Hoeffding components and forest gauge fixing used here.",
+        "priority_evidence": "Credited, yang-mills PR #132, December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Strong-coupling strings between static charges.",
+        "priority_evidence": "Phys. Rev. D 11 (1975)."
+      }
+    ],
+    "discovery_basis": "Credited pr-136 and its verdict name matrix-valued charges and the girth cap as open (2026-12-24). Lean 4.36.0, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-matrix-charge-confinement.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-matrix-charge-confinement.json --lean (dependency pr-132 fetched by exact bundle hash, with its closure pr-127 and pr-86). Theorem KSRep.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-132-01fef5c9a7e1-5d6f82bb022b",
+      "use": "KSPhys.result is cited at the start of the root proof. The matrix forest lemma and the bounds (1) and (6) apply pr-132's Hoeffding components pj with pj_sh, onT and low; clause (2) uses pr-132's Fx and Gir.",
+      "importance": "Essential: the confinement bound is pr-132's Hoeffding number-operator bound applied entrywise to matrix charged states, and the forest gauge fixing is pr-132's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the matrix charged Gauss law, the matrix forest lemma and its discharges, the N-ality route, Schur averaging, the matrix Wilson line and Casimir clause, the Lean proofs and this record. The Hoeffding components and forest gauge fixing are from our credited pr-132. No third-party code was copied."
+  },
+  "limitations": "Finite groups, finite volume, abstract link graph. Distance and girth enter as hypotheses (Dst, Gir); NI and Ctr are hypotheses, and no concrete representation, group or graph is instantiated in Lean (NI holds for every nontrivial irreducible, and Ctr whenever the center acts by a scalar other than 1, by Schur's lemma, which is not formalised). Without nontrivial N-ality (e.g. the adjoint, every nontrivial A5 irreducible) the bound stays capped at the girth, which is min(4, N) on the periodic d-torus of side N (pr-138), so there it is at most 4 alpha lam, independent of d; that cap is physical (screening by gluons), and no screened state is formalised. Exactness holds at beta = 0 and S = G \\ {1} only, for a duplicate-free path along link orientation. For beta > 0 the bound (1) is on Re <psi, H psi> itself, not above the beta > 0 ground state, so no vacuum-subtracted static potential is bounded. Cayley-graph electric term of a finite group, not the SU(N) Casimir. No continuum, infinite-volume or Clay mass-gap claim."
+}
