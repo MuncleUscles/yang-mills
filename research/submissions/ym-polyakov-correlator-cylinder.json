@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact Polyakov-loop correlator on the periodic 2D cylinder for every finite group: <F(P_0) psi(P_R)> = (sum F psi / |G|) (w_psi / w_1)^(R T), on pr-124",
+  "claim": "Pol.result holds for every finite group G (nonabelian included), every field K of characteristic 0 (e.g. Q or C) and every class-function plaquette weight w : G -> K. Model: the 2D cylinder of width R (open) and circumference n + 1 (periodic Euclidean time, inverse temperature). Time links V x t (x = 0..R) and space links H x t (x < R) are summed over ALL of G; the plaquette at (x, t) has holonomy H x t * V (x+1) t * (V x t * H x (t+1))^-1 with t+1 taken mod n+1, and the weight is the product of w over the R(n+1) plaquettes. P_x = V x 0 * ... * V x n is the Polyakov loop (pl) of column x. cz w R n F psi is the unnormalised sum of weight * F(P_0) * psi(P_R) and ex = cz / cz(1, 1) the expectation. Sph, Cl, wh and rt are pr-124's: Sph psi is the normalised-character equation psi 1 = 1, sum_g psi(x g y g^-1) = |G| psi(x) psi(y); wh w psi = sum_g w(g) psi(g); rt w psi = wh w psi / sum_g w(g). For Cl w and Sph psi: (1) for every R, n and every F : G -> K, <F(P_0) psi(P_R)> = (sum_g F(g) psi(g) / |G|) * rt(w, psi)^(R (n+1)): an exact area law in the area R x (n+1) at every coupling and temperature. With F(g) = psi(g^-1) this is the Polyakov-loop correlator <conj psi(P_0) psi(P_R)> = (sum_g psi(g^-1) psi(g) / |G|) * rt^(R (n+1)) (for a unitary character, psi(g^-1) is the complex conjugate; the prefactor is 1/d^2 classically). (2) g -> psi(g^-1) also solves Sph, so (1) covers the other orientation <psi(P_0) conj psi(P_R)> as well, with rt(w, psi o inv). (3) If psi is not identically 1 then sum_g psi(g) = 0 and both single Polyakov loops vanish: <psi(P_R)> = <psi(P_0)> = 0, for every group (a nontrivial normalised character, centre-charged or not). (4) The link-level partition function is exact: cz(1, 1) = |G|^((R+1)(n+1)) * (sum_g w(g))^(R (n+1)). Proved lemmas in the bundle: Pol.eig (every Sph function of the Polyakov loop is an eigenfunction of the column transfer kernel ck, eigenvalue (|G| wh w psi)^(n+1)), Pol.pl_gauge (telescoping of a column gauge transformation), Pol.fib (the Polyakov-loop map has fibres of size |G|^n) and Pol.chain.",
+  "novelty": "New: the first formal Euclidean Polyakov-loop correlator on the track, and the first exact link-level nonabelian law for a winding loop on a lattice with a periodic direction (pr-129's exact Elitzur law covers only open paths). Every 2D nonabelian record so far is open: pr-104's strip, pr-118's rectangle, pr-124's laws on them, pr-135 ('Open (free) boundary conditions only: no torus or periodic lattice'). pr-126's torus and genus sums are reduced sums over cycle holonomies ('the link-level gauge fixing of a lattice surface and its free-link and gauge-volume prefactors are not formalised'). Here the sum runs over all link variables of the cylinder. The column gauge b t = (h t)^-1 u t a t h(t+1) (Pol.pl_gauge, wrap-around included) turns each column ring into n+1 independent plaquettes twisted by the two Polyakov loops. pr-124's convolution lemma (Chr.result clause 4) then makes psi(P) an eigenfunction of the column transfer kernel (Pol.eig), and a transfer chain over the columns gives the correlator with its exact prefactors. Gaps addressed: pr-116 ('Polyakov-loop correlators and string tension are not formalized') and pr-51 ('nor relate sector eigenvalues to Polyakov-loop correlators or a string tension'), both finite abelian Euclidean transfer kernels: here for every finite group, on the 2D cylinder, the transfer eigenvalue (|G| wh)^(n+1) fixes the correlator and the string tension -log rt. Our pr-139 quoted the same gaps for the Hamiltonian side (flux-sector energies of pr-86's H); it has no Euclidean correlator. Our open PR #125 uses a similar per-link telescoping with pr-124's lemma for pr-106's one-step temporal kernel on spatial Wilson loops: no periodic time, no Polyakov loop. The mathematics is classical: 2D lattice gauge theory is exactly solvable (Migdal 1975; Drouffe-Zuber 1983; the annulus with fixed boundary holonomies). No priority is claimed for the formula; the contribution is the link-level proof with one periodic direction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+      "relationship": "Credited spherical-function convolution lemma (pr-124, ours). Imported dependency: Sph, Cl, wh, rt and Chr.result clause 4 (class function and convolution), cited first in the root proof; clause 5 supplies Sph for the constant 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/116",
+      "relationship": "Credited flux-sector transfer operator, finite abelian (A4bailout). Its limitation names 'Polyakov-loop correlators and string tension' as not formalized; pr-51 (credited, MuncleUscles) names the same gap. Addressed here for every finite group on the 2D cylinder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/135",
+      "relationship": "Credited open 2D marginal law (pr-135, ours, on pr-124); its limitation 'no torus or periodic lattice' is the gap taken up here for one periodic direction. pr-104 and pr-118 (credited strip and rectangle) are open too. Not imported beyond pr-124's closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/126",
+      "relationship": "Credited orthogonality and reduced torus/genus sums (pr-126, ours); its limitation leaves the link-level gauge fixing and prefactors open, which clause (4) supplies for the cylinder. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/12",
+      "relationship": "Credited axial gauge on the periodic lattice (MuncleUscles): configuration-level reduction of time links to Polyakov loops. Here a column gauge is used inside the sum (change of variables), with no import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited exact Wilson loops on the periodic 2-torus for finite abelian groups (acastellana), by character orthogonality on the dual group. No Polyakov correlator and no nonabelian group; the open PR #147 (Haar measure, free boundary) has no periodic direction."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0370-1573(83)90034-0",
+      "relationship": "Drouffe and Zuber (1983), and Migdal (1975): character expansion and exact solvability of 2D lattice gauge theory, the classical source of the formula."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: link-level nonabelian lattice gauge theory with a periodic direction, Polyakov-loop correlators and string tension",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/124",
+        "title": "Sharp character-ratio Wilson-loop law for every finite group",
+        "authors": [
+          "filipmm (pr-124)"
+        ],
+        "relationship": "Sph equation and convolution lemma used here.",
+        "priority_evidence": "Credited on the yang-mills ledger (PR #124), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0370-1573(83)90034-0",
+        "title": "Lattice gauge theories",
+        "authors": [
+          "J.-M. Drouffe",
+          "J.-B. Zuber"
+        ],
+        "relationship": "Classical character expansion and 2D exact solution.",
+        "priority_evidence": "Physics Reports 102 (1983); Migdal, Sov. Phys. JETP 42 (1975) earlier."
+      }
+    ],
+    "discovery_basis": "On 2026-12-25 no PR in any state formalised a Euclidean Polyakov-loop correlator or an exact nonabelian winding-loop expectation on a lattice with a periodic direction (search of all 149 PRs). Lean 4.36.0, Mathlib fc4f59e5; axioms propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ym-polyakov-correlator-cylinder.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ym-polyakov-correlator-cylinder.json --lean (dependency pr-124 fetched by exact bundle hash). Theorem Pol.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-124-471d3c2a780a-2469daf75f5e",
+      "use": "Chr.result is cited first in the root proof. Clause 4 (Sph makes psi a class function, and sum_b u(b) psi(bX) = wh u psi * psi X for class u) drives the ring sum and the transfer eigenvalue Pol.eig; clause 5 gives Sph for the constant 1, which normalises the expectation. Sph, Cl, wh and rt are pr-124's.",
+      "importance": "Essential: the eigenvalue of the column transfer kernel, hence the correlator, comes from pr-124's convolution lemma."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "An AI agent acting for the wallet holder, who directed the submission, produced the cylinder model, the column-gauge change of variables with wrap-around, the transfer chain, the Lean proofs and this record. The 2D exact solution is classical, as attributed above. No third-party code was copied."
+  },
+  "limitations": "Two dimensions only, and a cylinder: one periodic direction (time) and open space boundary. The full torus (two periodic directions) is not treated; it needs the commutator of the two cycle holonomies on top of this. Correlators only between the two boundary columns: the cylinder width is the separation R. Finite groups with counting measure; no Haar measure on SU(N), continuum, infinite-volume or mass-gap claim. In 2D there is no deconfinement transition, so the area law at every temperature is the expected classical behaviour. The expectation is the ratio cz / cz(1, 1); when sum_g w(g) = 0 and R >= 1 both sides of (1) are 0 by Lean's division convention, so positivity of w is needed for a physical reading. Sph is taken as a hypothesis, as in pr-124: that its solutions are exactly the normalised irreducible characters, and that the prefactor sum_g psi(g^-1) psi(g) / |G| equals 1/d^2, are not formalised. Correlators of products of several Polyakov loops, or of characters that do not solve Sph, need completeness of the Sph solutions, which is not proved."
+}
